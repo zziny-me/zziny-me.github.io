@@ -1,7 +1,6 @@
 "use client";
 
 import { Suspense } from "react";
-import { Folder } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 import {
   PROJECTS,
@@ -16,28 +15,27 @@ export function Projects() {
   const content = PROJECT_CONTENT[language];
 
   return (
-    <section id="projects" className="relative py-24 sm:py-32 overflow-hidden">
+    <section id="projects" className="relative py-24 sm:py-32 overflow-hidden bg-foreground text-background">
       <Suspense fallback={null}>
         <ProjectQueryModal />
       </Suspense>
 
-      <div className="container flex flex-col gap-12">
-        <div className="space-y-4 text-center flex flex-col items-center">
-          <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium sm:text-sm sm:px-3 sm:py-1 bg-secondary text-secondary-foreground w-fit">
-            <Folder className="h-3 w-3 mr-2" />
-            projects
-          </div>
-          <h2 className="text-2xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-            Featured <span className="text-primary">Projects</span>
+      <div className="container flex flex-col gap-14">
+        <div className="border-t border-background/25 pt-5">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-background/55">
+            02 — Selected Work
+          </p>
+          <h2 className="mt-10 max-w-4xl text-4xl font-semibold tracking-[-0.045em] sm:text-6xl">
+            문제를 해결한 <span className="text-primary">프로젝트</span>
           </h2>
-          <p className="mx-auto max-w-[700px] text-muted-foreground text-base sm:text-xl">
+          <p className="mt-5 max-w-2xl text-lg leading-8 text-background/60">
             {content.sectionSubtitle}
           </p>
         </div>
 
-        <div className="grid gap-8 tablet:grid-cols-3">
-          {projects.map((project, index) => (
-            <ProjectItem key={index} project={project} />
+        <div className="divide-y divide-background/20 border-y border-background/20">
+          {projects.slice(0, 6).map((project, index) => (
+            <ProjectItem key={project.id} project={project} index={index} />
           ))}
         </div>
       </div>

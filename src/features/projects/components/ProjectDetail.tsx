@@ -7,7 +7,7 @@ import {
 import { notFound, useParams } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ExternalLink, Github, Folder, ArrowLeft } from "lucide-react";
+import { ExternalLink, Github, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { useLanguage } from "@/components/language-provider";
@@ -65,6 +65,56 @@ export function ProjectDetail({
     notFound();
   }
 
+  const sectionLabels =
+    language === "ko"
+      ? {
+          problem: "문제",
+          process: "해결 과정",
+          result: "결과",
+        }
+      : {
+          problem: "Problem",
+          process: "Approach",
+          result: "Outcome",
+        };
+
+  const problemItems = project.details
+    ? project.details.problem?.length
+      ? project.details.problem
+      : [project.details.overview]
+    : [];
+
+  const processItems = project.details
+    ? Array.from(
+        new Set([
+          ...(project.details.solution ?? []),
+          ...(project.details.problemSolving ?? []),
+          ...project.details.role,
+          ...project.details.features,
+        ]),
+      ).slice(0, 7)
+    : [];
+
+  const resultItems = project.details?.achievements ?? [];
+
+  const projectSections = [
+    {
+      number: "01",
+      title: sectionLabels.problem,
+      items: problemItems,
+    },
+    {
+      number: "02",
+      title: sectionLabels.process,
+      items: processItems,
+    },
+    {
+      number: "03",
+      title: sectionLabels.result,
+      items: resultItems,
+    },
+  ].filter((section) => section.items.length > 0);
+
   return (
     <div className="container max-w-4xl py-12 md:py-20">
       {showBackButton && (
@@ -103,14 +153,14 @@ export function ProjectDetail({
               </h1>
             </div>
             <div className="flex gap-2">
-              {project.github && (
+              {project.github && project.github !== "#" && (
                 <Button asChild variant="outline" size="icon">
                   <Link href={project.github} target="_blank">
                     <Github className="h-5 w-5" />
                   </Link>
                 </Button>
               )}
-              {project.link && (
+              {project.link && project.link !== "#" && (
                 <Button asChild variant="outline" size="icon">
                   <Link href={project.link} target="_blank">
                     <ExternalLink className="h-5 w-5" />
@@ -124,9 +174,64 @@ export function ProjectDetail({
           </p>
         </div>
 
-        {/* 썸네일 */}
-        <div className="aspect-video w-full overflow-hidden rounded-xl border bg-muted/50 flex items-center justify-center relative">
-          {project.imageUrl ? (
+        {/* 프로젝트 화면 */}
+        {project.gallery && project.gallery.length > 0 ? (
+          project.gallery.length > 1 ? (
+            <div
+              className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-3 [scrollbar-color:hsl(var(--primary))_transparent] [scrollbar-width:thin]"
+              aria-label={`${project.title} screenshots`}
+            >
+              {project.gallery.map((image, index) => (
+                <figure
+                  key={image.src}
+                  className="flex w-[88%] flex-none snap-center flex-col overflow-hidden rounded-sm border border-foreground/10 bg-muted/30 sm:w-[82%]"
+                >
+                  <div className="flex h-[clamp(20rem,55vw,32rem)] items-center justify-center bg-black/[0.03] p-2">
+                    <Image
+                      src={image.src}
+                      alt={image.alt}
+                      width={image.width}
+                      height={image.height}
+                      className="max-h-full w-auto max-w-full object-contain"
+                      priority={index === 0}
+                    />
+                  </div>
+                  <figcaption className="flex min-h-14 items-center justify-between gap-4 border-t border-foreground/10 px-4 py-3 text-sm text-muted-foreground">
+                    <span>{image.caption}</span>
+                    <span className="shrink-0 tabular-nums">
+                      {String(index + 1).padStart(2, "0")} /{" "}
+                      {String(project.gallery?.length ?? 0).padStart(2, "0")}
+                    </span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          ) : (
+            <div>
+              {project.gallery.map((image, index) => (
+                <figure
+                  key={image.src}
+                  className="overflow-hidden rounded-sm border border-foreground/10 bg-muted/30"
+                >
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    width={image.width}
+                    height={image.height}
+                    className="h-auto w-full"
+                    priority={index === 0}
+                  />
+                  {image.caption && (
+                    <figcaption className="border-t border-foreground/10 px-4 py-3 text-sm text-muted-foreground">
+                      {image.caption}
+                    </figcaption>
+                  )}
+                </figure>
+              ))}
+            </div>
+          )
+        ) : project.imageUrl ? (
+          <div className="aspect-video w-full overflow-hidden rounded-sm border border-foreground/10 bg-muted/50 flex items-center justify-center relative">
             <Image
               src={project.imageUrl}
               alt={project.title}
@@ -134,176 +239,105 @@ export function ProjectDetail({
               className="object-cover"
               priority
             />
-          ) : (
-            <>
-              <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 to-point/10" />
-              <Folder className="h-24 w-24 text-muted-foreground/20" />
-            </>
-          )}
-        </div>
+          </div>
+        ) : null}
 
         {/* 프로젝트 메타데이터 */}
-        {(project.company || project.period || project.contribution) && (
-          <div className="flex flex-wrap items-center gap-2">
-            {project.company && (
-              <Badge
-                variant="secondary"
-                className="max-w-full whitespace-normal break-words h-auto px-3 py-1.5 gap-2 inline-flex items-center"
-              >
-                <span className="text-[11px] font-medium text-muted-foreground">
-                  {content.company}
-                </span>
-                <span className="text-sm font-semibold text-foreground">
-                  {project.company}
-                </span>
-              </Badge>
-            )}
-            {project.period && (
-              <Badge
-                variant="secondary"
-                className="max-w-full whitespace-normal break-words h-auto px-3 py-1.5 gap-2 inline-flex items-center"
-              >
-                <span className="text-[11px] font-medium text-muted-foreground">
-                  {content.period}
-                </span>
-                <span className="text-sm font-semibold text-foreground">
-                  {project.period}
-                </span>
-              </Badge>
-            )}
-            {project.contribution && (
-              <Badge
-                variant="secondary"
-                className="max-w-full whitespace-normal break-words h-auto px-3 py-1.5 gap-2 inline-flex items-center"
-              >
-                <span className="text-[11px] font-medium text-muted-foreground">
-                  {content.contribution}
-                </span>
-                <span className="text-sm font-semibold text-foreground">
-                  {project.contribution}
-                </span>
-              </Badge>
-            )}
-          </div>
-        )}
-
-        {/* 메인 컨텐츠 */}
-        <div className="grid gap-12 md:grid-cols-[2fr_1fr]">
-          <div className="space-y-10">
-            {project.details ? (
-              <>
-                <section className="space-y-4">
-                  <h2 className="text-2xl font-semibold tracking-tight">
-                    {content.overview}
-                  </h2>
-                  <p className="leading-relaxed text-foreground">
-                    {renderTextWithLinks(project.details.overview)}
-                  </p>
-                </section>
-
-                <section className="space-y-4">
-                  <h2 className="text-2xl font-semibold tracking-tight">
-                    {content.role}
-                  </h2>
-                  <ul className="list-disc list-inside space-y-2 text-foreground">
-                    {project.details.role.map((item, index) => (
-                      <li key={index}>{renderTextWithLinks(item)}</li>
-                    ))}
-                  </ul>
-                </section>
-
-                <section className="space-y-4">
-                  <h2 className="text-2xl font-semibold tracking-tight">
-                    {content.features}
-                  </h2>
-                  <ul className="list-disc list-inside space-y-2 text-foreground">
-                    {project.details.features.map((item, index) => (
-                      <li key={index}>{renderTextWithLinks(item)}</li>
-                    ))}
-                  </ul>
-                </section>
-
-                {project.details.problem &&
-                  project.details.problem.length > 0 && (
-                    <section className="space-y-4">
-                      <h2 className="text-2xl font-semibold tracking-tight">
-                        {content.problem}
-                      </h2>
-                      <ul className="list-disc list-inside space-y-2 text-foreground">
-                        {project.details.problem.map((item, index) => (
-                          <li key={index}>{renderTextWithLinks(item)}</li>
-                        ))}
-                      </ul>
-                    </section>
-                  )}
-
-                {project.details.solution &&
-                  project.details.solution.length > 0 && (
-                    <section className="space-y-4">
-                      <h2 className="text-2xl font-semibold tracking-tight">
-                        {content.solution}
-                      </h2>
-                      <ul className="list-disc list-inside space-y-2 text-foreground">
-                        {project.details.solution.map((item, index) => (
-                          <li key={index}>{renderTextWithLinks(item)}</li>
-                        ))}
-                      </ul>
-                    </section>
-                  )}
-
-                {project.details.problemSolving &&
-                  project.details.problemSolving.length > 0 && (
-                    <section className="space-y-4">
-                      <h2 className="text-2xl font-semibold tracking-tight">
-                        {content.problemSolving}
-                      </h2>
-                      <ul className="list-disc list-inside space-y-2 text-foreground">
-                        {project.details.problemSolving.map((item, index) => (
-                          <li key={index}>{renderTextWithLinks(item)}</li>
-                        ))}
-                      </ul>
-                    </section>
-                  )}
-
-                <section className="space-y-4">
-                  <h2 className="text-2xl font-semibold tracking-tight">
-                    {content.achievements}
-                  </h2>
-                  <ul className="list-disc list-inside space-y-2 text-foreground">
-                    {project.details.achievements.map((item, index) => (
-                      <li key={index}>{renderTextWithLinks(item)}</li>
-                    ))}
-                  </ul>
-                </section>
-              </>
-            ) : (
-              <div className="text-muted-foreground">
-                상세 프로젝트 정보가 없습니다.
-              </div>
-            )}
-          </div>
-
-          <div className="space-y-8">
-            <div className="rounded-xl border bg-card text-card-foreground shadow-sm p-6 space-y-6">
-              <div>
-                <h3 className="font-semibold mb-3">{content.technologies}</h3>
-                <div className="flex flex-wrap gap-2">
-                  {project.details
-                    ? project.details.stack.map((tech) => (
-                        <Badge key={tech} variant="secondary">
-                          {tech}
-                        </Badge>
-                      ))
-                    : project.tags.map((tag) => (
-                        <Badge key={tag} variant="secondary">
-                          {tag}
-                        </Badge>
-                      ))}
-                </div>
-              </div>
+        <div className="space-y-4 border-y border-foreground/10 py-5">
+          {(project.company || project.period || project.contribution) && (
+            <div className="flex flex-wrap items-center gap-2">
+              {project.company && (
+                <Badge
+                  variant="secondary"
+                  className="max-w-full whitespace-normal break-words h-auto px-3 py-1.5 gap-2 inline-flex items-center"
+                >
+                  <span className="text-[11px] font-medium text-muted-foreground">
+                    {content.company}
+                  </span>
+                  <span className="text-sm font-semibold text-foreground">
+                    {project.company}
+                  </span>
+                </Badge>
+              )}
+              {project.period && (
+                <Badge
+                  variant="secondary"
+                  className="max-w-full whitespace-normal break-words h-auto px-3 py-1.5 gap-2 inline-flex items-center"
+                >
+                  <span className="text-[11px] font-medium text-muted-foreground">
+                    {content.period}
+                  </span>
+                  <span className="text-sm font-semibold text-foreground">
+                    {project.period}
+                  </span>
+                </Badge>
+              )}
+              {project.contribution && (
+                <Badge
+                  variant="secondary"
+                  className="max-w-full whitespace-normal break-words h-auto px-3 py-1.5 gap-2 inline-flex items-center"
+                >
+                  <span className="text-[11px] font-medium text-muted-foreground">
+                    {content.contribution}
+                  </span>
+                  <span className="text-sm font-semibold text-foreground">
+                    {project.contribution}
+                  </span>
+                </Badge>
+              )}
             </div>
+          )}
+
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="mr-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              {content.technologies}
+            </span>
+            {(project.details?.stack ?? project.tags).map((tech) => (
+              <Badge key={tech} variant="outline" className="font-normal">
+                {tech}
+              </Badge>
+            ))}
           </div>
         </div>
+
+        {/* 메인 컨텐츠 */}
+        {project.details ? (
+          <div className="divide-y divide-foreground/10">
+            {projectSections.map((section) => (
+              <section
+                key={section.number}
+                className="grid gap-5 py-8 first:pt-2 md:grid-cols-[8rem_1fr] md:gap-10 md:py-10"
+              >
+                <div className="flex items-baseline gap-3">
+                  <span className="text-xs font-semibold tabular-nums tracking-[0.16em] text-primary">
+                    {section.number}
+                  </span>
+                  <h2 className="text-xl font-semibold tracking-tight">
+                    {section.title}
+                  </h2>
+                </div>
+                <ul className="space-y-3 text-foreground">
+                  {section.items.map((item, index) => (
+                    <li
+                      key={`${section.number}-${index}`}
+                      className="grid grid-cols-[0.5rem_1fr] gap-3 leading-relaxed"
+                    >
+                      <span
+                        className="mt-[0.65rem] h-1.5 w-1.5 rounded-full bg-primary/70"
+                        aria-hidden="true"
+                      />
+                      <span>{renderTextWithLinks(item)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        ) : (
+          <div className="text-muted-foreground">
+            상세 프로젝트 정보가 없습니다.
+          </div>
+        )}
       </div>
     </div>
   );

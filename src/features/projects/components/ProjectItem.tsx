@@ -1,26 +1,17 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { ExternalLink, Folder, Github } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
 import { Project } from "../types";
 
 interface ProjectItemProps {
   project: Project;
+  index?: number;
 }
 
-export function ProjectItem({ project }: ProjectItemProps) {
+export function ProjectItem({ project, index = 0 }: ProjectItemProps) {
   return (
-    <Card className="flex flex-col overflow-hidden border-border/50 bg-card/50 backdrop-blur-sm hover:border-primary/50 hover:shadow-lg transition-all duration-300 group relative">
+    <article className="group relative py-8 sm:py-10">
       <Link
         href={`/?project=${project.id}#projects`}
         scroll={false}
@@ -28,82 +19,30 @@ export function ProjectItem({ project }: ProjectItemProps) {
         aria-label={`View ${project.title}`}
       />
 
-      <div className="relative z-10 flex flex-col h-full pointer-events-none">
-        <div className="relative aspect-video bg-muted/50 w-full overflow-hidden flex items-center justify-center">
-          <div className="absolute top-3 right-3 z-10">
-            <Badge
-              variant={
-                project.type === "회사 프로젝트" ? "default" : "secondary"
-              }
-            >
-              {project.type}
-            </Badge>
-          </div>
-
-          {project.imageUrl ? (
-            <Image
-              src={project.imageUrl}
-              alt={project.title}
-              fill
-              className="object-cover"
-            />
-          ) : (
-            <>
-              <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 to-point/10" />
-              <Folder className="h-16 w-16 text-muted-foreground/20 group-hover:text-primary/40 transition-colors" />
-            </>
-          )}
-        </div>
-        <CardHeader>
-          <div className="flex items-center justify-between">
-            <CardTitle className="text-lg sm:text-xl group-hover:text-primary transition-colors">
+      <div className="relative z-10 grid gap-5 pointer-events-none tablet:grid-cols-[4rem_1fr_auto] tablet:items-start">
+        <span className="text-sm text-background/35">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <div>
+          <div className="flex flex-wrap items-center gap-3">
+            <h3 className="text-2xl font-semibold tracking-[-0.03em] text-background transition-colors group-hover:text-primary sm:text-3xl">
               {project.title}
-            </CardTitle>
-            <div className="flex gap-2 pointer-events-auto">
-              {project.github && (
-                <Button
-                  asChild
-                  variant="ghost"
-                  size="icon"
-                  className="h-8 w-8 hover:text-primary"
-                >
-                  <Link href={project.github} target="_blank">
-                    <Github className="h-4 w-4" />
-                  </Link>
-                </Button>
-              )}
-              {project.link && (
-                <Button
-                  asChild
-                  variant="ghost"
-                  size="icon"
-                  className="h-8 w-8 hover:text-primary"
-                >
-                  <Link href={project.link} target="_blank">
-                    <ExternalLink className="h-4 w-4" />
-                  </Link>
-                </Button>
-              )}
-            </div>
+            </h3>
+            <span className="text-xs text-background/40">{project.company}</span>
           </div>
-          <CardDescription className="line-clamp-2">
+          <p className="mt-3 max-w-3xl leading-7 text-background/60">
             {project.description}
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="flex-1 mt-auto">
-          <div className="flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <Badge
-                key={tag}
-                variant="secondary"
-                className="bg-secondary/50 hover:bg-secondary"
-              >
+          </p>
+          <div className="mt-5 flex flex-wrap gap-x-3 gap-y-1">
+            {project.tags.slice(0, 4).map((tag) => (
+              <span key={tag} className="text-xs text-background/40">
                 {tag}
-              </Badge>
+              </span>
             ))}
           </div>
-        </CardContent>
+        </div>
+        <ArrowUpRight className="hidden h-7 w-7 text-background/30 transition-all group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-primary tablet:block" />
       </div>
-    </Card>
+    </article>
   );
 }

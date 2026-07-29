@@ -4,65 +4,145 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --background: 42 38% 97%;
+    --foreground: 24 16% 10%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card: 42 38% 97%;
+    --card-foreground: 24 16% 10%;
 
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
 
-    --primary: 221.2 83.2% 53.3%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 18 91% 54%;
+    --primary-foreground: 42 38% 97%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 35 27% 91%;
+    --secondary-foreground: 24 16% 10%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 35 27% 91%;
+    --muted-foreground: 24 9% 39%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 20 85% 93%;
+    --accent-foreground: 18 91% 44%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 221.2 83.2% 53.3%;
+    --border: 30 14% 82%;
+    --input: 30 14% 82%;
+    --ring: 18 91% 54%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    --background: 24 14% 8%;
+    --foreground: 42 30% 94%;
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    --card: 24 12% 10%;
+    --card-foreground: 42 30% 94%;
 
     --popover: 222.2 84% 4.9%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary: 20 96% 60%;
+    --primary-foreground: 24 14% 8%;
 
-    --secondary: 217.2 32.6% 17.5%;
+    --secondary: 24 10% 16%;
     --secondary-foreground: 210 40% 98%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 24 10% 16%;
+    --muted-foreground: 30 10% 64%;
 
-    --accent: 217.2 32.6% 17.5%;
+    --accent: 18 30% 18%;
     --accent-foreground: 210 40% 98%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 224.3 76.3% 48%;
+    --border: 24 8% 24%;
+    --input: 24 8% 24%;
+    --ring: 20 96% 60%;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 12mm 14mm 14mm;
+}
+
+@media print {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 24 16% 10%;
+    --primary: 18 91% 45%;
+    --secondary: 35 20% 94%;
+    --muted-foreground: 24 7% 34%;
+  }
+
+  html,
+  body {
+    background: white !important;
+    color: hsl(var(--foreground)) !important;
+    font-size: 10px;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .resume-page {
+    min-height: auto;
+  }
+
+  .resume-sheet {
+    overflow: visible;
+  }
+
+  .resume-sheet > div:first-child {
+    padding: 0 0 8mm;
+    border-top: 0;
+  }
+
+  .resume-sheet > div:first-child > div {
+    max-width: none;
+  }
+
+  .resume-sheet > div:nth-child(2) {
+    padding: 8mm 0 0;
+    gap: 10mm;
+  }
+
+  .resume-sheet h1 {
+    font-size: 34px;
+  }
+
+  .resume-sheet h2 {
+    break-after: avoid;
+  }
+
+  .resume-sheet section,
+  .resume-experience {
+    break-inside: auto;
+  }
+
+  .resume-experience h3,
+  .resume-experience h4,
+  .resume-experience li {
+    break-inside: avoid;
+  }
+
+  .resume-experience-list {
+    gap: 7mm;
+  }
+
+  .resume-sheet a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+@layer utilities {
+  .header-transition {
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
 
@@ -73,5 +153,9 @@
   body {
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: hsl(var(--primary) / 0.2);
   }
 }

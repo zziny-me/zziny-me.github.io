@@ -7,6 +7,13 @@ export interface Project {
   github: string;
   type: string;
   imageUrl?: string;
+  gallery?: Array<{
+    src: string;
+    alt: string;
+    caption?: string;
+    width: number;
+    height: number;
+  }>;
   icon?: string;
   company?: string;
   period?: string;
