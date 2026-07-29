@@ -1,6 +1,5 @@
 "use client";
 
-import { Briefcase } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 import {
   EXPERIENCES,
@@ -19,21 +18,20 @@ export function Experience() {
       className="relative py-24 sm:py-32 overflow-hidden"
     >
       <div className="container flex flex-col gap-12">
-        <div className="space-y-4 text-center flex flex-col items-center">
-          <div className="inline-flex items-center rounded-full border px-3 py-1 text-sm font-medium bg-secondary text-secondary-foreground w-fit">
-            <Briefcase className="h-3 w-3 mr-2" />
-            Experience
-          </div>
-          <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-            My <span className="text-primary">Experience</span>
+        <div className="border-t border-foreground/15 pt-5">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+            03 — Experience
+          </p>
+          <h2 className="mt-10 text-4xl font-semibold tracking-[-0.045em] sm:text-6xl">
+            함께 만든 <span className="text-primary">변화</span>
           </h2>
-          <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl">
+          <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
             {content.subtitle}
           </p>
         </div>
 
-        <div className="w-full max-w-8xl mx-auto bg-card/70 backdrop-blur-sm border border-primary/20 rounded-2xl p-6 sm:p-10 shadow-xl">
-          <div className="w-full space-y-6 py-5">
+        <div className="w-full">
+          <div className="w-full">
             {experiences.map((exp, index) => (
               <ExperienceItem key={index} experience={exp} />
             ))}

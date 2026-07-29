@@ -27,45 +27,32 @@ export const SKILLS = [
   "Redux Toolkit",
   "Shadcn/UI",
 ];
-
 export const ABOUT_TEXTS = {
   ko: {
-    titlePrefix: "복잡한 시스템을",
-    titleHighlight: "직관적인 인터페이스로",
-    description: `비효율을 못 참아 직접 도구를 만듭니다.
-반복되는 사내 업무를 해결하기 위해 노코드(No-code) 에디터와 어드민을 직접 개발해 운영 효율을 극대화합니다.
+    titlePrefix: "반복되는 수기 작업을 보면",
+    titleHighlight: "시스템으로 바꿀 방법부터 찾습니다",
+    description: `기획자와 디자이너가 없는 환경에서도 운영팀·회계팀과 직접 대화하며 상품·주문·정산 업무를 백오피스 제품으로 만들어 왔습니다.
 
-프론트엔드를 넘어 서비스의 E2E(End-to-End)를 구현합니다.
-Next.js와 NestJS를 활용해 API 설계부터 DB 모델링까지 주도하며, 하나의 온전한 서비스를 구축합니다.
+노코드 페이지 빌더와 약관 관리 도구를 개발해 운영팀이 개발자 없이 콘텐츠를 관리하도록 만들고, 수기로 처리하던 정산 기준과 예외 조건을 서버부터 관리자 화면까지 하나의 시스템으로 옮겼습니다.
 
-사용자 경험(UX)과 개발자 경험(DX)을 모두 고민합니다.
-고객을 위한 0.1초 렌더링 최적화와 동료를 위한 디자인 시스템 및 자동화 도구 도입을 즐깁니다.
-
-수치로 증명하는 성장을 지향합니다.
-단순 개발을 넘어 'SEO 유입 1만', '로딩 속도 98% 단축' 등 확실한 비즈니스 성과를 만들어내는 메이커입니다.`,
+Next.js와 NestJS, Prisma를 활용해 API와 데이터 구조까지 함께 설계하고, 공통 컴포넌트와 API Layer를 정비해 동료들이 더 빠르고 일관되게 개발할 수 있는 환경을 만듭니다.`,
   },
   en: {
-    titlePrefix: "Turning Complex Problems into",
-    titleHighlight: "Simple Solutions",
-    description: `I build tools to eliminate inefficiency.
-I maximize operational efficiency by developing no-code editors and admin systems to solve repetitive internal tasks.
+    titlePrefix: "When I see repetitive manual work,",
+    titleHighlight: "I look for how to systemize it",
+    description: `Even without dedicated PMs or designers, I work directly with operations and accounting teams to turn manual processes around products, orders, and settlements into back-office products.
 
-I implement E2E services beyond the frontend.
-I lead everything from API design to DB modeling using Next.js and NestJS, building complete, end-to-end services.
+I built a no-code page builder and terms management tool so the operations team could manage content without a developer, and moved manual settlement rules and edge cases into a single system spanning the server to the admin dashboard.
 
-I care about both User Experience (UX) and Developer Experience (DX).
-I enjoy optimizing for 0.1s rendering for customers and introducing design systems and automation tools for teammates.
-
-I aim for growth proven by metrics.
-Beyond simple development, I am a maker who delivers clear business results, such as '10k organic SEO traffic' and '98% reduction in loading speed'.`,
+I design APIs and data structures alongside the frontend using Next.js, NestJS, and Prisma, and maintain shared components and an API layer so teammates can build faster and more consistently.`,
   },
 };
 
 export const PROFILE_INFO = {
   ko: {
-    role: "Full-stack Scope 프론트엔드 개발자",
+    role: "Frontend Developer (Full-stack Scope)",
     location: "서울, 대한민국",
-    years: "3년",
+    years: "약 4년",
     yearsLabel: "경력",
     projects: "4+",
     projectsLabel: "프로젝트",

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ModeToggle } from "@/components/mode-toggle";
-import { Menu, X, Languages } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 import MenuItem from "../ui/menuItem";
 import { cn } from "@/lib/utils";
@@ -19,6 +19,7 @@ const menuItems = [
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const { language, setLanguage } = useLanguage();
   const [hash, setHash] = useState<string>("");
 
@@ -32,15 +33,43 @@ export function Header() {
     return () => window.removeEventListener("hashchange", updateHash);
   }, [isMenuOpen]);
 
+  useEffect(() => {
+    const updateHeader = () => setIsScrolled(window.scrollY > 40);
+
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    return () => window.removeEventListener("scroll", updateHeader);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 print:hidden">
-      <div className=" flex h-14 items-center justify-between tablet:px-8 px-4">
+    <header
+      className={cn(
+        "sticky z-50 mx-auto overflow-hidden print:hidden",
+        "header-transition transition-[top,width,border-radius,background-color,box-shadow,border-color] duration-1000",
+        isScrolled
+          ? "top-2.5 w-[calc(100%-2rem)] max-w-[1360px] rounded-2xl border border-white/25 bg-background/70 shadow-[0_12px_40px_-18px_rgba(30,22,16,0.28)] backdrop-blur-2xl dark:border-white/10"
+          : "top-0 w-full rounded-none border-b border-foreground/10 bg-background/90 backdrop-blur-xl"
+      )}
+    >
+      <div
+        className={cn(
+          "header-transition container flex items-center justify-between transition-[height,padding] duration-1000",
+          isScrolled ? "h-[60px] px-5 sm:px-7" : "h-16"
+        )}
+      >
         <div className="flex items-center gap-x-6">
           <Link className="flex items-center space-x-2" href="/">
-            <span className="font-bold sm:inline-block text-xl">ziny</span>
+            <span
+              className={cn(
+                "header-transition font-semibold tracking-[-0.04em] sm:inline-block transition-[font-size] duration-1000",
+                isScrolled ? "text-[19px]" : "text-xl"
+              )}
+            >
+              Hyejin<span className="text-primary">.</span>
+            </span>
           </Link>
 
-          <nav className="hidden tablet:flex items-center gap-6 text-sm font-medium pt-1">
+          <nav className="hidden laptop:flex items-center gap-7 text-sm font-medium pt-1">
             {menuItems.map((item) => (
               <MenuItem key={item.label} href={item.href} label={item.label} />
             ))}
@@ -64,7 +93,7 @@ export function Header() {
           <Button
             variant="ghost"
             size="icon"
-            className="tablet:hidden"
+            className="laptop:hidden"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             {isMenuOpen ? (
@@ -78,8 +107,10 @@ export function Header() {
 
       <div
         className={cn(
-          "tablet:hidden overflow-hidden transition-all duration-500",
-          isMenuOpen ? "max-h-[400px] overflow-auto border-t" : "max-h-0"
+          "laptop:hidden overflow-hidden bg-background/75 backdrop-blur-2xl transition-all duration-500",
+          isMenuOpen
+            ? "max-h-[400px] overflow-auto border-t border-foreground/10"
+            : "max-h-0"
         )}
       >
         <nav className="flex flex-col gap-y-4 p-4">

@@ -5,33 +5,36 @@ export const EXPERIENCES: Record<"ko" | "en", Experience[]> = {
     {
       company: "(주)비단팝팝 | PopPop",
       position: "Frontend Developer (Full-stack Scope)",
-      period: "2024.07 - 현재",
+      period: "2025.07 - 현재",
       summary:
-        "기획과 디자인이 부재한 초기 환경에서 Next.js(FE)와 NestJS(BE)를 활용해 서비스 통합 관리자(Admin) 시스템을 E2E로 구축하였고, 반복되는 마케팅/운영 업무를 해결하기 위해 사내 자동화 도구를 독자적으로 개발해 운영 효율을 극대화했습니다.",
+        "블록체인 기반 서비스에서 이커머스 플랫폼으로 확장되는 과정에 참여해, 운영·회계팀과 상품·배송·정산 요구사항을 정의하고 백오피스 2.0의 프론트엔드 개발을 주도하고 있습니다.",
       url: "https://www.poppop.co.kr/",
       projects: [
         {
-          title: "서비스 통합 관리자(Admin) 시스템 E2E 구축",
-          contribution: "기여도 100% (FE) / 40% (BE Architecture)",
+          title: "사내 업무 자동화 및 생산성 도구",
+          contribution: "기여도 100%",
           bullets: [
-            "Next.js(FE)와 NestJS(BE)를 활용해 초기 기획/디자인이 부재한 환경에서 정보 구조 설계부터 API 구현까지 전 과정 주도",
-            "shadcn/ui 기반 디자인 시스템을 직접 배포하고 공통 컴포넌트를 정의하여 개발 생산성 확보",
-            "Vercel 기반 자동화 CI/CD 파이프라인을 구축하여 무중단 배포 및 안정적인 운영 환경 정립",
+            "마케터가 블록을 조합해 반응형 웹을 직접 제작하는 노코드 랜딩페이지 빌더를 개발해 반복되는 프로모션 제작의 개발 의존도를 제거",
+            "서버에 하드코딩된 약관을 HTML 실시간 편집·미리보기 도구로 전환하고, 동일 타입의 전체 개정 이력을 이전·다음 버전으로 탐색하도록 구현",
           ],
         },
         {
-          title: "사내 운영 자동화 도구 개발",
-          contribution: "기여도 100%",
+          title: "정산·결제 관리 시스템 초기 인프라",
+          contribution: "정산 80% · UI/UX 100%",
           bullets: [
-            "반복되는 마케팅 및 운영 업무를 해결하기 위한 사내 자동화 툴을 독자적으로 기획 및 개발하며 운영 효율 극대화",
+            "구매·교환·선물·취소와 PG·포인트·쿠폰·교환 상품금액을 통합 집계하는 정산 API와 관리자 화면 구축",
+            "Shadcn/UI 기반 관리자 화면과 디자인 기준을 직접 설계하고 Vercel 자동 배포 환경 구축",
+            "거래 상세 28개 항목과 정산 요약을 엑셀로 제공해 회계팀이 최종 정산금을 검증하는 운영 기반 마련",
           ],
         },
       ],
       skills: [
         "Next.js",
         "TypeScript",
-        "Nest.js",
+        "NestJS",
         "Prisma",
+        "TanStack Query",
+        "TanStack Table",
         "Zustand",
         "Shadcn/ui",
         "Vercel",
@@ -39,7 +42,7 @@ export const EXPERIENCES: Record<"ko" | "en", Experience[]> = {
     },
     {
       company: "레인트 | Raint",
-      position: "외주 프론트엔드 개발자",
+      position: "Frontend Developer",
       period: "2024.06 - 2024.12",
       summary:
         "GS리테일 상품/방송 백오피스의 XML 기반 레거시 시스템을 Modern Web(React, Next.js) 환경으로 전환하고, 상태 관리 최적화를 통해 노출 속도를 98% 이상 단축했습니다.",
@@ -48,16 +51,19 @@ export const EXPERIENCES: Record<"ko" | "en", Experience[]> = {
           title: "리액트 렌더링 상태 성능 최적화",
           contribution: "기여도 100%",
           bullets: [
-            "Monolithic Context 구조로 인한 불필요한 리렌더링 문제를 해결하기 위해 도메인 단위로 상태를 분리하고 Zustand를 도입",
-            "화면 렌더링 속도를 8s → 0.1s로 단축하여 사용자 경험 대폭 개선",
+            "여러 도메인이 하나의 Context를 공유해 모달 상태 변경에도 페이지 전체가 리렌더링되는 원인을 코드에서 추적",
+            "상태를 도메인 단위로 분리하고 Zustand selector로 필요한 컴포넌트만 구독하도록 재설계",
+            "모달 표시 시간을 8초 → 0.1초로 단축해 운영자의 업무 대기 시간 개선",
+            "개선 후 기술 공유회를 열어 React 렌더링 원리, Context 전파 범위와 상태 분리 기준을 실제 사례로 공유",
           ],
         },
         {
           title: "대규모 레거시 시스템 전환",
           contribution: "기여도 100%",
           bullets: [
-            "노후화된 XML 기반의 대규모 백오피스 시스템을 React, Next.js 기반의 Modern Web 환경으로 마이그레이션하여 유지보수성 확보",
-            "EP(엔진 페이지) 관련 신규 도메인 설계 및 구현 주도",
+            "GS리테일 상품 관리의 데이터 집약적인 엔진 페이지와 신규 기능을 React 18로 전담 개발",
+            "방송 관리 프로젝트의 인프라 제약을 확인한 뒤 Next.js에서 React 16으로 신속히 전환해 일정 준수",
+            "XML 기반 시스템을 컴포넌트 기반 웹 환경으로 이관해 유지보수성과 확장성 확보",
           ],
         },
       ],
@@ -75,24 +81,25 @@ export const EXPERIENCES: Record<"ko" | "en", Experience[]> = {
           title: "SEO 최적화 및 검색 가시성 확보",
           contribution: "기여도 100%",
           bullets: [
-            "Next.js의 SSR과 동적 메타태그를 적극적으로 활용해 검색 엔진 가시성을 확보",
-            "월 자연 유입(Organic Traffic) 0 → 10,000명 달성으로 비즈니스 성장에 기여",
+            "시맨틱 마크업과 동적 사이트맵을 적용해 계속 생성되는 콘텐츠의 검색 엔진 발견·이해 구조 개선",
+            "모듈형 콘텐츠 에디터를 구축하고 검색 데이터 기반 인기 주제를 제안해 콘텐츠 발행 속도와 검색 수요 대응 강화",
+            "기술 SEO와 콘텐츠 생산 프로세스를 함께 개선해 적용 6개월 만에 월 자연 유입 0 → 10,000명 달성",
           ],
         },
         {
           title: "인프라 개선 및 디자인 시스템 구축",
-          contribution: "기여도 70%",
+          contribution: "기여도 60%",
           bullets: [
-            "Mono-repo(Turborepo)를 도입하여 코드 중복을 제거하고 라이브러리 관리 효율성 증대",
-            "Storybook 기반의 디자인 시스템을 구축하여 디자인-개발 협업 프로세스 최적화",
+            "분리된 Backoffice와 Commerce를 Turborepo로 통합하고 공통 UI·로직을 패키지화",
+            "Storybook으로 UI 명세를 문서화해 디자인·개발 간 싱크와 재사용성 개선",
           ],
         },
         {
           title: "React-Tiptap 기반 에디터 고도화",
-          contribution: "기여도 90%",
+          contribution: "기여도 100%",
           bullets: [
-            "기존 텍스트 중심 에디터를 React-Tiptap 기반의 위지윅(WYSIWYG) 에디터로 마이그레이션",
-            "콘텐츠 제작 생산성을 향상시키고 SEO 최적화된 콘텐츠 발행 지원",
+            "텍스트·이미지·표·버튼 등 모듈을 조합하고 PC 결과를 미리보는 콘텐츠 에디터 구축",
+            "임시 저장·불러오기와 메타 정보 입력 흐름을 제공해 에디터의 콘텐츠 제작 생산성 향상",
           ],
         },
       ],
@@ -130,6 +137,14 @@ export const EXPERIENCES: Record<"ko" | "en", Experience[]> = {
             "FCM 기반 푸시 알림 및 실시간 알림 시스템 구현",
           ],
         },
+        {
+          title: "협업 프로세스 도입",
+          contribution: "프로세스 제안 및 정립",
+          bullets: [
+            "구두 요청으로 수정 사항과 이력이 누락되는 문제를 발견하고 Asana 도입 주도",
+            "개발 요청을 티켓화하고 우선순위와 이력을 관리해 요청 누락을 방지",
+          ],
+        },
       ],
       skills: [
         "React Native",
@@ -144,7 +159,7 @@ export const EXPERIENCES: Record<"ko" | "en", Experience[]> = {
     {
       company: "(주)비단팝팝 | PopPop",
       position: "Frontend Developer (Full-stack Scope)",
-      period: "2024.07 - Present",
+      period: "2025.07 - Present",
       summary:
         "In an early environment without planning and design, I built an E2E service integrated administrator (Admin) system using Next.js (FE) and NestJS (BE), and independently developed internal automation tools to maximize operational efficiency for repetitive marketing/operations tasks.",
       url: "https://www.poppop.co.kr/",
