@@ -23,7 +23,6 @@ const copy = {
     metrics: [
       { value: "8s → 0.1s", label: "모달 렌더링 시간" },
       { value: "0 → 10K", label: "월 자연 검색 유입" },
-      { value: "Dev → Ops", label: "페이지 제작 주체" },
     ],
   },
   en: {
@@ -44,7 +43,6 @@ const copy = {
     metrics: [
       { value: "8s → 0.1s", label: "Modal rendering" },
       { value: "0 → 10K", label: "Monthly organic traffic" },
-      { value: "Dev → Ops", label: "Page ownership" },
     ],
   },
 };
@@ -90,7 +88,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="mt-20 grid border-y border-foreground/15 tablet:grid-cols-3">
+      <div className="mt-20 grid border-y border-foreground/15 tablet:grid-cols-2">
         {content.metrics.map((metric, index) => (
           <div
             key={metric.label}
