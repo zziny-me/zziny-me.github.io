@@ -1,9 +1,9 @@
-# Zinny's Portfolio
+# zziny's Portfolio
 
 Next.js 14와 Tailwind CSS로 제작된 프론트엔드 개발자 포트폴리오 웹사이트입니다.
 깔끔한 디자인, 다크 모드 지원, 그리고 한국어/영어 다국어 지원을 특징으로 합니다.
 
-🔗 **Live Demo:** [https://zinny22.github.io](https://zinny22.github.io)
+🔗 **Live Demo:** [https://zziny-me.github.io](https://zziny-me.github.io)
 
 ## ✨ Features
 
@@ -35,10 +35,10 @@ Next.js 14와 Tailwind CSS로 제작된 프론트엔드 개발자 포트폴리�
 
 ```bash
 # 레포지토리 클론
-git clone https://github.com/zinny22/zinny22.github.io.git
+git clone https://github.com/zziny-me/zziny-me.github.io.git
 
 # 디렉토리 이동
-cd zinny22.github.io
+cd zziny-me.github.io
 
 # 의존성 설치
 npm install

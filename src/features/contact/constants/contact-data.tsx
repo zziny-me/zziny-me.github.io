@@ -10,8 +10,8 @@ export const CONTACT_CONTENT = {
       "궁금한 점이나 하고 싶은 이야기가 있다면 편하게 연락 주세요.",
     contacts: [
       {
-        url: "https://github.com/zinny22",
-        title: "github.com/zinny22",
+        url: "https://github.com/zziny-me",
+        title: "github.com/zziny-me",
         description: "프로젝트 코드 보기",
         icon: <Github className="w-6 h-6" />,
       },
@@ -23,7 +23,7 @@ export const CONTACT_CONTENT = {
       },
       {
         url: "https://zinny-22.tistory.com/",
-        title: "ziny22.tistory.com",
+        title: "zinny-22.tistory.com",
         description: "개발 블로그 방문하기",
         icon: <BookOpen className="w-6 h-6" />,
       },
@@ -44,8 +44,8 @@ export const CONTACT_CONTENT = {
       "Whether you have a question, a project idea, or just want to say hi, feel free to reach out — I'll get back to you as soon as I can!",
     contacts: [
       {
-        url: "https://github.com/zinny22",
-        title: "github.com/zinny22",
+        url: "https://github.com/zziny-me",
+        title: "github.com/zziny-me",
         description: "View project code",
         icon: <Github className="w-6 h-6" />,
       },
@@ -56,8 +56,8 @@ export const CONTACT_CONTENT = {
         icon: <Linkedin className="w-6 h-6" />,
       },
       {
-        url: "https://zinny22.tistory.com",
-        title: "ziny22.tistory.com",
+        url: "https://zinny-22.tistory.com",
+        title: "zinny-22.tistory.com",
         description: "Visit development blog",
         icon: <BookOpen className="w-6 h-6" />,
       },

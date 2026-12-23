@@ -2,7 +2,7 @@
   "name": "zinny",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://zinny22.github.io",
+  "homepage": "https://zziny-me.github.io",
   "scripts": {
     "dev": "next dev --port=3000",
     "build": "next build ",

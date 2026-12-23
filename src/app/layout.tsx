@@ -10,11 +10,11 @@ export const metadata: Metadata = {
   title: "장혜진 | Frontend Web Developer",
   description:
     "운영의 문제를 제품과 시스템으로 해결하는 Web Developer 장혜진의 포트폴리오입니다.",
-  metadataBase: new URL("https://zinny22.github.io"),
+  metadataBase: new URL("https://zziny-me.github.io"),
   openGraph: {
     title: "장혜진 | Frontend Web Developer",
     description: "운영의 문제를 제품과 시스템으로 해결합니다.",
-    url: "https://zinny22.github.io",
+    url: "https://zziny-me.github.io",
     siteName: "Hyejin Jang Portfolio",
     locale: "ko_KR",
     type: "website",

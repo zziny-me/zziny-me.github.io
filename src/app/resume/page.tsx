@@ -17,8 +17,8 @@ export default function ResumePage() {
       contact: {
         email: "hziny722@naver.com",
         blog: "zinny-22.tistory.com",
-        portfolio: "zinny22.github.io",
-        github: "github.com/zinny22",
+        portfolio: "zziny-me.github.io",
+        github: "github.com/zziny-me",
       },
       sections: {
         summary: "Summary",
@@ -260,15 +260,15 @@ export default function ResumePage() {
       download: "PDF",
     },
     en: {
-      name: "Ziny",
+      name: "zziny",
       title: "Frontend Developer (Full-stack Scope)",
       summary:
         "A maker who implements service E2E (End-to-End) beyond the frontend. I lead everything from API design to DB modeling using Next.js and NestJS, with a strength in independently building internal automation tools and admin systems to solve repetitive inefficiencies. I focus on optimizing User Experience (UX) and introducing technologies that create business results.",
       contact: {
         email: "hziny722@naver.com",
         blog: "zinny-22.tistory.com",
-        portfolio: "zinny22.github.io",
-        github: "github.com/zinny22",
+        portfolio: "zziny-me.github.io",
+        github: "github.com/zziny-me",
       },
       sections: {
         summary: "Summary",
