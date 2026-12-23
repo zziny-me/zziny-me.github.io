@@ -7,10 +7,10 @@ export function generateStaticParams() {
   }));
 }
 
-export default function ProjectPage() {
+export default function ProjectPage({ params }: { params: { id: string } }) {
   return (
-    <main className="relative flex min-h-screen flex-col items-center">
-      <ProjectDetail />
-    </main>
+    <div className="relative flex min-h-screen flex-col items-center">
+      <ProjectDetail projectId={params.id} />
+    </div>
   );
 }

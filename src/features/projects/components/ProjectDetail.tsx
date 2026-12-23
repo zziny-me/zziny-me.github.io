@@ -11,7 +11,6 @@ import { ExternalLink, Github, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { useLanguage } from "@/components/language-provider";
-import { useEffect, useState } from "react";
 
 function renderTextWithLinks(text: string) {
   const urlRegex = /(https?:\/\/[^\s]+)/g;
@@ -47,19 +46,11 @@ export function ProjectDetail({
 }: ProjectDetailProps) {
   const params = useParams();
   const { language } = useLanguage();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const id = projectId ?? (params?.id as string);
   const project = PROJECTS[language].find((p) => p.id === id);
   const content = PROJECT_CONTENT[language];
 
-  if (!mounted) {
-    return null;
-  }
 
   if (!project) {
     notFound();
@@ -125,7 +116,7 @@ export function ProjectDetail({
               className="flex items-center gap-2 text-muted-foreground hover:text-foreground"
             >
               <ArrowLeft className="h-4 w-4" />
-              Back to Projects
+              {language === "ko" ? "프로젝트 목록" : "Back to Projects"}
             </Link>
           </Button>
         </div>
@@ -147,22 +138,21 @@ export function ProjectDetail({
               >
                 {project.type}
               </Badge>
-              <h1 className="text-3xl font-bold tracking-tight md:text-4xl flex items-center gap-3">
-                {project.icon && <span>{project.icon}</span>}
+              <h1 className="text-2xl text-balance font-bold tracking-tight md:text-4xl">
                 {project.title}
               </h1>
             </div>
             <div className="flex gap-2">
               {project.github && project.github !== "#" && (
                 <Button asChild variant="outline" size="icon">
-                  <Link href={project.github} target="_blank">
+                  <Link href={project.github} target="_blank" aria-label="GitHub" rel="noopener noreferrer">
                     <Github className="h-5 w-5" />
                   </Link>
                 </Button>
               )}
               {project.link && project.link !== "#" && (
                 <Button asChild variant="outline" size="icon">
-                  <Link href={project.link} target="_blank">
+                  <Link href={project.link} target="_blank" aria-label="Live demo" rel="noopener noreferrer">
                     <ExternalLink className="h-5 w-5" />
                   </Link>
                 </Button>
@@ -249,7 +239,7 @@ export function ProjectDetail({
               {project.company && (
                 <Badge
                   variant="secondary"
-                  className="max-w-full whitespace-normal break-words h-auto px-3 py-1.5 gap-2 inline-flex items-center"
+                  className="max-w-full whitespace-normal break-words h-auto p-0 mr-5 gap-2 bg-transparent hover:bg-transparent inline-flex items-center"
                 >
                   <span className="text-[11px] font-medium text-muted-foreground">
                     {content.company}
@@ -262,7 +252,7 @@ export function ProjectDetail({
               {project.period && (
                 <Badge
                   variant="secondary"
-                  className="max-w-full whitespace-normal break-words h-auto px-3 py-1.5 gap-2 inline-flex items-center"
+                  className="max-w-full whitespace-normal break-words h-auto p-0 mr-5 gap-2 bg-transparent hover:bg-transparent inline-flex items-center"
                 >
                   <span className="text-[11px] font-medium text-muted-foreground">
                     {content.period}
@@ -275,7 +265,7 @@ export function ProjectDetail({
               {project.contribution && (
                 <Badge
                   variant="secondary"
-                  className="max-w-full whitespace-normal break-words h-auto px-3 py-1.5 gap-2 inline-flex items-center"
+                  className="max-w-full whitespace-normal break-words h-auto p-0 mr-5 gap-2 bg-transparent hover:bg-transparent inline-flex items-center"
                 >
                   <span className="text-[11px] font-medium text-muted-foreground">
                     {content.contribution}

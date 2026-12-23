@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { ProjectDetail } from "@/features/projects/components/ProjectDetail";
 
 interface ProjectQueryModalProps {
@@ -43,6 +43,7 @@ export function ProjectQueryModal({ enabled = true }: ProjectQueryModalProps) {
       }}
     >
       <DialogContent className="max-w-5xl w-[calc(100vw-2rem)] p-0 rounded-lg">
+        <DialogTitle className="sr-only">Project details</DialogTitle>
         <div className="max-h-[85vh] overflow-auto">
           <ProjectDetail
             showBackButton={false}

@@ -15,15 +15,15 @@ export function Experience() {
   return (
     <section
       id="experience"
-      className="relative py-24 sm:py-32 overflow-hidden"
+      className="relative w-full py-16 sm:py-24 overflow-hidden bg-secondary/30"
     >
       <div className="container flex flex-col gap-12">
         <div className="border-t border-foreground/15 pt-5">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
-            03 — Experience
+            02 — experience
           </p>
-          <h2 className="mt-10 text-4xl font-semibold tracking-[-0.045em] sm:text-6xl">
-            함께 만든 <span className="text-primary">변화</span>
+          <h2 className="mt-10 text-4xl font-semibold tracking-tight sm:text-5xl">
+            {language === "ko" ? "경력" : "Experience"}
           </h2>
           <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
             {content.subtitle}

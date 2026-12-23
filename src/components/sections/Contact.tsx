@@ -10,7 +10,7 @@ export function Contact() {
   const content = CONTACT_CONTENT[language];
 
   return (
-    <section id="contact" className="relative w-full bg-primary py-24 text-primary-foreground sm:py-32">
+    <section id="contact" className="relative w-full bg-primary py-16 text-primary-foreground sm:py-24">
       <div className="container">
         <p className="text-xs font-semibold uppercase tracking-[0.22em] opacity-65">
           05 — {content.label}

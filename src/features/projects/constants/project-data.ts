@@ -1,7 +1,9 @@
 import { Project, ProjectContent } from "../types";
+import { LATEST_PROJECTS } from "./latest-projects";
 
 export const PROJECTS: Record<"ko" | "en", Project[]> = {
   ko: [
+    ...LATEST_PROJECTS.ko,
     {
       id: "admin-system",
       title: "수기 정산을 시스템으로",
@@ -12,7 +14,7 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
       github: "#",
       type: "회사 프로젝트",
       imageUrl: "/assets/projects/admin-system.svg",
-      company: "xinno (poppop)",
+      company: "PopPop",
       period: "약 3주",
       contribution: "기여도 80%",
       icon: "💳",
@@ -62,15 +64,15 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
       id: "admin-initial-setup",
       title: "Backoffice 2.0",
       description:
-        "운영팀과 상품·주문·배송 프로세스를 정의하고, 공통 API Layer와 재사용 가능한 UI 구조를 갖춘 이커머스 백오피스를 구축했습니다.",
+        "약 140개 화면의 이커머스 백오피스 개발을 주도하고 72개 API 모듈의 호출·타입·쿼리 구조를 표준화했습니다.",
       tags: ["Next.js", "Zustand", "Shadcn/UI", "NestJS"],
       link: "#",
       github: "#",
       type: "회사 프로젝트",
       imageUrl: "/assets/projects/admin-initial-setup.svg",
-      company: "xinno (poppop)",
+      company: "PopPop",
       period: "약 1.5개월",
-      contribution: "프론트 100% / 백엔드 40%",
+      contribution: "백오피스 프론트엔드 개발 주도",
       icon: "🏗️",
       details: {
         overview:
@@ -106,7 +108,8 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
           "vercel.json 설정과 GitHub Actions 연동을 통해 무중단 배포 환경 구축",
         ],
         achievements: [
-          "실무 팀의 피드백을 빠르게 반영하며 완성도 높은 MVP 관리자 시스템 완성",
+          "약 140개 화면 규모 백오피스 프론트엔드 개발 주도",
+          "72개 API 모듈의 호출·타입·쿼리 구조 표준화 및 공통 오류 처리",
           "새로운 도메인 추가 시에도 공통 구조와 UI 컴포넌트를 활용하여 빠른 개발 가능",
         ],
       },
@@ -231,7 +234,7 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
     },
     {
       id: "seo-growth",
-      title: "자연 검색 유입 0 → 월 10,000명",
+      title: "월 자연 검색 유입 0 → 10,000명 증가에 기여",
       description:
         "검색 엔진이 읽을 수 있는 기술 구조와 에디터의 콘텐츠 생산 환경을 함께 개선해 6개월 만에 월 자연 검색 유입을 성장시켰습니다.",
       tags: ["Next.js", "Semantic HTML", "Sitemap", "Content Editor"],
@@ -539,6 +542,7 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
     },
   ],
   en: [
+    ...LATEST_PROJECTS.en,
     {
       id: "admin-system",
       title: "Admin Settlement & Payment Management System",
@@ -549,9 +553,9 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
       github: "#",
       type: "Company Project",
       imageUrl: "/assets/projects/admin-system.svg",
-      company: "xinno (poppop)",
+      company: "PopPop",
       period: "~3 weeks",
-      contribution: "100%",
+      contribution: "80% contribution",
       icon: "💳",
       gallery: [
         {
@@ -597,17 +601,17 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
     },
     {
       id: "admin-initial-setup",
-      title: "Admin System Initial Setup",
+      title: "E-commerce Backoffice 2.0",
       description:
-        "Built the initial admin system from scratch without design specs, leading everything from UI/UX design to deployment pipelines.",
+        "Led frontend development of an e-commerce back office spanning approximately 140 screens and standardized request, type, and query structures across 72 API modules.",
       tags: ["Next.js", "Zustand", "Shadcn/UI", "NestJS"],
       link: "#",
       github: "#",
       type: "Company Project",
       imageUrl: "/assets/projects/admin-initial-setup.svg",
-      company: "xinno (poppop)",
+      company: "PopPop",
       period: "~1.5 months",
-      contribution: "Frontend 100% / Backend 40%",
+      contribution: "Led back-office frontend development",
       icon: "🏗️",
       details: {
         overview:
@@ -768,7 +772,7 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
     },
     {
       id: "seo-growth",
-      title: "Organic Traffic: 0 → 10,000 per Month",
+      title: "Contributed to Organic Traffic Growth: 0 → 10,000/mo",
       description:
         "Combined SSR and structured data with cross-functional content improvements to grow organic traffic within six months.",
       tags: ["Next.js", "SSR", "JSON-LD", "Semantic HTML"],
@@ -1080,38 +1084,38 @@ export const PROJECT_CONTENT: Record<"ko" | "en", ProjectContent> = {
     sectionTitle: "Featured Projects",
     sectionSubtitle:
       "무엇을 만들었는지보다, 어떤 문제를 발견하고 왜 그렇게 해결했는지를 담았습니다.",
-    technologies: "🧩 사용 기술",
-    links: "🔗 Links",
-    liveDemo: "🚀 Live Demo",
-    github: "💻 GitHub",
-    overview: "🧾 개요",
-    role: "👤 역할",
-    features: "✨ 주요 기능",
-    problem: "⚠️ 문제 상황",
-    solution: "🔧 해결 방안 및 구현 내용",
-    achievements: "✅ 성과",
-    problemSolving: "📌 문제 해결 및 개선",
-    company: "🏷️ 소속/프로젝트",
-    period: "⏱️ 기간",
-    contribution: "🎯 기여/범위",
+    technologies: "사용 기술",
+    links: "Links",
+    liveDemo: "Live Demo",
+    github: "GitHub",
+    overview: "개요",
+    role: "역할",
+    features: "주요 기능",
+    problem: "문제 상황",
+    solution: "해결 방안 및 구현 내용",
+    achievements: "성과",
+    problemSolving: "문제 해결 및 개선",
+    company: "소속/프로젝트",
+    period: "기간",
+    contribution: "기여/범위",
   },
   en: {
     sectionTitle: "Featured Projects",
     sectionSubtitle:
       "Here are some of the projects I've worked on. Each one represents a unique challenge and a learning opportunity.",
-    technologies: "🧩 Stack",
-    links: "🔗 Links",
-    liveDemo: "🚀 Live Demo",
-    github: "💻 GitHub",
-    overview: "🧾 Overview",
-    role: "👤 Role",
-    features: "✨ Key Features",
-    problem: "⚠️ Problem",
-    solution: "🔧 Solution",
-    achievements: "✅ Achievements",
-    problemSolving: "📌 Problem Solving",
-    company: "🏷️ Context",
-    period: "⏱️ Duration",
-    contribution: "🎯 Scope",
+    technologies: "Stack",
+    links: "Links",
+    liveDemo: "Live Demo",
+    github: "GitHub",
+    overview: "Overview",
+    role: "Role",
+    features: "Key Features",
+    problem: "Problem",
+    solution: "Solution",
+    achievements: "Achievements",
+    problemSolving: "Problem Solving",
+    company: "Context",
+    period: "Duration",
+    contribution: "Scope",
   },
 };

@@ -18,10 +18,12 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const savedLang = localStorage.getItem("language") as Language;
-    if (savedLang) {
+    if (savedLang === "ko" || savedLang === "en") {
       setLanguage(savedLang);
     }
   }, []);
+
+  useEffect(() => { document.documentElement.lang = language; }, [language]);
 
   const handleSetLanguage = (lang: Language) => {
     setLanguage(lang);

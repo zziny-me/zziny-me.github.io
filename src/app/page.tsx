@@ -7,13 +7,13 @@ import { Contact } from "@/components/sections/Contact";
 
 export default function Home() {
   return (
-    <main className="relative flex min-h-screen flex-col items-center">
+    <div className="relative flex min-h-screen flex-col items-center">
       <Hero />
-      <About />
       <Projects />
       <Experience />
+      <About />
       <Activities />
       <Contact />
-    </main>
+    </div>
   );
 }

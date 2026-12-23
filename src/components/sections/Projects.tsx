@@ -1,44 +1,113 @@
 "use client";
-
-import { Suspense } from "react";
+import { Suspense, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
-import {
-  PROJECTS,
-  PROJECT_CONTENT,
-} from "@/features/projects/constants/project-data";
+import { PROJECTS } from "@/features/projects/constants/project-data";
 import { ProjectItem } from "@/features/projects/components/ProjectItem";
 import { ProjectQueryModal } from "@/features/projects/components/ProjectQueryModal";
 
+const screens = [
+  "zziny-tools",
+  "admin-system",
+  "no-code-builder",
+  "terms-versioning",
+  "seo-growth",
+];
 export function Projects() {
   const { language } = useLanguage();
+  const ko = language === "ko";
+  const [index, setIndex] = useState(0);
+  const [filter, setFilter] = useState(0);
   const projects = PROJECTS[language];
-  const content = PROJECT_CONTENT[language];
-
+  const selected = projects.find((p) => p.id === screens[index])!;
+  const screen = selected.gallery![0];
+  const href = "/?project=" + selected.id + "#projects";
+  const company = ko ? "회사 프로젝트" : "Company Project";
+  const list = projects.filter(
+    (p) => !filter || (filter === 1 ? p.type === company : p.type !== company)
+  );
   return (
-    <section id="projects" className="relative py-24 sm:py-32 overflow-hidden bg-foreground text-background">
+    <section id="projects" className="container">
       <Suspense fallback={null}>
         <ProjectQueryModal />
       </Suspense>
-
-      <div className="container flex flex-col gap-14">
-        <div className="border-t border-background/25 pt-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-background/55">
-            02 — Selected Work
-          </p>
-          <h2 className="mt-10 max-w-4xl text-4xl font-semibold tracking-[-0.045em] sm:text-6xl">
-            문제를 해결한 <span className="text-primary">프로젝트</span>
-          </h2>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-background/60">
-            {content.sectionSubtitle}
-          </p>
-        </div>
-
-        <div className="divide-y divide-background/20 border-y border-background/20">
-          {projects.slice(0, 6).map((project, index) => (
-            <ProjectItem key={project.id} project={project} index={index} />
+      <div className="section-title">
+        <h2>Selected work</h2>
+        <div className="pager">
+          <span>
+            0{index + 1} / 0{screens.length}
+          </span>
+          {[-1, 1].map((step) => (
+            <button
+              key={step}
+              aria-label={
+                step === 1
+                  ? ko
+                    ? "다음 화면"
+                    : "Next preview"
+                  : ko
+                    ? "이전 화면"
+                    : "Previous preview"
+              }
+              onClick={() =>
+                setIndex((i) => (i + step + screens.length) % screens.length)
+              }
+            >
+              {step === 1 ? <ArrowRight /> : <ArrowLeft />}
+            </button>
           ))}
         </div>
       </div>
+      <article className="showcase" key={selected.id} aria-live="polite">
+        <Link className="screen" href={href} scroll={false}>
+          <Image
+            src={screen.src}
+            width={screen.width}
+            height={screen.height}
+            alt={screen.alt}
+          />
+        </Link>
+        <div>
+          <small>
+            {selected.company} &nbsp; / &nbsp; {selected.period}
+          </small>
+          <h3>{index === 0 ? "GIFly" : selected.title}</h3>
+          <p>{selected.description}</p>
+          <small>{selected.tags.slice(0, 4).join(" · ")}</small>
+          <div className="mt-8 flex gap-6">
+            <Link href={href} scroll={false}>
+              {ko ? "프로젝트 상세" : "Case study"}
+              <ArrowUpRight size={18} />
+            </Link>
+            {selected.link && selected.link !== "#" && (
+              <a href={selected.link} target="_blank" rel="noopener noreferrer">
+                {ko ? "서비스 방문" : "Live site"}
+                <ArrowUpRight size={18} />
+              </a>
+            )}
+          </div>
+        </div>
+      </article>
+      <div className="filters">
+        {(ko
+          ? ["전체", "회사", "개인·팀"]
+          : ["All", "Company", "Personal & team"]
+        ).map((f, i) => (
+          <button
+            key={f}
+            aria-pressed={i === filter}
+            onClick={() => setFilter(i)}
+          >
+            {f}
+          </button>
+        ))}
+        <span>{list.length} projects</span>
+      </div>
+      {list.map((p) => (
+        <ProjectItem key={p.id} project={p} />
+      ))}
     </section>
   );
 }

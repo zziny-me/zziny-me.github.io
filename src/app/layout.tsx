@@ -9,11 +9,11 @@ import { LanguageProvider } from "@/components/language-provider";
 export const metadata: Metadata = {
   title: "장혜진 | Frontend Web Developer",
   description:
-    "운영의 문제를 제품과 시스템으로 해결하는 Web Developer 장혜진의 포트폴리오입니다.",
+    "React와 Next.js로 커머스 서비스와 운영 도구를 개발하는 프론트엔드 개발자 장혜진의 포트폴리오입니다.",
   metadataBase: new URL("https://zziny-me.github.io"),
   openGraph: {
     title: "장혜진 | Frontend Web Developer",
-    description: "운영의 문제를 제품과 시스템으로 해결합니다.",
+    description: "커머스, 운영 자동화, 웹 성능 개선 사례를 소개합니다.",
     url: "https://zziny-me.github.io",
     siteName: "Hyejin Jang Portfolio",
     locale: "ko_KR",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "장혜진 | Frontend Web Developer",
-    description: "운영의 문제를 제품과 시스템으로 해결합니다.",
+    description: "커머스, 운영 자동화, 웹 성능 개선 사례를 소개합니다.",
   },
 };
 
@@ -40,7 +40,7 @@ export default function RootLayout({
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="light"
           enableSystem
           disableTransitionOnChange
         >

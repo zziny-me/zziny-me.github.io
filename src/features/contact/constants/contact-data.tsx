@@ -50,7 +50,7 @@ export const CONTACT_CONTENT = {
         icon: <Github className="w-6 h-6" />,
       },
       {
-        url: "https://www.linkedin.com",
+        url: "https://www.linkedin.com/in/%ED%98%9C%EC%A7%84-%EC%9E%A5-10893b237/",
         title: "LinkedIn Profile",
         description: "View LinkedIn profile",
         icon: <Linkedin className="w-6 h-6" />,

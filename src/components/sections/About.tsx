@@ -17,11 +17,11 @@ export function About() {
   return (
     <section
       id="about"
-      className="relative py-24 sm:py-32 overflow-hidden container"
+      className="relative py-16 sm:py-24 overflow-hidden container"
     >
       <div className="border-t border-foreground/15 pt-5">
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
-          01 — About
+          03 — about
         </p>
       </div>
 
@@ -47,7 +47,7 @@ export function About() {
               <Database className="h-4 w-4 text-primary" /> Core stack
             </h3>
             <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
-              {SKILLS.slice(0, 14).map((skill) => (
+              {SKILLS.map((skill) => (
                 <span key={skill} className="text-sm text-muted-foreground">
                   {skill}
                 </span>
