@@ -6,12 +6,21 @@ import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@/components/theme-provider";
 import { LanguageProvider } from "@/components/language-provider";
 
+const shareImage = {
+  url: "/og.png?v=2",
+  width: 1200,
+  height: 630,
+  type: "image/png",
+  alt: "zziny · 프론트엔드 개발자 장혜진 포트폴리오",
+};
+
 export const metadata: Metadata = {
   title: "장혜진 | Frontend Web Developer",
   description:
     "0에서 1을 만들어가는 프론트엔드 개발자, 장혜진입니다.",
   metadataBase: new URL("https://zziny-me.github.io"),
   openGraph: {
+    images: [shareImage],
     title: "장혜진 | Frontend Web Developer",
     description: "0에서 1을 만들어가는 프론트엔드 개발자, 장혜진입니다.",
     url: "https://zziny-me.github.io",
@@ -20,6 +29,7 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: {
+    images: [shareImage],
     card: "summary_large_image",
     title: "장혜진 | Frontend Web Developer",
     description: "0에서 1을 만들어가는 프론트엔드 개발자, 장혜진입니다.",
