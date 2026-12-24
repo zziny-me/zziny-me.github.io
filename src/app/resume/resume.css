@@ -1,0 +1,226 @@
+.cv-identity h1 span,
+.cv-points strong {
+  color: hsl(var(--primary));
+}
+.cv-contact a, .cv-actions, .cv-actions > :is(button, a) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cv-identity h1 {
+  font-size: 42px;
+  line-height: 1.1;
+  font-weight: 750;
+  letter-spacing: -.06em;
+}
+.cv-identity p {
+  margin-top: 6px;
+  font-weight: 600;
+  color: hsl(var(--primary));
+}
+.cv-contact, .resume-skill {
+  display: grid;
+}
+.cv-title {
+  font-weight: 700;
+  letter-spacing: -.045em;
+  border-bottom: 1.5px solid currentColor;
+}
+.cv-about p {
+  font-weight: 700;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.cv-points {
+  list-style: disc;
+  padding-left: 1.1em;
+}
+.cv-points li::marker {
+  color: hsl(var(--muted-foreground));
+}
+.cv-about .cv-points {
+  list-style: none;
+  padding: 0;
+}
+@media screen {
+  .resume-page {
+    width: min(90%, 1120px);
+    margin: 68px auto 110px;
+    display: grid;
+    grid-template-columns: 254px minmax(0, 1fr);
+    gap: clamp(48px, 8vw, 120px);
+    align-items: start;
+  }
+  .cv-profile {
+    position: sticky;
+    top: 112px;
+  }
+  .cv-contact {
+    margin: 32px 0;
+    gap: 13px;
+    font-size: 15px;
+  }
+  .cv-contact svg {
+    color: var(--gray);
+  }
+  .cv-contact a:hover, .cv-projects h3 a:hover {
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .cv-actions > :is(button, a) {
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+    width: 44px;
+    height: 44px;
+    border-radius: 9px;
+    border: var(--line);
+    transition: color .15s, background .15s;
+  }
+  .cv-actions > :is(button, a):hover,
+  .cv-actions > :is(button, a):focus-visible {
+    color: var(--blue);
+    background: hsl(var(--primary) / .07);
+    border-color: currentColor;
+  }
+  .cv-actions [role="status"] {
+    color: var(--blue);
+    font-size: 13px;
+  }
+  .cv-content {
+    counter-reset: chapter;
+  }
+  .cv-content section + section { margin-top: 64px; }
+  .cv-title {
+    font-size: 30px;
+    line-height: 1.2;
+    padding-bottom: 15px;
+    margin-bottom: 26px;
+  }
+  .cv-title::before {
+    counter-increment: chapter;
+    content: counter(chapter, decimal-leading-zero);
+    margin-right: 12px;
+    font: 600 14px monospace;
+    color: var(--blue);
+    vertical-align: 4px;
+  }
+  .cv-about .cv-title {
+    border: none;
+    font-size: 14px;
+    letter-spacing: .02em;
+    margin-bottom: 16px;
+    padding: 0;
+  }
+  .cv-about p {
+    font-size: clamp(30px, 3vw, 40px);
+    line-height: 1.27;
+  }
+  .cv-about p span { display: block; }
+  .cv-about .cv-points {
+    margin-top: 21px;
+    font-size: 17px;
+    line-height: 1.8;
+  }
+  .resume-experience + .resume-experience, .cv-projects > div + div {
+    margin-top: 34px;
+    border-top: var(--line);
+    padding-top: 32px;
+  }
+  .cv-content h3 {
+    font-size: 23px;
+    letter-spacing: -.04em;
+    line-height: 1.4;
+  }
+  .cv-projects h3 a::after {
+    content: " ↗";
+    color: var(--blue);
+    font-size: .8em;
+  }
+  .cv-content .text-xs {
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .cv-content .text-sm {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .cv-content .font-medium {
+    margin-top: 18px;
+    font-weight: 600;
+  }
+  .cv-points {
+    color: hsl(var(--foreground) / .79);
+    margin-top: 12px;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+  .cv-points li + li { margin-top: 6px; }
+  .cv-about li + li { margin-top: 0; }
+  .resume-skill {
+    grid-template-columns: 190px 1fr;
+    line-height: 1.65;
+  }
+  .resume-skill + .resume-skill, .cv-history > div + div {
+    margin-top: 14px;
+  }
+}
+@media screen and (max-width: 900px) {
+  .resume-page { display: block; margin: 36px auto 68px; }
+  .cv-profile { position: static; margin-bottom: 42px; }
+  .cv-identity h1 { font-size: 34px; }
+  .cv-identity p { font-size: 15px; margin-top: 3px; }
+  .cv-contact { grid-template-columns: repeat(2, 1fr); margin: 24px 0; }
+  .cv-content section + section { margin-top: 44px; }
+}
+@media screen and (max-width: 560px) {
+  .cv-actions { gap: 0; margin: -6px 0 -6px -6px; }
+  .cv-actions > :is(button, a) {
+    width: 32px;
+    height: 32px;
+    position: relative;
+    margin: 6px;
+    border-radius: 7px;
+  }
+  .cv-actions > :is(button, a)::before {
+    content: "";
+    position: absolute;
+    inset: -7px;
+  }
+  .cv-actions svg { width: 16px; height: 16px; }
+  .cv-contact { font-size: clamp(12px, 3.35vw, 14px); gap: 12px 4px; }
+  .cv-contact a { gap: 5px; }
+  .cv-contact svg { width: 14px; }
+
+  .cv-title { font-size: 26px; padding-bottom: 12px; margin-bottom: 20px; }
+  .cv-about p { font-size: 26px; }
+  .cv-about .cv-points, .cv-content .text-sm, .cv-points { font-size: 15px; }
+  .cv-about li + li { margin-top: 6px; }
+  .cv-content h3 { font-size: 20px; }
+  .cv-content .text-xs { font-size: 13px; }
+  .resume-skill { grid-template-columns: 1fr; gap: 2px; }
+  .cv-history > div { flex-direction: column; }
+}
+@media print {
+  .cv-profile, .cv-contact { display: grid; grid-template-columns: 1fr 1fr; }
+  .cv-profile { align-items: center; padding-bottom: 14px; border-bottom: 2px solid; }
+  .cv-contact { gap: 6px; font-size: 10px; }
+  .cv-contact svg { width: 12px; }
+  .cv-actions, .cv-about .cv-title { display: none; }
+  .cv-content section { margin-top: 20px; }
+  .cv-about p { font-size: 17px; margin-bottom: 6px; }
+  .cv-title { font-size: 19px; padding-bottom: 4px; margin-bottom: 12px; }
+  .cv-points { margin-top: 6px; }
+  .cv-points li + li { margin-top: 3px; }
+  .cv-content .text-sm, .resume-skill { font-size: 11px; }
+  .cv-content .text-xs { font-size: 10px; }
+  .cv-content h3 { font-size: 15px; }
+  .resume-experience + .resume-experience, .cv-projects > div + div {
+    border-top: 1px solid #ddd;
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+  .resume-skill { grid-template-columns: 150px 1fr; }
+  .resume-skill + .resume-skill, .cv-history > div + div { margin-top: 8px; }
+}
