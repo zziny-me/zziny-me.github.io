@@ -48,18 +48,14 @@ export function ProjectQueryModal({ enabled = true }: ProjectQueryModalProps) {
         className={
           isBackoffice
             ? "max-w-[1440px] w-[calc(100vw-1rem)] sm:w-[calc(100vw-2rem)] p-0 pt-12 rounded-lg [&>button]:top-2 [&>button]:right-2 [&>button]:bg-background [&>button]:p-2 [&>button]:opacity-100 [&>button]:z-10"
-            : "max-w-5xl w-[calc(100vw-2rem)] p-0 rounded-lg"
+            : "max-w-5xl w-[calc(100vw-2rem)] p-0 rounded-lg [&>button]:bg-background [&>button]:p-2 [&>button]:right-2 [&>button]:top-2 [&>button]:z-10"
         }
-        onOpenAutoFocus={
-          isBackoffice
-            ? (event) => {
-                event.preventDefault();
-                (event.target as HTMLElement)
-                  .querySelector<HTMLElement>("[data-project-scroll]")
-                  ?.focus({ preventScroll: true });
-              }
-            : undefined
-        }
+        onOpenAutoFocus={(event) => {
+          event.preventDefault();
+          (event.target as HTMLElement)
+            .querySelector<HTMLElement>("[data-project-scroll]")
+            ?.focus({ preventScroll: true });
+        }}
         onCloseAutoFocus={
           isBackoffice
             ? (event) => {
@@ -76,12 +72,12 @@ export function ProjectQueryModal({ enabled = true }: ProjectQueryModalProps) {
       >
         <DialogTitle className="sr-only">Project details</DialogTitle>
         <div
-          data-project-scroll={isBackoffice || undefined}
-          tabIndex={isBackoffice ? -1 : undefined}
+          data-project-scroll=""
+          tabIndex={-1}
           className={
             isBackoffice
               ? "min-w-0 max-h-[calc(92dvh-3rem)] overflow-auto overscroll-contain scroll-pt-2 outline-none"
-              : "max-h-[85vh] overflow-auto"
+              : "min-w-0 max-h-[88dvh] overflow-auto overscroll-contain outline-none"
           }
         >
           <ProjectDetail

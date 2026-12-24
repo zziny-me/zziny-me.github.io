@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { ExternalLink, Github, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
-import BackofficeDemo from "./backoffice/BackofficeDemo";
+import { CaseStudy } from "./CaseStudy";
 import { useLanguage } from "@/components/language-provider";
 
 function renderTextWithLinks(text: string) {
@@ -56,6 +56,16 @@ export function ProjectDetail({
     notFound();
   }
 
+  if (project.cases) {
+    return (
+      <CaseStudy
+        key={project.id}
+        project={project}
+        standalone={showBackButton}
+      />
+    );
+  }
+
   const sectionLabels =
     language === "ko"
       ? {
@@ -88,33 +98,21 @@ export function ProjectDetail({
 
   const resultItems = project.details?.achievements ?? [];
 
-  const studies =
-    project.cases ??
-    (project.details
-      ? [
-          {
-            title: project.title,
-            problem: problemItems,
-            solution: processItems,
-            achievements: resultItems,
-          },
-        ]
-      : []);
-
-  const isBackoffice = project.id === "admin-initial-setup";
-
-  const SectionHeading = studies.length > 1 ? "h3" : "h2";
+  const studies = project.details
+    ? [
+        {
+          title: project.title,
+          problem: problemItems,
+          solution: processItems,
+          achievements: resultItems,
+        },
+      ]
+    : [];
 
   return (
-    <div
-      className={
-        isBackoffice
-          ? "container max-w-[1440px] px-4 pb-7 sm:px-7"
-          : "container max-w-4xl py-12 md:py-20"
-      }
-    >
+    <div className="container max-w-4xl py-12 md:py-20">
       {showBackButton && (
-        <div className={isBackoffice ? "my-5" : "mb-8"}>
+        <div className="mb-8">
           <Button asChild variant="ghost" className="pl-0 hover:pl-0">
             <Link
               href="/#projects"
@@ -127,9 +125,9 @@ export function ProjectDetail({
         </div>
       )}
 
-      <div className={isBackoffice ? "grid grid-cols-1 gap-5" : "grid gap-8"}>
+      <div className="grid gap-8">
         {/* 프로젝트 정보 */}
-        <div className={isBackoffice ? "space-y-3" : "space-y-6"}>
+        <div className="space-y-6">
           <div className="flex items-start justify-between gap-4">
             <div className="space-y-1">
               <Badge
@@ -139,9 +137,7 @@ export function ProjectDetail({
                     ? "default"
                     : "secondary"
                 }
-                className={
-                  isBackoffice && !showBackButton ? "absolute top-3" : "mb-2"
-                }
+                className="mb-2"
               >
                 {project.type}
               </Badge>
@@ -237,8 +233,6 @@ export function ProjectDetail({
               ))}
             </div>
           )
-        ) : isBackoffice ? (
-          <BackofficeDemo />
         ) : project.imageUrl ? (
           <div className="aspect-video w-full overflow-hidden rounded-sm border border-foreground/10 bg-muted/50 flex items-center justify-center relative">
             <Image
@@ -339,9 +333,9 @@ export function ProjectDetail({
                         <span className="text-xs font-semibold tabular-nums tracking-[0.16em] text-primary">
                           0{i + 1}
                         </span>
-                        <SectionHeading className="text-xl font-semibold tracking-tight">
+                        <h2 className="text-xl font-semibold tracking-tight">
                           {section.title}
-                        </SectionHeading>
+                        </h2>
                       </div>
                       <ul className="min-w-0 space-y-3 text-foreground [overflow-wrap:anywhere]">
                         {section.items.map((item, index) => (
