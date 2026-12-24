@@ -1,35 +1,38 @@
-import { ReactNode } from "react";
-
-export interface AboutContent {
-  title: ReactNode;
-  description: ReactNode;
-}
-
-export const SKILLS = [
-  "React",
-  "Next.js",
-  "React Native",
-  "NestJS",
-  "Prisma",
-  "PostgreSQL",
-  "MySQL",
-  "Redis",
-  "TypeScript",
-  "Zustand",
-  "React Query",
-  "Tailwind CSS",
-  "Vercel",
-  "GitHub Actions",
-  "Datadog",
-  "Git",
-  "DataGrip",
-  "Storybook",
-  "Redux Toolkit",
-  "Shadcn/UI",
-];
+export const SKILLS = {
+  Frontend: ["TypeScript", "React", "Next.js", "React Native"],
+  "State & UI": [
+    "TanStack Query",
+    "Zustand",
+    "TanStack Table",
+    "Tailwind CSS",
+    "Storybook",
+  ],
+  Backend: ["NestJS", "Prisma", "PostgreSQL", "Redis"],
+  "Build & Deploy": ["Turborepo", "GitHub Actions", "Vercel", "Cloudflare"],
+  "Monitoring & Analytics": ["Sentry", "GA4", "Google Tag Manager"],
+};
 export const ABOUT_TEXTS = {
-  ko: { titlePrefix: "반복되는 수기 업무를", titleHighlight: "사용할 수 있는 제품으로", description: "React와 Next.js로 커머스 서비스와 운영 도구를 개발하는 프론트엔드 개발자 장혜진입니다. 회계팀의 엑셀 정산을 자동화하고, 운영자가 직접 쇼핑몰 홈을 편집할 수 있는 도구를 만들었습니다. 개인 프로젝트인 AI 사주 리포트 서비스에서는 설문부터 결제, 리포트 열람까지 모바일 웹 개발을 맡았습니다." },
-  en: { titlePrefix: "Turning manual workflows", titleHighlight: "into usable products", description: "I am Hyejin Jang, a frontend developer building commerce services and operations tools with React and Next.js. I automated spreadsheet-based settlements for accounting and built a storefront editor for operators. For my AI Saju Report Service, I built the mobile web flow from questionnaire to checkout and report viewing." },
+  ko: {
+    headline: "0에서 1을 만들어가는 프론트엔드 개발자, 장혜진입니다.",
+    titlePrefix: "0에서 1을 만들어가는",
+    titleHighlight: "프론트엔드 개발자",
+    points: [
+      "정리되지 않은 요구사항을 구체화하고 서비스 구조를 설계합니다.",
+      "사용자와 운영자의 문제를 이해하고 실제 기능으로 구현합니다.",
+      "초기 서비스 기획부터 개발·출시·운영 및 성능 개선까지 경험했습니다.",
+    ],
+  },
+  en: {
+    headline:
+      "I’m Hyejin Jang, a frontend developer who takes products from zero to one.",
+    titlePrefix: "Frontend development",
+    titleHighlight: "from zero to one",
+    points: [
+      "I clarify open requirements and design how a service fits together.",
+      "I turn problems that users and operators face into working features.",
+      "I’ve taken products from planning through development, launch, operations and performance optimization.",
+    ],
+  },
 };
 export const PROFILE_INFO = {
   ko: { role: "Frontend Developer", location: "서울, 대한민국" },

@@ -23,7 +23,15 @@ export function ProjectItem({ project: p }: { project: Project }) {
             ? ko
               ? "화면 약 140개 · API 모듈 72개"
               : "~140 screens · 72 API modules"
-            : p.tags.slice(0, 3).join(" / ")}
+            : p.id === "zziny-tools"
+              ? p.period
+              : p.id === "seo-growth"
+                ? "Google Search Console"
+                : p.id === "product-lcp"
+                  ? ko
+                    ? "메인 13.5초 → 8.4초 · 상세 15.2초 → 4.3초"
+                    : "Home 13.5s → 8.4s · Product 15.2s → 4.3s"
+                  : p.tags.slice(0, 3).join(" / ")}
       </span>
       <ArrowUpRight />
     </Link>

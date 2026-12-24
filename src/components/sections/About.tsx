@@ -1,6 +1,5 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
 import { Database } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 import {
@@ -38,21 +37,27 @@ export function About() {
         </div>
 
         <div>
-          <p className="whitespace-pre-line text-lg leading-8 text-muted-foreground">
-            {texts.description}
-          </p>
+          <ul className="list-disc space-y-2 pl-5 text-lg leading-8 text-muted-foreground">
+            {texts.points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
 
           <div className="mt-12 border-t border-foreground/15 pt-6">
             <h3 className="flex items-center gap-2 text-sm font-semibold">
-              <Database className="h-4 w-4 text-primary" /> Core stack
+              <Database className="h-4 w-4 text-primary" /> Tech Stack
             </h3>
-            <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
-              {SKILLS.map((skill) => (
-                <span key={skill} className="text-sm text-muted-foreground">
-                  {skill}
-                </span>
+            <dl className="mt-4 space-y-3 text-sm">
+              {Object.entries(SKILLS).map(([label, skills]) => (
+                <div
+                  key={label}
+                  className="grid gap-1 sm:grid-cols-[10rem_1fr]"
+                >
+                  <dt className="font-semibold">{label}</dt>
+                  <dd className="text-muted-foreground">{skills.join(", ")}</dd>
+                </div>
               ))}
-            </div>
+            </dl>
           </div>
         </div>
       </div>

@@ -3,8 +3,8 @@ export const LATEST_PROJECTS: Record<"ko" | "en", Project[]> = {
   "ko": [
     {
       "id": "product-lcp",
-      "title": "상품 상세 LCP 15.2초 → 4.3초",
-      "description": "상품 이미지 최적화로 모바일 Lighthouse 기준 LCP를 단축했습니다.",
+      "title": "커머스 메인·상품 상세 LCP 개선",
+      "description": "커머스 메인 페이지 리뉴얼 및 웹폰트·이미지 최적화로 메인 LCP 13.5초 → 8.4초, 상품 상세 LCP 15.2초 → 4.3초 단축 (운영 환경, Lighthouse 모바일)",
       "tags": [
         "Next.js",
         "Image optimization",
@@ -16,9 +16,9 @@ export const LATEST_PROJECTS: Record<"ko" | "en", Project[]> = {
       "company": "PopPop",
       "period": "2025.07 – 현재",
       "details": {
-        "overview": "상품 이미지 최적화로 모바일 Lighthouse 기준 LCP를 단축했습니다.",
+        "overview": "커머스 메인 페이지 리뉴얼 및 웹폰트·이미지 최적화로 메인 LCP 13.5초 → 8.4초, 상품 상세 LCP 15.2초 → 4.3초 단축 (운영 환경, Lighthouse 모바일)",
         "role": [
-          "상품 상세 프론트엔드 성능 개선"
+          "커머스 메인 리뉴얼 및 상품 상세 성능 개선"
         ],
         "stack": [
           "Next.js",
@@ -26,70 +26,75 @@ export const LATEST_PROJECTS: Record<"ko" | "en", Project[]> = {
           "Lighthouse"
         ],
         "features": [
-          "상품 이미지 최적화"
+          "웹폰트·이미지 최적화"
         ],
         "problem": [
           "상품 상세 화면의 모바일 LCP가 15.2초"
         ],
         "solution": [
           "캐러셀에서 Next.js 이미지 최적화를 우회하던 설정 제거, 표시 크기에 맞춘 리사이징·WebP 변환 적용",
-        "API 서버 사전 연결 설정 추가"
+          "API 서버 사전 연결 설정 추가"
         ],
         "achievements": [
-          "모바일 Lighthouse 기준 LCP 15.2초 → 4.3초, 성능 점수 55 → 73점",
-        "개발 환경 대표 이미지 692KB → 25KB",
-        "같은 상품에서 개선 전 1회와 개선 후 6회 중앙값 비교; 전체 전송량 21.6MB → 20.0MB"
+          "운영 환경 Lighthouse 모바일 기준 메인 LCP 13.5초 → 8.4초",
+          "운영 환경 Lighthouse 모바일 기준 상품 상세 LCP 15.2초 → 4.3초, 성능 점수 55 → 73점",
+          "개발 환경 대표 이미지 692KB → 25KB",
+          "같은 상품에서 개선 전 1회와 개선 후 6회 중앙값 비교; 전체 전송량 21.6MB → 20.0MB"
         ]
       }
     },
     {
       "id": "ai-saju-report",
       "title": "AI 사주 리포트 서비스",
-      "description": "사용자 정보 입력부터 결제, 개인 맞춤형 AI 리포트 열람까지 모바일 웹을 개발했습니다.",
+      "description": "대화형 설문을 통해 개인 맞춤형 AI 사주 리포트를 제공하는 모바일 웹 서비스",
       "tags": [
         "Mobile web",
-        "Payment",
-        "AI report UI"
+        "GA4",
+        "GTM",
+        "JSON"
       ],
       "link": "",
       "github": "",
-      "type": "개인 프로젝트",
-      "company": "개인 프로젝트",
+      "type": "2인 사이드 프로젝트",
+      "company": "2인 사이드 프로젝트",
       "period": "2026.04 – 현재",
       "details": {
-        "overview": "사용자 정보 입력부터 결제, 개인 맞춤형 AI 리포트 열람까지 모바일 웹을 개발했습니다.",
-        "role": [
-          "모바일 웹 프론트엔드 개발"
+        "overview": "대화형 설문을 통해 개인 맞춤형 AI 사주 리포트를 제공하는 모바일 웹 서비스",
+        "problem": [
+          "설문부터 결제와 리포트 열람까지 하나의 사용자 흐름 필요"
         ],
+        "role": [],
         "stack": [
           "Mobile web",
-          "Payment",
-          "AI report UI"
+          "GA4",
+          "GTM",
+          "JSON"
         ],
         "features": [
-          "토스페이먼츠·NHN KCP 연동",
-          "휴대폰 인증 기반 비회원 결제",
-          "상품별 설정에 따른 이미지·텍스트 리포트 UI"
-        ],
-        "problem": [
-          "설문부터 결제와 리포트 열람까지 하나의 사용자 흐름 필요",
-          "로딩 이미지 6장의 총용량 9.14MB"
-        ],
-        "solution": [
-          "구매·결제·리포트 화면 구현",
-          "로딩 이미지 최적화"
+          "백엔드 개발자와 서비스를 공동 기획하고 전체 UI/UX 디자인 및 프론트엔드 개발 전담",
+          "GA4·GTM 기반 구매 퍼널 분석을 통해 주요 이탈 구간을 파악하고 설문 응답 복원 기능 및 상품 리뷰 섹션 도입",
+          "회원가입 단계의 사용자 이탈을 줄이기 위해 휴대폰 인증 기반 비회원 결제 구현",
+          "상품별 JSON 설정에 따라 이미지·텍스트 블록을 동적으로 조합하는 모듈형 리포트 UI 설계 및 구현"
         ],
         "achievements": [
-          "유료 결제 200건 이상",
-          "로딩 이미지 총용량 9.14MB → 1.59MB (82.6% 절감)"
+          "유료 결제 200건 이상 달성 · 2026.09.18 – 2026.12.21 서비스 실적"
         ]
-      }
+      },
+      "contribution": "Frontend Developer (2인 사이드 프로젝트)"
     },
     {
       "id": "zziny-tools",
-      "gallery": [{ "src": "/assets/projects/gifly-public.png", "alt": "GIFly video to GIF converter", "caption": "GIFly · video to GIF", "width": 1360, "height": 850 }],
-      "title": "zziny tools · GIFly",
-      "description": "동영상과 GIF를 서버에 업로드하지 않고 브라우저에서 변환하는 무료 웹 도구를 공개 배포했습니다.",
+      "gallery": [
+        {
+          "src": "/assets/projects/gifly-public.png",
+          "alt": "GIFly video to GIF converter",
+          "caption": "GIFly · video to GIF",
+          "width": 1360,
+          "height": 850
+        }
+      ],
+      "title": "zziny tools",
+      "description": "동영상·이미지 변환, 영문 주소 변환 등 일상에 필요한 무료 웹 도구를 개발하고 운영하는 서비스",
       "tags": [
         "Vanilla JS",
         "Vite",
@@ -100,9 +105,9 @@ export const LATEST_PROJECTS: Record<"ko" | "en", Project[]> = {
       "github": "",
       "type": "개인 프로젝트",
       "company": "개인 프로젝트",
-      "period": "2026.12",
+      "period": "2026.12 – 현재",
       "details": {
-        "overview": "동영상과 GIF를 서버에 업로드하지 않고 브라우저에서 변환하는 무료 웹 도구를 공개 배포했습니다.",
+        "overview": "동영상·이미지 변환, 영문 주소 변환 등 일상에 필요한 무료 웹 도구를 개발하고 운영하는 서비스",
         "role": [
           "기획·구현·배포"
         ],
@@ -125,9 +130,7 @@ export const LATEST_PROJECTS: Record<"ko" | "en", Project[]> = {
           "변환 도구별 가이드, canonical, sitemap 구성"
         ],
         "achievements": [
-          "두 변환 도구 공개 배포",
-          "16개 테스트 및 빌드 통과",
-          "Google·네이버·Bing 사이트맵 제출 완료 (검색 노출 여부는 확인 중)"
+          "동영상·이미지 변환 및 영문 주소 변환 도구 운영"
         ]
       }
     }
@@ -135,8 +138,8 @@ export const LATEST_PROJECTS: Record<"ko" | "en", Project[]> = {
   "en": [
     {
       "id": "product-lcp",
-      "title": "Product detail LCP: 15.2s → 4.3s",
-      "description": "Optimized product images to improve LCP in mobile Lighthouse.",
+      "title": "Improving homepage and product page LCP",
+      "description": "Redesigned the storefront homepage and optimized web fonts and images. Production mobile Lighthouse LCP fell from 13.5s to 8.4s on the homepage and from 15.2s to 4.3s on product pages.",
       "tags": [
         "Next.js",
         "Image optimization",
@@ -148,9 +151,9 @@ export const LATEST_PROJECTS: Record<"ko" | "en", Project[]> = {
       "company": "PopPop",
       "period": "2025.07 – Present",
       "details": {
-        "overview": "Optimized product images to improve LCP in mobile Lighthouse.",
+        "overview": "Redesigned the storefront homepage and optimized web fonts and images. Production mobile Lighthouse LCP fell from 13.5s to 8.4s on the homepage and from 15.2s to 4.3s on product pages.",
         "role": [
-          "Frontend performance optimization"
+          "Homepage redesign and product page performance optimization"
         ],
         "stack": [
           "Next.js",
@@ -158,70 +161,75 @@ export const LATEST_PROJECTS: Record<"ko" | "en", Project[]> = {
           "Lighthouse"
         ],
         "features": [
-          "Product image optimization"
+          "Web font and image optimization"
         ],
         "problem": [
           "Mobile product detail LCP was 15.2s."
         ],
         "solution": [
           "Removed the setting that bypassed Next.js image optimization in the carousel; resized images for display and converted them to WebP.",
-        "Added a preconnect to the API server."
+          "Added a preconnect to the API server."
         ],
         "achievements": [
-          "Mobile Lighthouse LCP reduced from 15.2s to 4.3s; score improved from 55 to 73.",
-        "Representative image size in development: 692 KB to 25 KB.",
-        "Compared one pre-change run against the median of six post-change runs for the same product; total transfer size was 21.6 MB to 20.0 MB."
+          "Homepage LCP in production (Lighthouse mobile): 13.5s → 8.4s",
+          "Product page in production (Lighthouse mobile): LCP 15.2s → 4.3s, performance score 55 → 73",
+          "Representative image size in development: 692 KB to 25 KB.",
+          "Compared one pre-change run against the median of six post-change runs for the same product; total transfer size was 21.6 MB to 20.0 MB."
         ]
       }
     },
     {
       "id": "ai-saju-report",
       "title": "AI Saju Report Service",
-      "description": "Built the mobile web flow from user information and checkout through personalized AI report viewing.",
+      "description": "A mobile web service that uses a conversational questionnaire to deliver personalized AI Saju reports.",
       "tags": [
         "Mobile web",
-        "Payment",
-        "AI report UI"
+        "GA4",
+        "GTM",
+        "JSON"
       ],
       "link": "",
       "github": "",
-      "type": "Personal Project",
-      "company": "Personal project",
+      "type": "Two-person side project",
+      "company": "Two-person side project",
       "period": "2026.04 – Present",
       "details": {
-        "overview": "Built the mobile web flow from user information and checkout through personalized AI report viewing.",
-        "role": [
-          "Mobile web frontend development"
+        "overview": "A mobile web service that uses a conversational questionnaire to deliver personalized AI Saju reports.",
+        "problem": [
+          "Users needed a continuous path from the questionnaire through checkout to their report."
         ],
+        "role": [],
         "stack": [
           "Mobile web",
-          "Payment",
-          "AI report UI"
+          "GA4",
+          "GTM",
+          "JSON"
         ],
         "features": [
-          "Toss Payments and NHN KCP integration",
-          "Guest checkout with phone verification",
-          "Product-configured image and text report UI"
-        ],
-        "problem": [
-          "Needed a unified questionnaire, payment, and report viewing flow.",
-          "Six loading images totaled 9.14 MB."
-        ],
-        "solution": [
-          "Implemented checkout, payment, and report screens.",
-          "Optimized loading images."
+          "Co-planned the service with a backend developer and owned all UI/UX design and frontend development.",
+          "Used GA4 and Google Tag Manager to identify drop-off points in the purchase funnel, then added questionnaire recovery and a product review section.",
+          "Implemented guest checkout with phone verification to reduce drop-off at sign-up.",
+          "Designed and built a modular report UI that dynamically combines image and text blocks based on each product’s JSON configuration."
         ],
         "achievements": [
-          "200+ paid transactions",
-          "Reduced total loading-image size from 9.14 MB to 1.59 MB (82.6%)."
+          "200+ paid transactions · Service results, Sep 18 – Dec 21, 2026"
         ]
-      }
+      },
+      "contribution": "Frontend Developer (two-person side project)"
     },
     {
       "id": "zziny-tools",
-      "gallery": [{ "src": "/assets/projects/gifly-public.png", "alt": "GIFly video to GIF converter", "caption": "GIFly · video to GIF", "width": 1360, "height": 850 }],
-      "title": "zziny tools · GIFly",
-      "description": "Published free browser-based video and GIF conversion tools that do not upload files to a server.",
+      "gallery": [
+        {
+          "src": "/assets/projects/gifly-public.png",
+          "alt": "GIFly video to GIF converter",
+          "caption": "GIFly · video to GIF",
+          "width": 1360,
+          "height": 850
+        }
+      ],
+      "title": "zziny tools",
+      "description": "I build and maintain free web tools for everyday tasks, including video and image conversion and converting Korean addresses into English.",
       "tags": [
         "Vanilla JS",
         "Vite",
@@ -232,9 +240,9 @@ export const LATEST_PROJECTS: Record<"ko" | "en", Project[]> = {
       "github": "",
       "type": "Personal Project",
       "company": "Personal project",
-      "period": "2026.12",
+      "period": "2026.12 – Present",
       "details": {
-        "overview": "Published free browser-based video and GIF conversion tools that do not upload files to a server.",
+        "overview": "I build and maintain free web tools for everyday tasks, including video and image conversion and converting Korean addresses into English.",
         "role": [
           "Product planning, development, deployment"
         ],
@@ -257,9 +265,7 @@ export const LATEST_PROJECTS: Record<"ko" | "en", Project[]> = {
           "Added tool guides, canonical URLs and a sitemap."
         ],
         "achievements": [
-          "Deployed both tools.",
-          "16 tests and production build passed.",
-          "Submitted sitemaps to Google, Naver and Bing; indexing is pending."
+          "Maintain tools for video, image and address conversion."
         ]
       }
     }

@@ -1,4 +1,5 @@
 "use client";
+import { ABOUT_TEXTS } from "@/features/about/constants/about-data";
 import { Knot } from "./Knot";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -11,27 +12,28 @@ const results = [
     "4.3s",
     "상품 상세 LCP",
     "Product page LCP",
-    "PopPop · Mobile Lighthouse",
+    "PopPop · Lighthouse mobile",
   ],
   [
     "react-context-optimization",
     "8s",
     "0.1s",
-    "모달 렌더링",
-    "Modal rendering",
-    "GS Retail · React",
+    "버튼 클릭 → 모달 표시",
+    "Click to modal display",
+    "Raint · GS Retail",
   ],
   [
     "seo-growth",
     "0",
     "10,000",
-    "월 자연 검색 유입 증가에 기여",
-    "Monthly organic visits · contributed",
-    "BALANCE · SEO",
+    "구글 검색 월 클릭수 증가에 기여",
+    "Monthly Google Search clicks · contributed",
+    "Balance · Google Search Console",
   ],
 ];
 export function Hero() {
-  const ko = useLanguage().language === "ko";
+  const { language } = useLanguage();
+  const ko = language === "ko";
   return (
     <section className="container intro">
       <div className="cover">
@@ -41,21 +43,8 @@ export function Hero() {
             <br />
             Developer<span>.</span>
           </h1>
-          <p>
-            {ko ? (
-              <>
-                <strong>장혜진</strong>입니다. React와 Next.js로 커머스 서비스를
-                만듭니다. <br />
-                상품 상세 페이지의 로딩 시간을 줄이고 수기 정산을
-                시스템화했습니다.
-              </>
-            ) : (
-              <>
-                I’m <strong>Hyejin Jang</strong>. I build commerce tools with
-                React and Next.js, <br />
-                from faster product pages to settlement workflows.
-              </>
-            )}
+          <p className="max-w-[58%] text-balance">
+            <strong>{ABOUT_TEXTS[language].headline}</strong>
           </p>
         </div>
         <Knot />

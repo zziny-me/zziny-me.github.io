@@ -73,9 +73,9 @@ export function Projects() {
           <small>
             {selected.company} &nbsp; / &nbsp; {selected.period}
           </small>
-          <h3>{index === 0 ? "GIFly" : selected.title}</h3>
+          <h3>{selected.title}</h3>
           <p>{selected.description}</p>
-          <small>{selected.tags.slice(0, 4).join(" · ")}</small>
+          {selected.id !== "zziny-tools" && <small>{selected.tags.slice(0, 4).join(" · ")}</small>}
           <div className="mt-8 flex gap-6">
             <Link href={href} scroll={false}>
               {ko ? "프로젝트 상세" : "Case study"}
@@ -83,7 +83,7 @@ export function Projects() {
             </Link>
             {selected.link && selected.link !== "#" && (
               <a href={selected.link} target="_blank" rel="noopener noreferrer">
-                {ko ? "서비스 방문" : "Live site"}
+                {ko ? "서비스 바로가기" : "Live site"}
                 <ArrowUpRight size={18} />
               </a>
             )}

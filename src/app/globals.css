@@ -103,6 +103,16 @@
   .resume-sheet li {
     break-inside: avoid;
   }
+  .resume-skill {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+  }
+  .resume-experience {
+    break-inside: avoid;
+  }
+  .resume-sheet li {
+    line-height: 1.42;
+  }
   .resume-personal {
     break-before: page;
   }
@@ -526,6 +536,9 @@ html[lang="ko"] li {
     margin-left: 5px;
     padding: 8px 13px;
     font-size: 13px;
+  }
+  .intro {
+    overflow-x: clip;
   }
   .cover {
     display: block;

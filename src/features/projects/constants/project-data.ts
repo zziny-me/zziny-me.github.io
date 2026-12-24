@@ -64,8 +64,8 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
       id: "admin-initial-setup",
       title: "Backoffice 2.0",
       description:
-        "약 140개 화면의 이커머스 백오피스 개발을 주도하고 72개 API 모듈의 호출·타입·쿼리 구조를 표준화했습니다.",
-      tags: ["Next.js", "Zustand", "Shadcn/UI", "NestJS"],
+        "소셜 커머스 플랫폼 팝팝의 웹앱·백오피스 프론트엔드 아키텍처를 설계·구축하고 약 140개 화면의 백오피스 개발을 주도했습니다. 72개 API 모듈에 공통 설계 규칙을 적용했습니다.",
+      tags: ["Next.js", "Zustand", "Shadcn/UI", "TanStack Query"],
       link: "#",
       github: "#",
       type: "회사 프로젝트",
@@ -79,7 +79,7 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
           "서비스의 관리자 화면을 처음부터 구축하는 작업으로, 초기에는 디자인이나 기획서 없이 개발자가 구조와 흐름을 정해야 했습니다.",
         role: [
           "관리자 페이지 초기 아키텍처 및 폴더 구조 설계",
-          "Next.js + NestJS 기반 풀스택 개발",
+          "Turborepo 기반 모노레포 및 공용 패키지 구축",
           "Shadcn/ui 기반 공통 컴포넌트 라이브러리 구축",
           "CI/CD 파이프라인 구축",
         ],
@@ -87,8 +87,8 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
           "Next.js",
           "Zustand",
           "Shadcn/UI",
-          "NestJS",
-          "Prisma",
+          "TanStack Query",
+          "Turborepo",
           "Vercel",
         ],
         features: [
@@ -104,7 +104,7 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
         solution: [
           "주요 도메인(상품 관리, 주문 관리, 정산, 쿠폰 등) 별 정보 구조를 정리하고 UX 흐름 도식화",
           "shadcn/ui 기반 디자인 시스템 정의: 버튼, 테이블, 필터, 셀렉트 등 공통 UI 컴포넌트화",
-          "NestJS + Prisma 기반 API 설계 및 DB 모델 구조 정의",
+          "API 호출과 요청·응답 타입, TanStack Query 기반 조회·변경 로직 분리",
           "vercel.json 설정과 GitHub Actions 연동을 통해 무중단 배포 환경 구축",
         ],
         achievements: [
@@ -234,16 +234,16 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
     },
     {
       id: "seo-growth",
-      title: "월 자연 검색 유입 0 → 10,000명 증가에 기여",
+      title: "구글 검색 월 클릭수 0회 → 1만 회 증가에 기여",
       description:
-        "검색 엔진이 읽을 수 있는 기술 구조와 에디터의 콘텐츠 생산 환경을 함께 개선해 6개월 만에 월 자연 검색 유입을 성장시켰습니다.",
+        "마케터와 키워드 전략을 수립하고 SSR·동적 메타데이터·JSON-LD를 적용해 구글 검색 월 클릭수 증가에 기여했습니다. (Google Search Console 기준)",
       tags: ["Next.js", "Semantic HTML", "Sitemap", "Content Editor"],
       link: "#",
       github: "#",
       type: "회사 프로젝트",
       company: "BALANCE",
       period: "6개월",
-      contribution: "기여도 100%",
+      contribution: "기술 SEO 개발 · 마케터와 키워드 전략 수립",
       icon: "📈",
       gallery: [
         {
@@ -256,7 +256,7 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
       ],
       details: {
         overview:
-          "초기 커머스 서비스의 자연 검색 유입이 없어 신규 사용자 확보를 마케팅 비용에 의존하고 있었습니다.",
+          "초기 커머스 서비스의 구글 검색 월 클릭수가 0회여서 신규 사용자 확보를 마케팅 비용에 의존하고 있었습니다.",
         role: [
           "기술 SEO 진단 및 개선 항목 설계",
           "시맨틱 마크업·메타데이터·동적 사이트맵 구현",
@@ -281,14 +281,14 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
           "검색 데이터를 분석해 최근 인기 검색어와 사용자의 검색 의도에 맞는 콘텐츠 주제를 제안",
         ],
         achievements: [
-          "적용 6개월 만에 월 자연 검색 유입 0명 → 10,000명 달성",
+          "Google Search Console 기준 구글 검색 월 클릭수 0회 → 1만 회 증가에 기여",
           "기술 SEO와 콘텐츠 생산 프로세스를 연결해 지속 가능한 유입 경로 확보",
         ],
       },
     },
     {
       id: "react-context-optimization",
-      title: "모달 렌더링 8초 → 0.1초",
+      title: "모달 표시 시간 8초 → 0.1초",
       description:
         "팀에 상태관리 기준이 정립되지 않아 하나의 Context를 공유하던 구조를 분석·개선하고, 기술 공유를 통해 재발 방지 기준까지 만들었습니다.",
       tags: ["React 18", "Zustand", "MobX"],
@@ -324,7 +324,7 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
           "개선 후 기술 공유회를 열어 React 렌더링 원리, Context 전파 범위, 상태 분리 기준을 실제 사례와 함께 설명",
         ],
         achievements: [
-          "특정 화면의 초기 로딩 속도가 8초 → 0.1초 수준으로 대폭 개선",
+          "버튼 클릭부터 모달이 표시될 때까지 걸린 시간 8초 → 0.1초 단축",
           "팀이 이후 기능에서 같은 문제를 반복하지 않도록 Context와 전역 상태 사용 기준 공유",
         ],
       },
@@ -590,7 +590,7 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
           "Defined settlement logic in consultation with the finance team (unsettled vs settled distinction, commission rate policies)",
           "Implemented API to retrieve order/cancellation data by purchaseId and calculate settlement amounts",
           "Extracted and formatted necessary values from nested data structures for CSV and UI output",
-          "Extracted special items like GiftCards separately into giftCardInfo for intuitive display",
+          "Separated settlement amounts by transaction type for reconciliation",
         ],
         achievements: [
           "Enabled finance staff to check settlement results directly in UI without separate Excel calculations",
@@ -603,8 +603,8 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
       id: "admin-initial-setup",
       title: "E-commerce Backoffice 2.0",
       description:
-        "Led frontend development of an e-commerce back office spanning approximately 140 screens and standardized request, type, and query structures across 72 API modules.",
-      tags: ["Next.js", "Zustand", "Shadcn/UI", "NestJS"],
+        "Designed and built frontend architecture for PopPop’s social commerce web app and back office. Led development across approximately 140 back-office screens and standardized 72 API modules.",
+      tags: ["Next.js", "Zustand", "Shadcn/UI", "TanStack Query"],
       link: "#",
       github: "#",
       type: "Company Project",
@@ -618,7 +618,7 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
           "Established the admin dashboard from scratch. Initially without design or specifications, requiring the developer to define the structure and flow.",
         role: [
           "Initial architecture & folder structure design",
-          "Full-stack development (Next.js + NestJS)",
+          "Set up shared packages in a Turborepo monorepo",
           "Built common component library based on Shadcn/ui",
           "CI/CD pipeline setup",
         ],
@@ -626,8 +626,8 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
           "Next.js",
           "Zustand",
           "Shadcn/UI",
-          "NestJS",
-          "Prisma",
+          "TanStack Query",
+          "Turborepo",
           "Vercel",
         ],
         features: [
@@ -643,7 +643,7 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
         solution: [
           "Organized information structure for key domains (Product, Order, Settlement, Coupon) and mapped UX flows",
           "Defined design system based on shadcn/ui: standardized buttons, tables, filters, selects",
-          "Designed API and DB models using NestJS + Prisma",
+          "Separated API calls, request and response types, and TanStack Query queries and mutations",
           "Established continuous deployment using vercel.json and GitHub Actions",
         ],
         achievements: [
@@ -772,16 +772,16 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
     },
     {
       id: "seo-growth",
-      title: "Contributed to Organic Traffic Growth: 0 → 10,000/mo",
+      title: "Helped increase monthly Google Search clicks from 0 to 10,000",
       description:
-        "Combined SSR and structured data with cross-functional content improvements to grow organic traffic within six months.",
+        "Worked with marketers on keyword strategy and implemented SSR, dynamic metadata and JSON-LD to increase monthly Google Search clicks.",
       tags: ["Next.js", "SSR", "JSON-LD", "Semantic HTML"],
       link: "#",
       github: "#",
       type: "Company Project",
       company: "BALANCE",
       period: "6 months",
-      contribution: "100% ownership",
+      contribution: "Technical SEO and keyword planning with marketing",
       icon: "📈",
       gallery: [
         {
@@ -794,7 +794,7 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
       ],
       details: {
         overview:
-          "The early-stage commerce service had no organic search traffic and relied heavily on paid acquisition.",
+          "The early-stage commerce service received zero monthly Google Search clicks and relied heavily on paid acquisition.",
         role: [
           "Audited technical SEO and planned improvements",
           "Implemented SSR, metadata, and structured data",
@@ -817,14 +817,14 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
           "Shared SEO practices internally and aligned content with search intent",
         ],
         achievements: [
-          "Grew monthly organic traffic from 0 to 10,000 within six months",
+          "Helped raise monthly Google Search clicks from 0 to 10,000, measured in Google Search Console",
           "Established a sustainable acquisition channel beyond paid advertising",
         ],
       },
     },
     {
       id: "react-context-optimization",
-      title: "React Context API Optimization",
+      title: "Time from button click to modal display: 8s → 0.1s",
       description:
         "Diagnosed a shared Context that caused broad re-renders, redesigned state subscriptions, and shared the underlying React principles with the team.",
       tags: ["React 18", "Zustand", "MobX"],
@@ -860,7 +860,7 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
           "Held a technical session explaining React rendering, Context propagation, and state-separation criteria with the actual case",
         ],
         achievements: [
-          "Drastically improved initial loading speed of specific screens from 8s to 0.1s",
+          "Reduced the time from button click to modal display from 8s to 0.1s",
           "Shared guidelines that helped the team avoid repeating the same state-management structure",
         ],
       },
