@@ -258,21 +258,37 @@ html[lang="ko"] li {
   position: absolute;
   right: 3%;
   width: 35%;
-  transform: rotate(-12deg);
+  isolation: isolate;
+}
+.sculpture > * {
+  pointer-events: none;
+  user-select: none;
 }
 .sculpture img {
   width: 100%;
   height: auto;
-  transition: transform 0.85s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: rotate(-12deg);
 }
-.sculpture:hover img {
-  transform: rotate(16deg);
+.sculpture canvas {
+  position: absolute;
+  inset: -10%;
+  width: 120%;
+  height: 120%;
+  transform: rotate(-12deg);
+  pointer-events: none;
+  visibility: hidden;
+}
+.sculpture[data-live] canvas {
+  visibility: visible;
+}
+.sculpture[data-live] img {
+  visibility: hidden;
 }
 .sculpture span {
   position: absolute;
-  bottom: 13%;
-  right: 8%;
-  transform: rotate(6deg);
+  bottom: 19%;
+  right: 2%;
+  transform: rotate(-6deg);
   background: #102ffe;
   color: white;
   padding: 5px 20px;
@@ -643,5 +659,29 @@ html[lang="ko"] li {
   }
   .results a {
     font-size: 12px;
+  }
+}
+
+@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sculpture[data-tracking] {
+    cursor: none;
+  }
+  .sculpture[data-tracking] span {
+    inset: 0 auto auto 0;
+    width: max-content;
+    transform: translate3d(calc(var(--pointer-x) + 17px), calc(var(--pointer-y) + 19px), 0);
+    box-shadow: 0 0 0 2px white;
+  }
+  .sculpture[data-tracking] svg {
+    width: 34px;
+    height: 34px;
+    top: -25px;
+    left: -23px;
+  }
+  .sculpture[data-tracking="left"] span {
+    transform: translate3d(calc(var(--pointer-x) - 100% - 8px), calc(var(--pointer-y) + 19px), 0);
+  }
+  .sculpture[data-tracking="left"] svg {
+    left: calc(100% + 2px);
   }
 }

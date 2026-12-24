@@ -1,7 +1,7 @@
 "use client";
-import Image from "next/image";
+import { Knot } from "./Knot";
 import Link from "next/link";
-import { ArrowUpRight, MousePointer2 } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 
 const results = [
@@ -58,19 +58,7 @@ export function Hero() {
             )}
           </p>
         </div>
-        <div className="sculpture" aria-hidden="true">
-          <Image
-            priority
-            src="/assets/knot.png"
-            width={1004}
-            height={1025}
-            alt=""
-          />
-          <span>
-            <MousePointer2 size={34} fill="currentColor" stroke="white" />
-            zziny
-          </span>
-        </div>
+        <Knot />
       </div>
       <div className="results">
         {results.map(([id, start, end, title, en, source]) => (
