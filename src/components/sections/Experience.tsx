@@ -1,15 +1,13 @@
 "use client";
 
 import { useLanguage } from "@/components/language-provider";
-import {
-  EXPERIENCES,
-  EXPERIENCE_CONTENT,
-} from "@/features/experience/constants/experience-data";
+import { EXPERIENCE_CONTENT } from "@/features/experience/constants/experience-data";
+import { portfolioExperience } from "@/features/projects/constants/case-studies";
 import { ExperienceItem } from "@/features/experience/components/ExperienceItem";
 
 export function Experience() {
   const { language } = useLanguage();
-  const experiences = EXPERIENCES[language];
+  const experiences = portfolioExperience(language);
   const content = EXPERIENCE_CONTENT[language];
 
   return (

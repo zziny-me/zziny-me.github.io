@@ -52,7 +52,6 @@ export function ProjectDetail({
   const project = PROJECTS[language].find((p) => p.id === id);
   const content = PROJECT_CONTENT[language];
 
-
   if (!project) {
     notFound();
   }
@@ -83,31 +82,28 @@ export function ProjectDetail({
           ...(project.details.problemSolving ?? []),
           ...project.details.role,
           ...project.details.features,
-        ]),
+        ])
       ).slice(0, 7)
     : [];
 
   const resultItems = project.details?.achievements ?? [];
 
-  const projectSections = [
-    {
-      number: "01",
-      title: sectionLabels.problem,
-      items: problemItems,
-    },
-    {
-      number: "02",
-      title: sectionLabels.process,
-      items: processItems,
-    },
-    {
-      number: "03",
-      title: sectionLabels.result,
-      items: resultItems,
-    },
-  ].filter((section) => section.items.length > 0);
+  const studies =
+    project.cases ??
+    (project.details
+      ? [
+          {
+            title: project.title,
+            problem: problemItems,
+            solution: processItems,
+            achievements: resultItems,
+          },
+        ]
+      : []);
 
   const isBackoffice = project.id === "admin-initial-setup";
+
+  const SectionHeading = studies.length > 1 ? "h3" : "h2";
 
   return (
     <div
@@ -144,9 +140,7 @@ export function ProjectDetail({
                     : "secondary"
                 }
                 className={
-                  isBackoffice && !showBackButton
-                    ? "absolute top-3"
-                    : "mb-2"
+                  isBackoffice && !showBackButton ? "absolute top-3" : "mb-2"
                 }
               >
                 {project.type}
@@ -158,14 +152,24 @@ export function ProjectDetail({
             <div className="flex gap-2">
               {project.github && project.github !== "#" && (
                 <Button asChild variant="outline" size="icon">
-                  <Link href={project.github} target="_blank" aria-label="GitHub" rel="noopener noreferrer">
+                  <Link
+                    href={project.github}
+                    target="_blank"
+                    aria-label="GitHub"
+                    rel="noopener noreferrer"
+                  >
                     <Github className="h-5 w-5" />
                   </Link>
                 </Button>
               )}
               {project.link && project.link !== "#" && (
                 <Button asChild variant="outline" size="icon">
-                  <Link href={project.link} target="_blank" aria-label="Live demo" rel="noopener noreferrer">
+                  <Link
+                    href={project.link}
+                    target="_blank"
+                    aria-label="Live demo"
+                    rel="noopener noreferrer"
+                  >
                     <ExternalLink className="h-5 w-5" />
                   </Link>
                 </Button>
@@ -293,56 +297,72 @@ export function ProjectDetail({
             </div>
           )}
 
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="mr-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-              {content.technologies}
-            </span>
-            {(project.details?.stack ?? project.tags).map((tech) => (
-              <Badge key={tech} variant="outline" className="font-normal">
-                {tech}
-              </Badge>
-            ))}
-          </div>
+          {project.tags.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="mr-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                {content.technologies}
+              </span>
+              {(project.details?.stack ?? project.tags).map((tech) => (
+                <Badge key={tech} variant="outline" className="font-normal">
+                  {tech}
+                </Badge>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* 메인 컨텐츠 */}
-        {project.details ? (
-          <div className="divide-y divide-foreground/10">
-            {projectSections.map((section) => (
-              <section
-                key={section.number}
-                className="grid gap-5 py-8 first:pt-2 md:grid-cols-[8rem_1fr] md:gap-10 md:py-10"
-              >
-                <div className="flex items-baseline gap-3">
-                  <span className="text-xs font-semibold tabular-nums tracking-[0.16em] text-primary">
-                    {section.number}
-                  </span>
-                  <h2 className="text-xl font-semibold tracking-tight">
-                    {section.title}
-                  </h2>
-                </div>
-                <ul className="space-y-3 text-foreground">
-                  {section.items.map((item, index) => (
-                    <li
-                      key={`${section.number}-${index}`}
-                      className="grid grid-cols-[0.5rem_1fr] gap-3 leading-relaxed"
+        {studies.map((study) => {
+          const sections = [
+            {
+              title: sectionLabels.problem,
+              items: Array.isArray(study.problem)
+                ? study.problem
+                : [study.problem],
+            },
+            { title: sectionLabels.process, items: study.solution },
+            { title: sectionLabels.result, items: study.achievements },
+          ];
+          return (
+            <div key={study.title} className="divide-y divide-foreground/10">
+              {studies.length > 1 && (
+                <h2 className="pb-4 text-2xl font-bold">{study.title}</h2>
+              )}
+              {sections.map(
+                (section, i) =>
+                  section.items.length > 0 && (
+                    <section
+                      key={section.title}
+                      className="grid gap-5 py-8 first:pt-2 md:grid-cols-[8rem_1fr] md:gap-10 md:py-10"
                     >
-                      <span
-                        className="mt-[0.65rem] h-1.5 w-1.5 rounded-full bg-primary/70"
-                        aria-hidden="true"
-                      />
-                      <span>{renderTextWithLinks(item)}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
-          </div>
-        ) : (
-          <div className="text-muted-foreground">
-            상세 프로젝트 정보가 없습니다.
-          </div>
-        )}
+                      <div className="flex items-baseline gap-3">
+                        <span className="text-xs font-semibold tabular-nums tracking-[0.16em] text-primary">
+                          0{i + 1}
+                        </span>
+                        <SectionHeading className="text-xl font-semibold tracking-tight">
+                          {section.title}
+                        </SectionHeading>
+                      </div>
+                      <ul className="min-w-0 space-y-3 text-foreground [overflow-wrap:anywhere]">
+                        {section.items.map((item, index) => (
+                          <li
+                            key={index}
+                            className="grid grid-cols-[0.5rem_1fr] gap-3 leading-relaxed"
+                          >
+                            <span
+                              className="mt-[0.65rem] h-1.5 w-1.5 rounded-full bg-primary/70"
+                              aria-hidden="true"
+                            />
+                            <span>{renderTextWithLinks(item)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  )
+              )}
+            </div>
+          );
+        })}
       </div>
     </div>
   );

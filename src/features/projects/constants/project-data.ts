@@ -1,9 +1,11 @@
 import { Project, ProjectContent } from "../types";
 import { LATEST_PROJECTS } from "./latest-projects";
 
-export const PROJECTS: Record<"ko" | "en", Project[]> = {
+import { featuredProjects } from "./case-studies";
+
+// Keep previously published links available outside Selected work.
+const archived: Record<"ko" | "en", Project[]> = {
   ko: [
-    ...LATEST_PROJECTS.ko,
     {
       id: "admin-system",
       title: "수기 정산을 시스템으로",
@@ -22,7 +24,8 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
         {
           src: "/assets/projects/settlement/admin-sanitized.png",
           alt: "민감 정보를 가린 정산 관리 화면",
-          caption: "Settlement Admin — 거래 유형과 결제수단별 금액을 집계하고 최종 정산금을 검증합니다.",
+          caption:
+            "Settlement Admin — 거래 유형과 결제수단별 금액을 집계하고 최종 정산금을 검증합니다.",
           width: 1867,
           height: 842,
         },
@@ -61,111 +64,6 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
       },
     },
     {
-      id: "admin-initial-setup",
-      title: "Backoffice 2.0",
-      description:
-        "소셜 커머스 플랫폼 팝팝의 웹앱·백오피스 프론트엔드 아키텍처를 설계·구축하고 약 140개 화면의 백오피스 개발을 주도했습니다. 72개 API 모듈에 공통 설계 규칙을 적용했습니다.",
-      tags: ["Next.js", "Zustand", "Shadcn/UI", "TanStack Query"],
-      link: "#",
-      github: "#",
-      type: "회사 프로젝트",
-      imageUrl: "/assets/projects/admin-initial-setup.svg",
-      company: "PopPop",
-      period: "약 1.5개월",
-      contribution: "백오피스 프론트엔드 개발 주도",
-      icon: "🏗️",
-      details: {
-        overview:
-          "서비스의 관리자 화면을 처음부터 구축하는 작업으로, 초기에는 디자인이나 기획서 없이 개발자가 구조와 흐름을 정해야 했습니다.",
-        role: [
-          "관리자 페이지 초기 아키텍처 및 폴더 구조 설계",
-          "Turborepo 기반 모노레포 및 공용 패키지 구축",
-          "Shadcn/ui 기반 공통 컴포넌트 라이브러리 구축",
-          "CI/CD 파이프라인 구축",
-        ],
-        stack: [
-          "Next.js",
-          "Zustand",
-          "Shadcn/UI",
-          "TanStack Query",
-          "Turborepo",
-          "Vercel",
-        ],
-        features: [
-          "상품/주문/정산/쿠폰 관리 기능",
-          "공통 UI 컴포넌트 (테이블, 필터 등)",
-          "GitHub Actions 기반 CI/CD",
-        ],
-        problem: [
-          "초기 기획/디자인 없음 → 구조와 컴포넌트 UI를 직접 설계해야 함",
-          "관리자 페이지에 걸맞는 일관된 UI/UX가 필요",
-          "CI/CD 파이프라인 및 Vercel 환경 세팅이 미흡함",
-        ],
-        solution: [
-          "주요 도메인(상품 관리, 주문 관리, 정산, 쿠폰 등) 별 정보 구조를 정리하고 UX 흐름 도식화",
-          "shadcn/ui 기반 디자인 시스템 정의: 버튼, 테이블, 필터, 셀렉트 등 공통 UI 컴포넌트화",
-          "API 호출과 요청·응답 타입, TanStack Query 기반 조회·변경 로직 분리",
-          "vercel.json 설정과 GitHub Actions 연동을 통해 무중단 배포 환경 구축",
-        ],
-        achievements: [
-          "약 140개 화면 규모 백오피스 프론트엔드 개발 주도",
-          "72개 API 모듈의 호출·타입·쿼리 구조 표준화 및 공통 오류 처리",
-          "새로운 도메인 추가 시에도 공통 구조와 UI 컴포넌트를 활용하여 빠른 개발 가능",
-        ],
-      },
-    },
-    {
-      id: "no-code-builder",
-      title: "개발 병목을 없앤 No-code Builder",
-      description:
-        "잦은 프로모션 제작 요청을 마케터가 직접 처리하도록 전환해 반복되는 랜딩페이지 제작의 개발 의존도를 낮췄습니다.",
-      tags: ["Next.js", "TypeScript", "Block Editor", "Responsive Web"],
-      link: "#",
-      github: "#",
-      type: "회사 프로젝트",
-      company: "PopPop",
-      contribution: "기여도 100%",
-      icon: "🧱",
-      gallery: [
-        {
-          src: "/assets/projects/no-code-builder/editor-sanitized.png",
-          alt: "사용자 이름을 가린 노코드 랜딩페이지 편집 화면",
-          caption: "No-code Editor — 마케터가 블록을 편집하고 디바이스별 결과를 미리본 뒤 직접 전시합니다.",
-          width: 1596,
-          height: 986,
-        },
-      ],
-      details: {
-        overview:
-          "프로모션마다 개발자가 랜딩페이지를 코딩해야 해 요청이 몰릴수록 마케팅 일정과 개발 일정이 함께 지연되는 문제가 있었습니다.",
-        role: [
-          "운영 요구사항 정의 및 에디터 UX 설계",
-          "블록 기반 편집기와 반응형 렌더러 구현",
-          "저장 데이터 구조와 미리보기 흐름 설계",
-        ],
-        stack: ["Next.js", "TypeScript", "Zustand", "Tailwind CSS"],
-        features: [
-          "블록 추가·정렬·삭제 및 속성 편집",
-          "디바이스별 반응형 미리보기",
-          "편집 결과 저장 및 랜딩페이지 렌더링",
-        ],
-        problem: [
-          "프로모션 랜딩페이지 제작 요청이 반복되어 개발팀 병목 발생",
-          "개발 지식이 없는 마케터가 직접 수정하거나 즉시 확인할 수 없음",
-          "콘텐츠 변경에도 개발·검수·배포 과정이 반복됨",
-        ],
-        solution: [
-          "마케터가 익숙한 작업 흐름을 확인하고 페이지를 재사용 가능한 블록 단위로 모델링",
-          "블록 순서와 속성을 데이터로 저장하고 동일한 스키마로 편집 화면과 실제 페이지를 렌더링",
-          "모바일·데스크톱 결과를 즉시 확인할 수 있는 반응형 미리보기 제공",
-        ],
-        achievements: [
-          "제작 주체를 ‘개발자 코딩’에서 ‘마케터 편집’으로 전환",
-          "운영팀이 콘텐츠 수정부터 미리보기와 전시까지 직접 처리하는 환경 구축",
-        ],
-      },
-    },
-    {
       id: "terms-versioning",
       title: "배포 없이 관리하는 약관 버전 시스템",
       description:
@@ -181,21 +79,24 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
         {
           src: "/assets/projects/terms-versioning/version-list.png",
           alt: "약관 타입과 시행일별 버전 목록",
-          caption: "Version List — 타입과 시행일을 기준으로 전체 개정 이력을 관리합니다.",
+          caption:
+            "Version List — 타입과 시행일을 기준으로 전체 개정 이력을 관리합니다.",
           width: 2886,
           height: 1406,
         },
         {
           src: "/assets/projects/terms-versioning/edit-preview.png",
           alt: "HTML 약관 편집기와 실시간 미리보기",
-          caption: "Edit & Preview — HTML을 편집하면서 실제 렌더링 결과를 동시에 확인합니다.",
+          caption:
+            "Edit & Preview — HTML을 편집하면서 실제 렌더링 결과를 동시에 확인합니다.",
           width: 3326,
           height: 1700,
         },
         {
           src: "/assets/projects/terms-versioning/published-result.png",
           alt: "실제 모바일 약관 화면의 이전 다음 버전 탐색",
-          caption: "Published Result — 실제 서비스에서 시행일과 이전·다음 개정본을 탐색합니다.",
+          caption:
+            "Published Result — 실제 서비스에서 시행일과 이전·다음 개정본을 탐색합니다.",
           width: 826,
           height: 1386,
         },
@@ -229,146 +130,6 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
           "운영팀이 개발자 도움 없이 약관을 등록·수정하는 환경 구축",
           "약관 변경 시 앱 서버 재배포 의존도 제거",
           "동일 약관의 전체 개정 이력을 보존하고 이전·다음 버전을 탐색 가능",
-        ],
-      },
-    },
-    {
-      id: "seo-growth",
-      title: "구글 검색 월 클릭수 0회 → 1만 회 증가에 기여",
-      description:
-        "마케터와 키워드 전략을 수립하고 SSR·동적 메타데이터·JSON-LD를 적용해 구글 검색 월 클릭수 증가에 기여했습니다. (Google Search Console 기준)",
-      tags: ["Next.js", "Semantic HTML", "Sitemap", "Content Editor"],
-      link: "#",
-      github: "#",
-      type: "회사 프로젝트",
-      company: "BALANCE",
-      period: "6개월",
-      contribution: "기술 SEO 개발 · 마케터와 키워드 전략 수립",
-      icon: "📈",
-      gallery: [
-        {
-          src: "/assets/projects/seo-growth/editor-sanitized.png",
-          alt: "작성자와 내부 주소를 가린 콘텐츠 에디터 화면",
-          caption: "Content Editor — 다양한 모듈을 조합하고 결과를 미리보며 검색 수요에 맞는 글을 빠르게 발행합니다.",
-          width: 1595,
-          height: 986,
-        },
-      ],
-      details: {
-        overview:
-          "초기 커머스 서비스의 구글 검색 월 클릭수가 0회여서 신규 사용자 확보를 마케팅 비용에 의존하고 있었습니다.",
-        role: [
-          "기술 SEO 진단 및 개선 항목 설계",
-          "시맨틱 마크업·메타데이터·동적 사이트맵 구현",
-          "콘텐츠 에디터 구축 및 검색 데이터 기반 주제 제안",
-        ],
-        stack: ["Next.js", "SSR", "Semantic HTML", "Dynamic Sitemap", "Tiptap"],
-        features: [
-          "콘텐츠 의미와 계층에 맞는 시맨틱 마크업",
-          "동적으로 생성되는 콘텐츠까지 포함하는 사이트맵",
-          "에디터가 글과 이미지·표·버튼 등을 조합하는 콘텐츠 제작 도구",
-          "임시 저장과 불러오기, PC 해상도 미리보기",
-        ],
-        problem: [
-          "자연 검색 유입이 전무해 광고비 의존도가 높음",
-          "동적으로 늘어나는 콘텐츠를 검색 엔진이 발견하고 구조적으로 이해하기 어려움",
-          "콘텐츠 제작 도구가 부족해 에디터가 검색 수요에 맞는 글을 빠르게 발행하기 어려움",
-        ],
-        solution: [
-          "제목·섹션·본문의 의미와 계층을 시맨틱 태그로 표현해 검색 엔진의 콘텐츠 이해도 개선",
-          "동적 콘텐츠 URL을 사이트맵에 포함해 크롤러가 신규 페이지를 발견하도록 처리",
-          "모듈형 콘텐츠 에디터를 구축해 에디터가 다양한 형식의 글을 직접 제작·미리보기·저장",
-          "검색 데이터를 분석해 최근 인기 검색어와 사용자의 검색 의도에 맞는 콘텐츠 주제를 제안",
-        ],
-        achievements: [
-          "Google Search Console 기준 구글 검색 월 클릭수 0회 → 1만 회 증가에 기여",
-          "기술 SEO와 콘텐츠 생산 프로세스를 연결해 지속 가능한 유입 경로 확보",
-        ],
-      },
-    },
-    {
-      id: "react-context-optimization",
-      title: "모달 표시 시간 8초 → 0.1초",
-      description:
-        "팀에 상태관리 기준이 정립되지 않아 하나의 Context를 공유하던 구조를 분석·개선하고, 기술 공유를 통해 재발 방지 기준까지 만들었습니다.",
-      tags: ["React 18", "Zustand", "MobX"],
-      link: "#",
-      github: "#",
-      type: "회사 프로젝트",
-      company: "레인트",
-      period: "약 2주",
-      contribution: "100%",
-      icon: "🧪",
-      details: {
-        overview:
-          "XML 기반 시스템을 React로 전환하는 과정에서 상태관리 기준이 정립되지 않아 여러 화면과 모달이 하나의 Context를 공유하고 있었습니다. 모달 상태 하나가 바뀌어도 넓은 컴포넌트 트리가 함께 리렌더링되면서 표시까지 약 8초가 걸렸습니다.",
-        role: [
-          "프론트엔드 성능 최적화",
-          "상태 관리 아키텍처 재설계",
-          "React Context·렌더링 원리 기술 공유",
-        ],
-        stack: ["React 18", "Zustand", "MobX"],
-        features: [
-          "Context API 분리 및 최적화",
-          "불필요한 리렌더링 방지",
-          "전역 상태 관리 마이그레이션 (Context → Zustand)",
-          "팀 기술 공유회 및 상태관리 기준 정리",
-        ],
-        problem: [
-          "여러 도메인의 상태가 하나의 Context에 연결되어 모달 상태 변경에도 페이지 전체가 리렌더링",
-          "React의 구독 범위와 Context 분리 기준에 대한 팀 공통 이해가 부족해 같은 구조가 반복될 가능성",
-        ],
-        solution: [
-          "코드를 추적해 모달 표시 지연이 API가 아니라 Context의 과도한 구독 범위에서 발생함을 확인",
-          "상태를 도메인 단위로 분리하고 Zustand selector로 필요한 컴포넌트만 상태를 구독하도록 재설계",
-          "개선 후 기술 공유회를 열어 React 렌더링 원리, Context 전파 범위, 상태 분리 기준을 실제 사례와 함께 설명",
-        ],
-        achievements: [
-          "버튼 클릭부터 모달이 표시될 때까지 걸린 시간 8초 → 0.1초 단축",
-          "팀이 이후 기능에서 같은 문제를 반복하지 않도록 Context와 전역 상태 사용 기준 공유",
-        ],
-      },
-    },
-    {
-      id: "storybook-design-system",
-      title: "Storybook 및 디자인 시스템 도입",
-      description:
-        "디자인과 개발 간의 간극을 줄이고 개발 생산성을 높이기 위해 Storybook 기반의 디자인 시스템을 구축하고 워크플로우를 개선한 프로젝트입니다.",
-      tags: ["React", "Storybook", "Tailwind CSS"],
-      link: "#",
-      github: "#",
-      type: "회사 프로젝트",
-      imageUrl: "/assets/projects/storybook-design-system.svg",
-      company: "BALANCE",
-      period: "약 2~3주",
-      contribution: "50%",
-      icon: "🌐",
-      details: {
-        overview:
-          "프론트와 디자인 간 컴포넌트 불일치 문제와 QA 소요가 커서, 공통 디자인 시스템 도입이 요구됨.",
-        role: [
-          "Storybook 환경 구축 및 유지보수",
-          "공통 컴포넌트 설계 및 개발",
-          "자동화 테스트 및 배포 파이프라인 구성",
-        ],
-        stack: ["React", "Storybook", "Tailwind CSS"],
-        features: [
-          "UI 컴포넌트 문서화",
-          "디자인 시스템 가이드라인 수립",
-          "자동 스냅샷 테스트",
-        ],
-        problem: [
-          "컴포넌트 재사용 불가 → 유사한 컴포넌트가 중복 생성",
-          "디자이너가 실제 구현 결과를 보기 어렵고 커뮤니케이션 병목 발생",
-        ],
-        solution: [
-          "Storybook을 도입해 UI를 문서화하고, 디자이너가 직접 확인할 수 있도록 설정",
-          "공통 버튼, 모달, 입력창 등을 기반으로 디자인 시스템 레이어 정립",
-          "배포 스크립트와 자동 스냅샷 테스트를 추가하여 품질 관리",
-        ],
-        achievements: [
-          "동일 컴포넌트 재사용률 증가 → 개발 속도 향상",
-          "디자이너와의 협업 프로세스 간소화 → QA 시간 단축",
         ],
       },
     },
@@ -542,7 +303,6 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
     },
   ],
   en: [
-    ...LATEST_PROJECTS.en,
     {
       id: "admin-system",
       title: "Admin Settlement & Payment Management System",
@@ -561,7 +321,8 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
         {
           src: "/assets/projects/settlement/admin-sanitized.png",
           alt: "Settlement admin screen with sensitive values blurred",
-          caption: "Settlement Admin — Aggregate payment methods and validate the final settlement amount.",
+          caption:
+            "Settlement Admin — Aggregate payment methods and validate the final settlement amount.",
           width: 1867,
           height: 842,
         },
@@ -600,110 +361,6 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
       },
     },
     {
-      id: "admin-initial-setup",
-      title: "E-commerce Backoffice 2.0",
-      description:
-        "Designed and built frontend architecture for PopPop’s social commerce web app and back office. Led development across approximately 140 back-office screens and standardized 72 API modules.",
-      tags: ["Next.js", "Zustand", "Shadcn/UI", "TanStack Query"],
-      link: "#",
-      github: "#",
-      type: "Company Project",
-      imageUrl: "/assets/projects/admin-initial-setup.svg",
-      company: "PopPop",
-      period: "~1.5 months",
-      contribution: "Led back-office frontend development",
-      icon: "🏗️",
-      details: {
-        overview:
-          "Established the admin dashboard from scratch. Initially without design or specifications, requiring the developer to define the structure and flow.",
-        role: [
-          "Initial architecture & folder structure design",
-          "Set up shared packages in a Turborepo monorepo",
-          "Built common component library based on Shadcn/ui",
-          "CI/CD pipeline setup",
-        ],
-        stack: [
-          "Next.js",
-          "Zustand",
-          "Shadcn/UI",
-          "TanStack Query",
-          "Turborepo",
-          "Vercel",
-        ],
-        features: [
-          "Management for Products, Orders, Settlements, Coupons",
-          "Common UI Components (Tables, Filters, etc.)",
-          "CI/CD via GitHub Actions",
-        ],
-        problem: [
-          "No initial design/specs → Had to design structure and UI components directly",
-          "Needed consistent UI/UX suitable for admin pages",
-          "Lack of CI/CD pipeline and Vercel setup",
-        ],
-        solution: [
-          "Organized information structure for key domains (Product, Order, Settlement, Coupon) and mapped UX flows",
-          "Defined design system based on shadcn/ui: standardized buttons, tables, filters, selects",
-          "Separated API calls, request and response types, and TanStack Query queries and mutations",
-          "Established continuous deployment using vercel.json and GitHub Actions",
-        ],
-        achievements: [
-          "Completed high-quality MVP admin system by quickly reflecting team feedback",
-          "Enabled rapid development for new domains using shared structures and UI components",
-        ],
-      },
-    },
-    {
-      id: "no-code-builder",
-      title: "No-code Builder That Removed a Bottleneck",
-      description:
-        "Enabled marketers to build responsive landing pages themselves, reducing developer dependency and cutting production time to one hour.",
-      tags: ["Next.js", "TypeScript", "Block Editor", "Responsive Web"],
-      link: "#",
-      github: "#",
-      type: "Company Project",
-      company: "PopPop",
-      contribution: "100% ownership",
-      icon: "🧱",
-      gallery: [
-        {
-          src: "/assets/projects/no-code-builder/editor-sanitized.png",
-          alt: "No-code landing-page editor with user names blurred",
-          caption: "No-code Editor — Marketers edit blocks, preview devices, and publish pages independently.",
-          width: 1596,
-          height: 986,
-        },
-      ],
-      details: {
-        overview:
-          "Every promotion required a developer to code a new landing page, creating a recurring bottleneck for both marketing and engineering.",
-        role: [
-          "Defined operational requirements and editor UX",
-          "Built the block editor and responsive renderer",
-          "Designed the saved data model and preview flow",
-        ],
-        stack: ["Next.js", "TypeScript", "Zustand", "Tailwind CSS"],
-        features: [
-          "Add, reorder, remove, and configure blocks",
-          "Responsive previews by device size",
-          "Persisted page data and production rendering",
-        ],
-        problem: [
-          "Recurring promotional pages created an engineering bottleneck",
-          "Marketers could not make or verify changes independently",
-          "Even content-only edits required development and deployment",
-        ],
-        solution: [
-          "Modeled landing pages as reusable blocks based on the marketer workflow",
-          "Used one data schema to render both the editor preview and production page",
-          "Added immediate mobile and desktop previews",
-        ],
-        achievements: [
-          "Shifted page production from developer coding to marketer editing",
-          "Reduced engineering effort and cut landing-page production time to one hour",
-        ],
-      },
-    },
-    {
       id: "terms-versioning",
       title: "Terms Versioning Without Redeployment",
       description:
@@ -719,21 +376,24 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
         {
           src: "/assets/projects/terms-versioning/version-list.png",
           alt: "Terms version list organized by type and effective date",
-          caption: "Version List — Complete revision history by terms type and effective date.",
+          caption:
+            "Version List — Complete revision history by terms type and effective date.",
           width: 2886,
           height: 1406,
         },
         {
           src: "/assets/projects/terms-versioning/edit-preview.png",
           alt: "HTML terms editor with live preview",
-          caption: "Edit & Preview — Edit HTML and validate the rendered result side by side.",
+          caption:
+            "Edit & Preview — Edit HTML and validate the rendered result side by side.",
           width: 3326,
           height: 1700,
         },
         {
           src: "/assets/projects/terms-versioning/published-result.png",
           alt: "Published mobile terms screen with previous and next navigation",
-          caption: "Published Result — Navigate revisions and see each effective date in the service.",
+          caption:
+            "Published Result — Navigate revisions and see each effective date in the service.",
           width: 826,
           height: 1386,
         },
@@ -767,144 +427,6 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
           "Enabled operations to manage terms without engineering assistance",
           "Removed application redeployment from the terms-update workflow",
           "Preserved the complete revision history with previous and next navigation",
-        ],
-      },
-    },
-    {
-      id: "seo-growth",
-      title: "Helped increase monthly Google Search clicks from 0 to 10,000",
-      description:
-        "Worked with marketers on keyword strategy and implemented SSR, dynamic metadata and JSON-LD to increase monthly Google Search clicks.",
-      tags: ["Next.js", "SSR", "JSON-LD", "Semantic HTML"],
-      link: "#",
-      github: "#",
-      type: "Company Project",
-      company: "BALANCE",
-      period: "6 months",
-      contribution: "Technical SEO and keyword planning with marketing",
-      icon: "📈",
-      gallery: [
-        {
-          src: "/assets/projects/seo-growth/editor-sanitized.png",
-          alt: "Content editor with author and internal URLs blurred",
-          caption: "Content Editor — Compose modular content, preview the result, and publish against search demand.",
-          width: 1595,
-          height: 986,
-        },
-      ],
-      details: {
-        overview:
-          "The early-stage commerce service received zero monthly Google Search clicks and relied heavily on paid acquisition.",
-        role: [
-          "Audited technical SEO and planned improvements",
-          "Implemented SSR, metadata, and structured data",
-          "Improved content structure with product and marketing teams",
-        ],
-        stack: ["Next.js", "SSR", "JSON-LD", "Semantic HTML"],
-        features: [
-          "Dynamic metadata by page",
-          "JSON-LD for machine-readable content",
-          "Semantic page structure",
-        ],
-        problem: [
-          "No organic acquisition channel and high dependency on advertising",
-          "Metadata and page structure were not optimized for search engines",
-          "SEO was not yet treated as a shared product concern",
-        ],
-        solution: [
-          "Generated page-specific metadata on the server with Next.js SSR",
-          "Added JSON-LD and semantic markup to improve content comprehension",
-          "Shared SEO practices internally and aligned content with search intent",
-        ],
-        achievements: [
-          "Helped raise monthly Google Search clicks from 0 to 10,000, measured in Google Search Console",
-          "Established a sustainable acquisition channel beyond paid advertising",
-        ],
-      },
-    },
-    {
-      id: "react-context-optimization",
-      title: "Time from button click to modal display: 8s → 0.1s",
-      description:
-        "Diagnosed a shared Context that caused broad re-renders, redesigned state subscriptions, and shared the underlying React principles with the team.",
-      tags: ["React 18", "Zustand", "MobX"],
-      link: "#",
-      github: "#",
-      type: "Company Project",
-      company: "Raint",
-      period: "~2 weeks",
-      contribution: "100%",
-      icon: "🧪",
-      details: {
-        overview:
-          "During an XML-to-React migration, multiple domains shared one Context without an established state-management standard. A modal-state change propagated across a broad component tree and took about eight seconds to display.",
-        role: [
-          "Frontend Performance Optimization",
-          "State Management Architecture Redesign",
-          "React Context & Rendering Knowledge Sharing",
-        ],
-        stack: ["React 18", "Zustand", "MobX"],
-        features: [
-          "Context API Splitting & Optimization",
-          "Prevention of Unnecessary Re-renders",
-          "Global State Migration (Context → Zustand)",
-          "Team technical session and state-management guidelines",
-        ],
-        problem: [
-          "States from multiple domains shared one Context, causing page-wide re-renders for a modal update",
-          "The team lacked shared criteria for Context boundaries and subscription scope",
-        ],
-        solution: [
-          "Traced the delay to excessive Context subscriptions rather than the API",
-          "Split state by domain and used Zustand selectors so components subscribed only to required state",
-          "Held a technical session explaining React rendering, Context propagation, and state-separation criteria with the actual case",
-        ],
-        achievements: [
-          "Reduced the time from button click to modal display from 8s to 0.1s",
-          "Shared guidelines that helped the team avoid repeating the same state-management structure",
-        ],
-      },
-    },
-    {
-      id: "storybook-design-system",
-      title: "Storybook & Design System Implementation",
-      description:
-        "Built a Storybook-based design system to bridge the gap between design and development and improve productivity.",
-      tags: ["React", "Storybook", "Tailwind CSS"],
-      link: "#",
-      github: "#",
-      type: "Company Project",
-      imageUrl: "/assets/projects/storybook-design-system.svg",
-      company: "BALANCE",
-      period: "~2-3 weeks",
-      contribution: "50%",
-      icon: "🌐",
-      details: {
-        overview:
-          "Required the introduction of a common design system due to component inconsistencies between frontend and design, and high QA overhead.",
-        role: [
-          "Storybook environment setup & maintenance",
-          "Common component design & development",
-          "Automated testing & deployment pipeline setup",
-        ],
-        stack: ["React", "Storybook", "Tailwind CSS"],
-        features: [
-          "UI Component Documentation",
-          "Design System Guidelines",
-          "Automated Snapshot Testing",
-        ],
-        problem: [
-          "Reusability issues → Duplicate creation of similar components",
-          "Designers found it difficult to see actual implementation results, causing communication bottlenecks",
-        ],
-        solution: [
-          "Introduced Storybook to document UI and allow designers to verify directly",
-          "Established a design system layer based on common buttons, modals, inputs, etc.",
-          "Added deployment scripts and automated snapshot tests for quality control",
-        ],
-        achievements: [
-          "Increased reuse rate of identical components → Improved development speed",
-          "Simplified collaboration process with designers → Reduced QA time",
         ],
       },
     },
@@ -1077,6 +599,41 @@ export const PROJECTS: Record<"ko" | "en", Project[]> = {
       },
     },
   ],
+};
+
+export const FEATURED = {
+  ko: featuredProjects("ko"),
+  en: featuredProjects("en"),
+};
+
+function publishedProjects(language: "ko" | "en"): Project[] {
+  const cases = FEATURED[language];
+  const balance = cases.find((p) => p.id === "seo-growth")!;
+  const tools = LATEST_PROJECTS[language].find((p) => p.id === "zziny-tools")!;
+  return [
+    ...cases,
+    { ...balance, id: "storybook-design-system" },
+    {
+      id: tools.id,
+      title: tools.title,
+      period: tools.period,
+      company: tools.company,
+      type: tools.type,
+      link: tools.link,
+      github: "",
+      tags: [],
+      description:
+        language === "ko"
+          ? "동영상·이미지 변환, 영문 주소 변환 등 일상에 필요한 무료 웹 도구를 개발·운영하고 있습니다."
+          : tools.description,
+    },
+    ...archived[language],
+  ];
+}
+
+export const PROJECTS = {
+  ko: publishedProjects("ko"),
+  en: publishedProjects("en"),
 };
 
 export const PROJECT_CONTENT: Record<"ko" | "en", ProjectContent> = {

@@ -1,4 +1,12 @@
+export interface Study {
+  title: string;
+  problem: string;
+  solution: string[];
+  achievements: string[];
+}
+
 export interface Project {
+  cases?: Study[];
   id: string;
   title: string;
   description: string;
