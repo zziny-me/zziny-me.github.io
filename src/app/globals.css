@@ -479,18 +479,7 @@ html[lang="ko"] li {
   width: 100%;
   padding-top: 0;
 }
-#experience article > div > div:first-child {
-  position: sticky;
-  top: 100px;
-  align-self: start;
-}
-#experience {
-  overflow: visible;
-}
 @media (max-width: 1023px) {
-  #experience article > div > div:first-child {
-    position: static;
-  }
   .results a {
     padding-inline: 6%;
     font-size: 14px;
