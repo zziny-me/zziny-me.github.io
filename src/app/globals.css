@@ -509,6 +509,57 @@ html[lang="ko"] li {
     grid-template-columns: 16% 1fr 25% 24px;
   }
 }
+@media (min-width: 761px) {
+  .results {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(24px, 4vw, 72px);
+    padding-block: clamp(30px, 3.5vw, 52px);
+  }
+  .results a {
+    padding-inline: 0;
+    font-size: clamp(14px, 1.25vw, 16px);
+  }
+  @supports (grid-template-rows: subgrid) {
+    .results a {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      align-items: start;
+    }
+  }
+  .results a + a {
+    border-left: none;
+  }
+  .results a div {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+  .results svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: var(--gray);
+  }
+  .results a:is(:hover, :focus-visible) svg {
+    color: var(--blue);
+  }
+  .results b {
+    margin: 10px 0 8px;
+    font-size: clamp(27px, 3vw, 44px);
+    line-height: 1.2;
+  }
+  .results b span {
+    font-size: .8em;
+    margin-inline: .35em;
+    vertical-align: .06em;
+  }
+  .results small {
+    display: block;
+    font-family: inherit;
+    font-size: clamp(12px, 1.1vw, 14px);
+    letter-spacing: -.015em;
+  }
+}
 @media (max-width: 760px) {
   .mast .container {
     height: 62px;
