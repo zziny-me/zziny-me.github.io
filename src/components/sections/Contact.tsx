@@ -32,7 +32,9 @@ export function Contact() {
           </div>
           <div>
             <p className="max-w-md text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-              {content.description} {content.subDescription}
+              {content.description}
+              {language === "ko" ? <br /> : " "}
+              {content.subDescription}
             </p>
             <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
               {content.contacts.slice(0, 3).map((contact) => (
