@@ -6,34 +6,31 @@ import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 
 const results = [
-  [
-    "product-lcp",
-    "15.2s",
-    "4.3s",
-    "상품 상세 LCP",
-    "Product page LCP",
-    "PopPop · Lighthouse mobile",
-  ],
-  [
-    "react-context-optimization",
-    "8s",
-    "0.1s",
-    "버튼 클릭 → 모달 표시",
-    "Click to modal display",
-    "Raint · GS Retail",
-  ],
-  [
-    "seo-growth",
-    "0",
-    "10,000",
-    "구글 검색 월 클릭수 증가에 기여",
-    "Monthly Google Search clicks · contributed",
-    "Balance · Google Search Console",
-  ],
+  {
+    id: "product-lcp",
+    title: { ko: "상품 상세 LCP", en: "Product page LCP" },
+    value: <>15.2s<span>→</span>4.3s</>,
+    source: "PopPop · Lighthouse mobile",
+  },
+  {
+    id: "ai-saju-report",
+    title: { ko: "유료 결제", en: "Paid transactions" },
+    value: "200+",
+    source: {
+      ko: "AI 사주 리포트 서비스 · 2026.09.18–12.21",
+      en: "AI Saju · 2026.09.18–12.21",
+    },
+  },
+  {
+    id: "seo-growth",
+    title: { ko: "SEO 월 클릭수", en: "Monthly SEO clicks" },
+    value: <>0<span>→</span>10,000</>,
+    source: "Balance · Google Search Console",
+  },
 ];
+
 export function Hero() {
   const { language } = useLanguage();
-  const ko = language === "ko";
   return (
     <section className="container intro">
       <div className="cover">
@@ -50,18 +47,14 @@ export function Hero() {
         <Knot />
       </div>
       <div className="results">
-        {results.map(([id, start, end, title, en, source]) => (
+        {results.map(({ id, title, value, source }) => (
           <Link key={id} href={"/?project=" + id + "#projects"} scroll={false}>
             <div>
-              {ko ? title : en}
+              {title[language]}
               <ArrowUpRight size={18} />
             </div>
-            <b>
-              {start}
-              <span>→</span>
-              {end}
-            </b>
-            <small>{source}</small>
+            <b>{value}</b>
+            <small>{typeof source === "string" ? source : source[language]}</small>
           </Link>
         ))}
       </div>
