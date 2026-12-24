@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { ExternalLink, Github, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import BackofficeDemo from "./backoffice/BackofficeDemo";
 import { useLanguage } from "@/components/language-provider";
 
 function renderTextWithLinks(text: string) {
@@ -106,10 +107,18 @@ export function ProjectDetail({
     },
   ].filter((section) => section.items.length > 0);
 
+  const isBackoffice = project.id === "admin-initial-setup";
+
   return (
-    <div className="container max-w-4xl py-12 md:py-20">
+    <div
+      className={
+        isBackoffice
+          ? "container max-w-[1440px] px-4 pb-7 sm:px-7"
+          : "container max-w-4xl py-12 md:py-20"
+      }
+    >
       {showBackButton && (
-        <div className="mb-8">
+        <div className={isBackoffice ? "my-5" : "mb-8"}>
           <Button asChild variant="ghost" className="pl-0 hover:pl-0">
             <Link
               href="/#projects"
@@ -122,9 +131,9 @@ export function ProjectDetail({
         </div>
       )}
 
-      <div className="grid gap-8">
+      <div className={isBackoffice ? "grid grid-cols-1 gap-5" : "grid gap-8"}>
         {/* 프로젝트 정보 */}
-        <div className="space-y-6">
+        <div className={isBackoffice ? "space-y-3" : "space-y-6"}>
           <div className="flex items-start justify-between gap-4">
             <div className="space-y-1">
               <Badge
@@ -134,7 +143,11 @@ export function ProjectDetail({
                     ? "default"
                     : "secondary"
                 }
-                className="mb-2"
+                className={
+                  isBackoffice && !showBackButton
+                    ? "absolute top-3"
+                    : "mb-2"
+                }
               >
                 {project.type}
               </Badge>
@@ -220,6 +233,8 @@ export function ProjectDetail({
               ))}
             </div>
           )
+        ) : isBackoffice ? (
+          <BackofficeDemo />
         ) : project.imageUrl ? (
           <div className="aspect-video w-full overflow-hidden rounded-sm border border-foreground/10 bg-muted/50 flex items-center justify-center relative">
             <Image

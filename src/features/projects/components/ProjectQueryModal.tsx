@@ -28,6 +28,8 @@ export function ProjectQueryModal({ enabled = true }: ProjectQueryModalProps) {
 
   if (!open) return null;
 
+  const isBackoffice = projectId === "admin-initial-setup";
+
   return (
     <Dialog
       open
@@ -42,9 +44,46 @@ export function ProjectQueryModal({ enabled = true }: ProjectQueryModalProps) {
         router.push(href, { scroll: false });
       }}
     >
-      <DialogContent className="max-w-5xl w-[calc(100vw-2rem)] p-0 rounded-lg">
+      <DialogContent
+        className={
+          isBackoffice
+            ? "max-w-[1440px] w-[calc(100vw-1rem)] sm:w-[calc(100vw-2rem)] p-0 pt-12 rounded-lg [&>button]:top-2 [&>button]:right-2 [&>button]:bg-background [&>button]:p-2 [&>button]:opacity-100 [&>button]:z-10"
+            : "max-w-5xl w-[calc(100vw-2rem)] p-0 rounded-lg"
+        }
+        onOpenAutoFocus={
+          isBackoffice
+            ? (event) => {
+                event.preventDefault();
+                (event.target as HTMLElement)
+                  .querySelector<HTMLElement>("[data-project-scroll]")
+                  ?.focus({ preventScroll: true });
+              }
+            : undefined
+        }
+        onCloseAutoFocus={
+          isBackoffice
+            ? (event) => {
+                const link = document.querySelector<HTMLElement>(
+                  '.work-row[href*="admin-initial-setup"]'
+                );
+                if (link) {
+                  event.preventDefault();
+                  link.focus({ preventScroll: true });
+                }
+              }
+            : undefined
+        }
+      >
         <DialogTitle className="sr-only">Project details</DialogTitle>
-        <div className="max-h-[85vh] overflow-auto">
+        <div
+          data-project-scroll={isBackoffice || undefined}
+          tabIndex={isBackoffice ? -1 : undefined}
+          className={
+            isBackoffice
+              ? "min-w-0 max-h-[calc(92dvh-3rem)] overflow-auto overscroll-contain scroll-pt-2 outline-none"
+              : "max-h-[85vh] overflow-auto"
+          }
+        >
           <ProjectDetail
             showBackButton={false}
             projectId={projectId ?? undefined}

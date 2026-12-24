@@ -1,0 +1,120 @@
+export const colors = [
+  { ko: "코발트", en: "Cobalt", hex: "#2644e9" },
+  { ko: "살구", en: "Apricot", hex: "#ff9169" },
+  { ko: "민트", en: "Mint", hex: "#68bfaa" },
+  { ko: "라일락", en: "Lilac", hex: "#ad96ec" },
+  { ko: "레몬", en: "Lemon", hex: "#f7ca4e" },
+  { ko: "차콜", en: "Charcoal", hex: "#394152" },
+];
+const titles = [
+  ["데일리 노트", "Daily notebook"],
+  ["포켓 플래너", "Pocket planner"],
+  ["그리드 노트", "Grid notebook"],
+  ["위클리 플래너", "Weekly planner"],
+  ["드로잉 북", "Drawing book"],
+  ["독서 노트", "Reading journal"],
+  ["스터디 플래너", "Study planner"],
+  ["트래블 노트", "Travel journal"],
+  ["미니 스케치북", "Mini sketchbook"],
+  ["무지 노트", "Blank notebook"],
+  ["먼슬리 플래너", "Monthly planner"],
+  ["레시피 노트", "Recipe journal"],
+];
+const originals = titles.map(([ko, en], i) => ({
+  ko,
+  en,
+  kind: [
+    "note",
+    "planner",
+    "note",
+    "planner",
+    "drawing",
+    "note",
+    "planner",
+    "note",
+    "drawing",
+    "note",
+    "planner",
+    "note",
+  ][i],
+  sku: "NB-" + (1001 + i),
+  color: i % colors.length,
+  price: [
+    8900, 12000, 7400, 16000, 13500, 9500, 8000, 14500, 5400, 6200, 11500,
+    10500,
+  ][i],
+  stock: [24, 0, 7, 16, 0, 31, 0, 18, 6, 0, 0, 13][i],
+}));
+const editions = [
+  { ko: "", en: "", brand: "Leaf Studio" },
+  { ko: "소프트", en: "Soft", brand: "Paper Noon" },
+  { ko: "클래식", en: "Classic", brand: "Grid Atelier" },
+];
+export const initial = editions.flatMap((edition, series) =>
+  originals.map((p, index) => {
+    const id = index + series * originals.length;
+    return {
+      ...p,
+      ko: [edition.ko, p.ko].filter(Boolean).join(" "),
+      en: [edition.en, p.en].filter(Boolean).join(" "),
+      sku: "NB-" + (1001 + id),
+      brand: edition.brand,
+      displayed: id % 7 !== 4,
+      color: (p.color + series * 2) % colors.length,
+      price: p.price + series * 1500,
+      stock: series ? (id % 4 === 0 ? 0 : (id * 13) % 53) : p.stock,
+    };
+  })
+);
+export type Product = (typeof initial)[number];
+export const valid = (n: number, max: number) =>
+  Number.isInteger(n) && n >= 0 && n <= max;
+export const maxPrice = 99999999;
+export const maxStock = 99999;
+const key = "zziny:stationery:v1";
+export function restore() {
+  try {
+    const data = JSON.parse(sessionStorage.getItem(key) ?? "null");
+    if (!Array.isArray(data)) return initial;
+    return initial.map((p, i) => {
+      const row = data[i];
+      if (
+        !row ||
+        !valid(row.color, colors.length - 1) ||
+        !valid(row.stock, maxStock) ||
+        !valid(row.price, maxPrice)
+      )
+        return p;
+      return {
+        ...p,
+        displayed:
+          typeof row.displayed === "boolean" ? row.displayed : p.displayed,
+        color: row.color,
+        stock: row.stock,
+        price: row.price,
+      };
+    });
+  } catch {
+    return initial;
+  }
+}
+export function persist(list: Product[]) {
+  try {
+    if (list === initial) sessionStorage.removeItem(key);
+    else
+      sessionStorage.setItem(
+        key,
+        JSON.stringify(
+          list.map(({ color, stock, price, displayed }) => ({
+            color,
+            stock,
+            price,
+            displayed,
+          }))
+        )
+      );
+    return true;
+  } catch {
+    return false;
+  }
+}
