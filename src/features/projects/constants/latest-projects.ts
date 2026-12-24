@@ -43,8 +43,8 @@ export const LATEST_PROJECTS: Record<"ko" | "en", Project[]> = {
       }
     },
     {
-      "id": "seonnyeomong",
-      "title": "선녀몽 · AI 리포트 모바일 웹",
+      "id": "ai-saju-report",
+      "title": "AI 사주 리포트 서비스",
       "description": "사용자 정보 입력부터 결제, 개인 맞춤형 AI 리포트 열람까지 모바일 웹을 개발했습니다.",
       "tags": [
         "Mobile web",
@@ -80,7 +80,7 @@ export const LATEST_PROJECTS: Record<"ko" | "en", Project[]> = {
           "로딩 이미지 최적화"
         ],
         "achievements": [
-          "서비스 실적: 결제 완료 201건, 순매출 580만 원 (2026.09.18–12.21)",
+          "유료 결제 200건 이상",
           "로딩 이미지 총용량 9.14MB → 1.59MB (82.6% 절감)"
         ]
       }
@@ -175,8 +175,8 @@ export const LATEST_PROJECTS: Record<"ko" | "en", Project[]> = {
       }
     },
     {
-      "id": "seonnyeomong",
-      "title": "Seonnyeomong · AI report mobile web",
+      "id": "ai-saju-report",
+      "title": "AI Saju Report Service",
       "description": "Built the mobile web flow from user information and checkout through personalized AI report viewing.",
       "tags": [
         "Mobile web",
@@ -212,7 +212,7 @@ export const LATEST_PROJECTS: Record<"ko" | "en", Project[]> = {
           "Optimized loading images."
         ],
         "achievements": [
-          "Product results: 201 completed payments and KRW 5.8M net revenue (Sep 18–Dec 21, 2026).",
+          "200+ paid transactions",
           "Reduced total loading-image size from 9.14 MB to 1.59 MB (82.6%)."
         ]
       }

@@ -15,10 +15,10 @@ export function ProjectItem({ project: p }: { project: Project }) {
       <small>{p.company || p.type}</small>
       <strong>{p.title}</strong>
       <span>
-        {p.id === "seonnyeomong"
+        {p.id === "ai-saju-report"
           ? ko
-            ? "결제 완료 201건 · 2026.09–12"
-            : "201 payments · Sep–Dec 2026"
+            ? "유료 결제 200건 이상"
+            : "200+ paid transactions"
           : p.id === "admin-initial-setup"
             ? ko
               ? "화면 약 140개 · API 모듈 72개"
