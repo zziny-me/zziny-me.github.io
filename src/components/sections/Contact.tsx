@@ -19,6 +19,9 @@ export function Contact() {
           <div>
             <h2 className="max-w-4xl text-5xl font-semibold leading-[1.08] tracking-[-0.055em] sm:text-7xl">
               {content.titlePrefix}
+              <svg aria-hidden="true" viewBox="0 0 48 48" fill="none">
+                <path d="M24 1v46M1 24h46M8 8l32 32M8 40 40 8" stroke="currentColor" strokeWidth="6" />
+              </svg>
               <br />
               {content.titleHighlight}?
             </h2>

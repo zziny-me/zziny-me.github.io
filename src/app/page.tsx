@@ -1,3 +1,5 @@
+import { HomeMotion } from "@/components/sections/HomeMotion";
+import "./home-motion.css";
 import { TechStack } from "@/components/sections/TechStack";
 import { Activities } from "@/components/sections/Activities";
 import { Experience } from "@/components/sections/Experience";
@@ -7,13 +9,13 @@ import { Contact } from "@/components/sections/Contact";
 
 export default function Home() {
   return (
-    <div className="relative flex min-h-screen flex-col items-center">
+    <HomeMotion>
       <Hero />
       <Projects />
       <Experience />
       <TechStack />
       <Activities />
       <Contact />
-    </div>
+    </HomeMotion>
   );
 }

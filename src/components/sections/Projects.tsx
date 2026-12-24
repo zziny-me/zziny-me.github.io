@@ -12,6 +12,7 @@ export function Projects() {
   const { language } = useLanguage();
   const ko = language === "ko";
   const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState<number>();
   const [filter, setFilter] = useState(0);
   const projects = FEATURED[language];
   const tools = PROJECTS[language].find((p) => p.id === "zziny-tools");
@@ -29,7 +30,15 @@ export function Projects() {
         <ProjectQueryModal />
       </Suspense>
       <div className="section-title">
-        <h2>Selected work</h2>
+        <h2>
+          Selected{" "}
+          <span>
+            work
+            <svg aria-hidden="true" className="work-stroke" viewBox="0 0 180 20" fill="none" preserveAspectRatio="none">
+              <path pathLength="1" d="M4 13Q72 0 175 6Q107 8 67 16" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
+        </h2>
         {screens.length > 1 && (
           <div className="pager">
             <span>
@@ -47,9 +56,10 @@ export function Projects() {
                       ? "이전 화면"
                       : "Previous preview"
                 }
-                onClick={() =>
-                  setIndex((i) => (i + step + screens.length) % screens.length)
-                }
+                onClick={() => {
+                  setDirection(step);
+                  setIndex((i) => (i + step + screens.length) % screens.length);
+                }}
               >
                 {step === 1 ? <ArrowRight /> : <ArrowLeft />}
               </button>
@@ -58,7 +68,7 @@ export function Projects() {
         )}
       </div>
       {selected && screen && (
-        <article className="showcase" key={selected.id} aria-live="polite">
+        <article data-step={direction} className="showcase" key={selected.id} aria-live="polite">
           <Link className="screen" href={href} scroll={false}>
             <Image
               src={screen.src}
@@ -112,7 +122,7 @@ export function Projects() {
         </span>
       </div>
       {list.map((p) => (
-        <ProjectItem key={p.id} project={p} />
+        <ProjectItem key={`${filter}-${p.id}`} project={p} />
       ))}
       {filter !== 1 && tools && (
         <p className="mt-6 text-sm leading-6 text-muted-foreground">

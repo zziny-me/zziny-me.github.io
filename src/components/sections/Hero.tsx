@@ -35,10 +35,9 @@ export function Hero() {
     <section className="container intro">
       <div className="cover">
         <div>
-          <h1>
-            Frontend
-            <br />
-            Developer<span>.</span>
+          <h1 aria-label="Frontend Developer">
+            <em>Frontend</em>
+            <em>Developer<span>.</span></em>
           </h1>
           <p className="max-w-[58%] text-balance">
             <strong>{ABOUT_TEXTS[language].headline}</strong>
