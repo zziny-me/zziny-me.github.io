@@ -55,10 +55,10 @@ export function Header() {
           zziny<span>.</span>
         </Link>
         <nav ref={navigation} id="navigation" className={open ? "expanded" : ""}>
-          {["Projects", "Experience", "About", "Contact"].map((item) => (
+          {["Projects", "Experience", "Tech Stack", "Contact"].map((item) => (
             <Link
               key={item}
-              href={"/#" + item.toLowerCase()}
+              href={"/#" + item.toLowerCase().replace(" ", "-")}
               onClick={() => setOpen(false)}
             >
               {item}

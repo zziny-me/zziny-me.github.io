@@ -5,6 +5,8 @@
 @layer base {
   :root {
     --background: 0 0% 100%;
+    --contact-bg: #eff2f7;
+    --contact-link: #3054b6;
     --foreground: 225 16% 7%;
 
     --card: 0 0% 100%;
@@ -37,6 +39,8 @@
 
   .dark {
     --background: 222 18% 8%;
+    --contact-bg: #181e29;
+    --contact-link: #a4beff;
     --foreground: 220 15% 96%;
 
     --card: 220 18% 11%;

@@ -10,28 +10,28 @@ export function Contact() {
   const content = CONTACT_CONTENT[language];
 
   return (
-    <section id="contact" className="relative w-full bg-primary py-16 text-primary-foreground sm:py-24">
+    <section id="contact" className="relative w-full bg-[var(--contact-bg)] py-14 text-foreground sm:py-20">
       <div className="container">
-        <p className="text-xs font-semibold uppercase tracking-[0.22em] opacity-65">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
           05 — {content.label}
         </p>
-        <div className="mt-12 grid gap-10 laptop:grid-cols-[1.2fr_0.8fr] laptop:items-end">
+        <div className="mt-9 grid gap-8 laptop:grid-cols-[1.2fr_0.8fr] laptop:items-end">
           <div>
-            <h2 className="max-w-4xl text-5xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-7xl">
+            <h2 className="max-w-4xl text-5xl font-semibold leading-[1.08] tracking-[-0.055em] sm:text-7xl">
               {content.titlePrefix}
               <br />
               {content.titleHighlight}?
             </h2>
             <a
               href="mailto:hziny722@naver.com"
-              className="mt-10 inline-flex items-center gap-2 border-b border-current pb-1 text-lg font-semibold"
+              className="mt-7 inline-flex items-center gap-2 border-b border-current pb-1 text-lg font-semibold text-[color:var(--contact-link)] hover:text-primary"
             >
               hziny722@naver.com
               <ArrowUpRight className="h-5 w-5" />
             </a>
           </div>
           <div>
-            <p className="max-w-md text-lg leading-8 opacity-75">
+            <p className="max-w-md text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
               {content.description} {content.subDescription}
             </p>
             <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
@@ -41,7 +41,7 @@ export function Contact() {
                   href={contact.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-sm font-semibold opacity-70 transition-opacity hover:opacity-100"
+                  className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 transition-colors hover:text-primary dark:text-slate-300"
                 >
                   {contact.title.split(".com")[0]}
                   <ArrowUpRight className="h-3.5 w-3.5" />
