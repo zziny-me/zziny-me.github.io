@@ -238,6 +238,8 @@ html[lang="ko"] li {
 .resume-link:hover {
   background: var(--blue);
 }
+.nav-dim,
+.mast nav svg,
 .menu {
   display: none;
 }
@@ -515,23 +517,77 @@ html[lang="ko"] li {
     font-size: 28px;
   }
   .menu {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 0 -10px 0 5px;
+  }
+  .menu[aria-expanded="true"] {
+    color: var(--blue);
+  }
+  html:has(.mast nav.expanded) {
+    overflow: hidden;
+  }
+  .mast nav, .nav-dim {
+    position: absolute;
+    inset: 100% 0 auto;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease, visibility 0s 180ms;
+  }
+  .nav-dim {
     display: block;
-    margin-left: 15px;
+    height: calc(100dvh - 62px);
+    background: rgb(8 13 29 / 48%);
+    backdrop-filter: blur(4px);
   }
   .mast nav {
-    display: none;
-  }
-  .mast nav.expanded {
     display: grid;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
+    gap: 0;
+    padding: 8px 5% 22px;
+    max-height: calc(100dvh - 62px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     background: hsl(var(--background));
-    padding: 22px 5%;
-    border-bottom: var(--line);
-    gap: 20px;
+    border-radius: 0 0 20px 20px;
+    counter-reset: menu-item;
+    transform: translateY(-8px);
+    transition: transform 220ms ease, opacity 180ms ease, visibility 0s 220ms;
   }
+  .mast nav.expanded, .nav-dim.expanded {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    transition-delay: 0s;
+  }
+  .mast nav a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: -.045em;
+    opacity: 0;
+    transform: translateY(-9px);
+    transition: opacity 130ms ease, transform 200ms ease;
+  }
+  .mast nav a + a { border-top: var(--line); }
+  .mast nav a::before {
+    counter-increment: menu-item;
+    content: counter(menu-item, decimal-leading-zero);
+    color: var(--blue);
+    font: 600 12px monospace;
+    letter-spacing: 0;
+  }
+  .mast nav svg { display: block; margin-left: auto; }
+  .mast nav.expanded a { opacity: 1; transform: none; }
+  .mast nav.expanded a:nth-child(2) { transition-delay: 35ms; }
+  .mast nav.expanded a:nth-child(3) { transition-delay: 70ms; }
+  .mast nav.expanded a:nth-child(4) { transition-delay: 105ms; }
   .resume-link {
     margin-left: 5px;
     padding: 8px 13px;

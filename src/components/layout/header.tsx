@@ -1,26 +1,60 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { ModeToggle } from "@/components/mode-toggle";
 import { useLanguage } from "@/components/language-provider";
 
 export function Header() {
+  const pathname = usePathname();
+  const isResume = pathname === "/resume" || pathname === "/resume/";
   const [open, setOpen] = useState(false);
   const { language, setLanguage } = useLanguage();
   const ko = language === "ko";
+  const toggle = useRef<HTMLButtonElement>(null);
+  const navigation = useRef<HTMLElement>(null);
+
+  function dismiss() {
+    setOpen(false);
+    toggle.current?.focus({ preventScroll: true });
+  }
+
+  useEffect(() => {
+    if (!open) return;
+    const mobile = window.matchMedia("(max-width: 760px)");
+    const close = () => setOpen(false);
+    const background = document.querySelectorAll<HTMLElement>(
+      "body > main:not([inert]), body > footer:not([inert])"
+    );
+    background.forEach((el) => (el.inert = true));
+    navigation.current?.querySelector("a")?.focus({ preventScroll: true });
+    mobile.addEventListener("change", close);
+    window.addEventListener("popstate", close);
+    return () => {
+      background.forEach((el) => (el.inert = false));
+      mobile.removeEventListener("change", close);
+      window.removeEventListener("popstate", close);
+    };
+  }, [open]);
+
   return (
     <header
       className="mast sticky top-0 z-50 bg-background/95 backdrop-blur print:hidden"
       onKeyDown={(e) => {
-        if (e.key === "Escape") setOpen(false);
+        if (open && e.key === "Escape") dismiss();
       }}
     >
+      <div
+        aria-hidden="true"
+        className={open ? "nav-dim expanded" : "nav-dim"}
+        onClick={dismiss}
+      />
       <div className="container">
         <Link className="brand" href="/" onClick={() => setOpen(false)}>
           zziny<span>.</span>
         </Link>
-        <nav id="navigation" className={open ? "expanded" : ""}>
+        <nav ref={navigation} id="navigation" className={open ? "expanded" : ""}>
           {["Projects", "Experience", "About", "Contact"].map((item) => (
             <Link
               key={item}
@@ -28,6 +62,7 @@ export function Header() {
               onClick={() => setOpen(false)}
             >
               {item}
+              <ArrowUpRight aria-hidden="true" size={22} />
             </Link>
           ))}
         </nav>
@@ -40,15 +75,18 @@ export function Header() {
             {ko ? "EN" : "KO"}
           </button>
           <ModeToggle />
-          <Link
-            className="resume-link"
-            href="/resume"
-            onClick={() => setOpen(false)}
-          >
-            {ko ? "이력서" : "Résumé"}
-            <ArrowUpRight size={16} />
-          </Link>
+          {!isResume && (
+            <Link
+              className="resume-link"
+              href="/resume"
+              onClick={() => setOpen(false)}
+            >
+              {ko ? "이력서" : "Résumé"}
+              <ArrowUpRight size={16} />
+            </Link>
+          )}
           <button
+            ref={toggle}
             className="menu"
             aria-expanded={open}
             aria-controls="navigation"
