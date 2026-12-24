@@ -50,7 +50,30 @@ const editions = [
   { ko: "소프트", en: "Soft", brand: "Paper Noon" },
   { ko: "클래식", en: "Classic", brand: "Grid Atelier" },
 ];
-export type Variant = { color: number; stock: number; extra: number };
+export type Variant = {
+  values: string[];
+  stock: number;
+  extra: number;
+  shown: boolean;
+  selling: boolean;
+  tracked: boolean;
+};
+export const itemLimit = 100;
+export const makeVariant = (values: string[], stock = 0): Variant => ({
+  values,
+  stock,
+  extra: 0,
+  shown: true,
+  selling: true,
+  tracked: true,
+});
+export const totalStock = (rows: Variant[]) =>
+  rows.reduce((n, v) => n + (v.tracked ? v.stock : 0), 0);
+export const canSell = (p: Product) =>
+  p.variants.length
+    ? p.variants.some((v) => v.selling && (!v.tracked || v.stock > 0))
+    : p.stock > 0;
+
 export const brands = editions.map((e) => e.brand);
 export const initial = editions.flatMap((edition, series) =>
   originals.map((p, index) => {
@@ -61,6 +84,7 @@ export const initial = editions.flatMap((edition, series) =>
       en: [edition.en, p.en].filter(Boolean).join(" "),
       sku: "NB-" + (1001 + id),
       brand: edition.brand,
+      optionNames: [] as string[],
       variants: [] as Variant[],
       discount: 0,
       limit: 0,
@@ -86,28 +110,63 @@ export function restore() {
       if (
         !row ||
         !valid(row.color, colors.length - 1) ||
-        !valid(row.stock, maxStock * colors.length) ||
+        !valid(row.stock, maxStock * itemLimit) ||
         !valid(row.price, maxPrice)
       )
         return p;
-      const variants: Variant[] = Array.isArray(row.variants)
-        ? row.variants
-        : [];
-      const seen = new Set([row.color]);
-      let remaining = row.stock;
-      for (const v of variants) {
+      const text = (v: unknown) =>
+        typeof v === "string" && v.trim() && v.length <= 30;
+      let optionNames: string[] = [];
+      let variants: Variant[] = [];
+      if (Array.isArray(row.optionNames)) {
         if (
-          !v ||
-          !valid(v.color, colors.length - 1) ||
-          seen.has(v.color) ||
-          !valid(v.stock, maxStock) ||
-          !valid(v.extra, maxPrice)
+          row.optionNames.length > 5 ||
+          !row.optionNames.every(text) ||
+          !Array.isArray(row.variants) ||
+          row.variants.length > itemLimit
         )
           return p;
-        seen.add(v.color);
-        remaining -= v.stock;
+        optionNames = row.optionNames;
+        variants = row.variants;
+        if (Boolean(optionNames.length) !== Boolean(variants.length)) return p;
+        if (
+          variants.some(
+            (v) =>
+              !v ||
+              !Array.isArray(v.values) ||
+              v.values.length !== optionNames.length ||
+              !v.values.every(text) ||
+              !valid(v.stock, maxStock) ||
+              !valid(v.extra, maxPrice) ||
+              [v.shown, v.selling, v.tracked].some(
+                (flag) => typeof flag !== "boolean"
+              )
+          )
+        )
+          return p;
+        if (variants.length && totalStock(variants) !== row.stock) return p;
+      } else if (Array.isArray(row.variants) && row.variants.length) {
+        // Upgrade saved color-only drafts without changing the total stock.
+        optionNames = ["색상"];
+        let left = row.stock;
+        for (const old of row.variants) {
+          if (
+            !old ||
+            !valid(old.color, colors.length - 1) ||
+            !valid(old.stock, maxStock) ||
+            !valid(old.extra, maxPrice)
+          )
+            return p;
+          variants.push({
+            ...makeVariant([colors[old.color].ko], old.stock),
+            extra: old.extra,
+          });
+          left -= old.stock;
+        }
+        if (!valid(left, maxStock)) return p;
+        variants.unshift(makeVariant([colors[row.color].ko], left));
       }
-      if (!valid(remaining, maxStock)) return p;
+      if (!variants.length && !valid(row.stock, maxStock)) return p;
       const title = (v: unknown, fallback: string) =>
         typeof v === "string" && v.trim() && v.length <= 60
           ? v.trim()
@@ -125,6 +184,7 @@ export function restore() {
         color: row.color,
         stock: row.stock,
         price: row.price,
+        optionNames,
         variants,
         discount: valid(row.discount, maxPrice - row.price) ? row.discount : 0,
         limit: valid(row.limit, 999) ? row.limit : 0,

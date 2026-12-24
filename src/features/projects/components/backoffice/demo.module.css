@@ -1063,9 +1063,7 @@
   margin-top: 22px;
   min-width: 0;
 }
-.block h4,
-.bulk,
-.bulk > div {
+.block h4 {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -1078,8 +1076,7 @@
   padding: 0 0 10px;
   border-bottom: 2px solid #434b54;
 }
-.block h4 small,
-.variant span {
+.block h4 small {
   font-size: 12px;
   color: var(--sub);
   font-weight: 400;
@@ -1094,42 +1091,6 @@
 .block .fields label {
   padding-right: 10px;
 }
-.bulk {
-  justify-content: space-between;
-  margin: 12px 0;
-}
-.bulk > div input {
-  width: 106px;
-}
-.variant {
-  display: grid;
-  align-items: end;
-  grid-template-columns: minmax(124px, 1.2fr) minmax(86px, 1fr) minmax(
-      120px,
-      1fr
-    ) minmax(116px, 1fr) 38px;
-  gap: 12px;
-  padding: 12px 8px;
-  border-bottom: var(--line);
-}
-.variant:nth-child(odd) {
-  background: var(--pale);
-}
-.variant span {
-  display: block;
-  margin-bottom: 5px;
-}
-.variant strong {
-  display: flex;
-  align-items: center;
-  min-height: 34px;
-  font-size: 13px;
-  font-weight: 600;
-}
-.variant input:disabled {
-  background: #edf0f3;
-  color: var(--sub);
-}
 .panel .product h3,
 .change dd {
   overflow-wrap: anywhere;
@@ -1138,27 +1099,170 @@
   min-width: 0;
 }
 @container (max-width:850px) {
-  .variant {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    padding: 12px 0;
-  }
-  .variant > button {
-    grid-column: 2;
-    justify-self: end;
-  }
-  .variant span {
-    font-size: 11px;
-  }
   .block .fields label {
     padding-right: 0;
   }
 }
-@container (max-width:390px) {
-  .variant {
+.change dd {
+  white-space: pre-line;
+}
+.product small {
+  overflow-wrap: anywhere;
+}
+
+.block fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.optionEditor h5 {
+  font-size: 14px;
+  font-weight: 650;
+  margin: 20px 0 8px;
+}
+.optionEditor small,
+.optionEditor p {
+  font-size: 12px;
+  color: var(--sub);
+  display: block;
+  overflow-wrap: anywhere;
+}
+.optionEditor p:not(:empty) {
+  padding: 8px 0;
+  color: var(--green);
+}
+.optionBar,
+.optionBar label,
+.itemLine > label,
+.chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.optionBar {
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.optionBar > :first-child {
+  margin-right: auto;
+}
+.optionBar input[type="checkbox"],
+.itemLine input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  min-height: 16px;
+  flex: none;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+.groupLine {
+  display: grid;
+  grid-template-columns: minmax(100px, 23%) minmax(0, 1fr) 36px;
+  align-items: end;
+  gap: 10px;
+  background: var(--pale);
+  padding: 12px;
+  font-size: 12px;
+}
+.groupLine label > input,
+.chips {
+  margin-top: 5px;
+}
+.chips {
+  flex-wrap: wrap;
+  background: white;
+  border: 1px solid #d7dade;
+  border-radius: 5px;
+  padding: 3px;
+  gap: 4px;
+}
+.chips button {
+  background: #def6ef;
+  color: #135e50;
+  min-height: 26px;
+  padding: 2px 7px;
+  overflow-wrap: anywhere;
+}
+.chips input {
+  flex: 1 1 116px;
+  min-height: 26px;
+  padding: 2px 5px;
+  border: 0;
+}
+.itemLine,
+.batch {
+  padding: 12px 8px;
+  border-top: var(--line);
+  display: grid;
+  grid-template-columns: minmax(125px, 1fr) minmax(560px, 3fr);
+  align-items: center;
+  gap: 10px;
+}
+.itemLine[data-selected="true"] {
+  background: #f0fbf8;
+}
+.itemLine > label span {
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+.batch {
+  grid-template-columns: 1fr;
+  background: var(--pale);
+  margin-bottom: 10px;
+}
+.batch button {
+  justify-self: end;
+}
+.settings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(100px, 1fr)) repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.settings span {
+  display: block;
+  font-size: 12px;
+  color: var(--sub);
+  margin-bottom: 4px;
+}
+.settings select,
+.settings input {
+  font-size: 13px;
+  padding-left: 7px;
+}
+.settings input:disabled {
+  background: var(--pale);
+  color: var(--sub);
+}
+@container (max-width:1000px) {
+  .itemLine {
     grid-template-columns: 1fr;
   }
-  .variant > button {
-    grid-column: 1;
+}
+@container (max-width:675px) {
+  .settings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .groupLine {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 10px;
+  }
+  .groupLine > div {
+    grid-area: 2/1/3/-1;
+  }
+  .groupLine > button {
+    grid-area: 1/2;
+  }
+  .optionBar {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .optionBar button {
+    padding: 6px 8px;
+  }
+}
+@container (max-width:310px) {
+  .settings {
+    grid-template-columns: 1fr;
   }
 }

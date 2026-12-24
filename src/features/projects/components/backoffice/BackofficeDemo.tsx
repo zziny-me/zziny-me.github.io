@@ -31,6 +31,7 @@ import {
   restore,
   persist,
   Variant,
+  canSell,
 } from "./inventory";
 import { ProductEditor } from "./ProductEditor";
 import s from "./demo.module.css";
@@ -134,7 +135,7 @@ export default function BackofficeDemo() {
     );
   };
   const matched = list.filter(matches);
-  const available = (p: Product) => (p.stock > 0 ? "in" : "out");
+  const available = (p: Product) => (canSell(p) ? "in" : "out");
   const items = matched.filter(
     (p) => status === "all" || status === available(p)
   );
@@ -235,17 +236,21 @@ export default function BackofficeDemo() {
     t("할인액", "Discount"),
     t("최종 판매가", "Final price"),
     t("주문당 구매 한도", "Order limit"),
-    t("기본 옵션", "Default variant"),
-    t("추가 옵션", "Additional variants"),
+    t("표지 색상", "Cover"),
+    t("옵션명", "Options"),
+    t("옵션 품목", "Variants"),
     t("총 재고", "Total stock"),
   ];
   const describe = (v: Variant) =>
-    colors[v.color][language] +
-    " · " +
-    number(v.stock) +
-    t("개", " units") +
-    " · +₩" +
-    number(v.extra);
+    [
+      v.values.join(" / "),
+      v.tracked
+        ? number(v.stock) + t("개", " units")
+        : t("재고 미사용", "Untracked"),
+      v.shown ? t("진열", "Shown") : t("숨김", "Hidden"),
+      v.selling ? t("판매", "Selling") : t("중단", "Paused"),
+      "+₩" + number(v.extra),
+    ].join(" · ");
   const fields = (p: Product) => [
     p.ko,
     p.en,
@@ -256,12 +261,9 @@ export default function BackofficeDemo() {
     "₩" + number(p.discount),
     "₩" + number(p.price),
     p.limit ? number(p.limit) : t("제한 없음", "Unlimited"),
-    describe({
-      color: p.color,
-      stock: p.stock - p.variants.reduce((n, v) => n + v.stock, 0),
-      extra: 0,
-    }),
-    p.variants.map(describe).join(" / ") || "—",
+    colors[p.color][language],
+    p.optionNames.join(" / ") || "—",
+    p.variants.map(describe).join("\n") || "—",
     number(p.stock),
   ];
   const before = editing ? fields(editing) : [];
@@ -854,8 +856,12 @@ export default function BackofficeDemo() {
                               {p.sku} ·{" "}
                               {!p.displayed ? t("숨김 · ", "Hidden · ") : ""}
                             </span>
-                            {colors[p.color][language]}
-                            {p.variants.length > 0 && " +" + p.variants.length}
+                            {p.variants.length
+                              ? p.variants[0].values.join(" / ") +
+                                (p.variants.length > 1
+                                  ? " +" + (p.variants.length - 1)
+                                  : "")
+                              : colors[p.color][language]}
                           </small>
                         </span>
                       </span>
@@ -866,7 +872,7 @@ export default function BackofficeDemo() {
                       </span>
                       <span className={s.extra}>
                         {active === "display"
-                          ? p.stock
+                          ? canSell(p)
                             ? filters[1][1]
                             : filters[2][1]
                           : p.displayed
@@ -888,8 +894,8 @@ export default function BackofficeDemo() {
                               : t("충분", "OK")}
                         </span>
                       ) : (
-                        <span className={p.stock ? s.available : s.empty}>
-                          {p.stock ? filters[1][1] : filters[2][1]}
+                        <span className={canSell(p) ? s.available : s.empty}>
+                          {canSell(p) ? filters[1][1] : filters[2][1]}
                         </span>
                       )}
                     </div>

@@ -1,7 +1,15 @@
 import { useState } from "react";
-import { ChevronRight, Plus, Trash2 } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
-import { Product, brands, colors, maxStock, maxPrice } from "./inventory";
+import {
+  Product,
+  brands,
+  colors,
+  maxStock,
+  maxPrice,
+  totalStock,
+} from "./inventory";
+import { OptionEditor } from "./OptionEditor";
 import s from "./demo.module.css";
 
 type Props = {
@@ -25,28 +33,16 @@ export function ProductEditor({
   const t = (ko: string, en: string) => (language === "ko" ? ko : en);
   const [price, setPrice] = useState(String(p.price + p.discount));
   const [discount, setDiscount] = useState(String(p.discount));
-  const [bulk, setBulk] = useState("");
-  const [rows, setRows] = useState(() =>
-    [
-      {
-        color: p.color,
-        extra: 0,
-        stock: p.stock - p.variants.reduce((sum, v) => sum + v.stock, 0),
-      },
-      ...p.variants,
-    ].map((v) => ({ ...v, stock: String(v.stock), extra: String(v.extra) }))
-  );
-  const total = rows.reduce((sum, r) => sum + Number(r.stock), 0);
+  const [color, setColor] = useState(p.color);
+  const [stock, setStock] = useState(Math.min(maxStock, p.stock));
+  const [enabled, setEnabled] = useState(p.variants.length > 0);
+  const [matrix, setMatrix] = useState({
+    names: p.optionNames,
+    rows: p.variants,
+  });
+  const [pending, setPending] = useState(false);
+  const total = enabled ? totalStock(matrix.rows) : stock;
   const net = Number(price) - Number(discount);
-  const nextColor = colors.findIndex(
-    (_, i) => !rows.some((r) => r.color === i)
-  );
-  function change(i: number, patch: Partial<(typeof rows)[number]>) {
-    setRows(
-      rows.map((row, index) => (index === i ? { ...row, ...patch } : row))
-    );
-    if (i === 0 && patch.color !== undefined) onColor(patch.color);
-  }
   const quantity = {
     type: "number",
     inputMode: "numeric",
@@ -63,6 +59,10 @@ export function ProductEditor({
       hidden={hidden}
       onSubmit={(e) => {
         e.preventDefault();
+        if (enabled && (pending || !matrix.rows.length)) {
+          document.getElementById("create-variants")?.focus();
+          return;
+        }
         const data = new FormData(e.currentTarget);
         const value = (key: string) => String(data.get(key)).trim();
         onReview({
@@ -75,15 +75,14 @@ export function ProductEditor({
           price: net,
           discount: Number(discount),
           limit: Number(value("limit")),
-          color: rows[0].color,
+          color,
           stock: total,
-          variants: rows
-            .slice(1)
-            .map((r) => ({
-              color: r.color,
-              stock: Number(r.stock),
-              extra: Number(r.extra),
-            })),
+          optionNames: enabled ? matrix.names : [],
+          variants: enabled
+            ? matrix.rows.map((r) =>
+                !r.tracked && !Number.isFinite(r.stock) ? { ...r, stock: 0 } : r
+              )
+            : [],
         });
       }}
     >
@@ -213,118 +212,68 @@ export function ProductEditor({
             </b>
           </small>
         </h4>
-        <div className={s.bulk}>
-          <button
-            type="button"
-            disabled={nextColor < 0}
-            onClick={() =>
-              setRows([...rows, { color: nextColor, stock: "0", extra: "0" }])
-            }
-          >
-            <Plus size={15} />
-            {t("옵션 추가", "Add variant")}
-          </button>
-          {rows.length > 1 && (
-            <div>
+        <div className={s.fields}>
+          <label>
+            <span>{t("표지 색상", "Cover color")}</span>
+            <select
+              name="color"
+              value={color}
+              onChange={(e) => {
+                setColor(+e.target.value);
+                onColor(+e.target.value);
+              }}
+            >
+              {colors.map((c, i) => (
+                <option key={c.en} value={i}>
+                  {c[language]}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            <span>{t("옵션 사용 여부", "Use variants")}</span>
+            <select
+              name="enabled"
+              value={enabled ? "yes" : "no"}
+              onChange={(e) => {
+                if (e.target.value === "no" && matrix.rows.length)
+                  setStock(totalStock(matrix.rows));
+                setEnabled(e.target.value === "yes");
+              }}
+            >
+              <option value="no">{t("사용 안 함", "Off")}</option>
+              <option value="yes">{t("사용함", "On")}</option>
+            </select>
+            <small>
+              {t(
+                "판형, 내지 등으로 품목을 구성할 수 있어요.",
+                "Create variants by size, paper and more."
+              )}
+            </small>
+          </label>
+          {!enabled && (
+            <label>
+              <span>{t("재고 수량", "Stock")}</span>
               <input
-                type="number"
-                min={0}
+                {...quantity}
+                name="stock"
                 max={maxStock}
-                aria-label={t("일괄 재고", "Bulk stock")}
-                placeholder={t("재고 수량", "Stock")}
-                value={bulk}
-                onChange={(e) => setBulk(e.target.value)}
+                value={Number.isNaN(stock) ? "" : stock}
+                onChange={(e) => setStock(e.target.valueAsNumber)}
               />
-              <button
-                type="button"
-                disabled={
-                  !bulk ||
-                  !Number.isInteger(+bulk) ||
-                  +bulk < 0 ||
-                  +bulk > maxStock
-                }
-                onClick={() => {
-                  setRows(rows.map((r) => ({ ...r, stock: bulk })));
-                  setBulk("");
-                }}
-              >
-                {t("일괄 적용", "Apply to all")}
-              </button>
-            </div>
+            </label>
           )}
         </div>
-        {rows.map((r, i) => (
-          <div key={i} className={s.variant}>
-            <label>
-              <span>
-                {i === 0
-                  ? t("기본 색상", "Base color")
-                  : t("추가 색상", "Color") + " " + i}
-              </span>
-              <select
-                name={i ? "color-" + i : "color"}
-                value={r.color}
-                onChange={(e) => change(i, { color: +e.target.value })}
-              >
-                {colors.map((c, k) => (
-                  <option
-                    key={k}
-                    value={k}
-                    disabled={rows.some(
-                      (other, j) => j !== i && other.color === k
-                    )}
-                  >
-                    {c[language]}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              <span>
-                {t("재고 (개)", "Stock")}
-              </span>
-              <input
-                {...quantity}
-                max={maxStock}
-                aria-label={colors[r.color][language]+t(" 재고 (개)", " stock")}
-                name={i ? "stock-" + i : "stock"}
-                value={r.stock}
-                onChange={(e) => change(i, { stock: e.target.value })}
-              />
-            </label>
-            <label>
-              <span>
-                {t("추가금액 (원)", "Extra (KRW)")}
-              </span>
-              <input
-                {...quantity}
-                max={maxPrice}
-                disabled={!i}
-                aria-label={colors[r.color][language]+t(" 추가금액 (원)", " surcharge (KRW)")}
-                name={"extra-" + i}
-                value={r.extra}
-                onChange={(e) => change(i, { extra: e.target.value })}
-              />
-            </label>
-            <div>
-              <span>{t("최종 판매가", "Final price")}</span>
-              <strong>
-                {net >= 0 ? "₩" + format(net + Number(r.extra)) : "—"}
-              </strong>
-            </div>
-            {i > 0 && (
-              <button
-                type="button"
-                aria-label={
-                  colors[r.color][language] + t(" 옵션 삭제", " remove variant")
-                }
-                onClick={() => setRows(rows.filter((_, j) => j !== i))}
-              >
-                <Trash2 size={15} />
-              </button>
-            )}
-          </div>
-        ))}
+        <fieldset hidden={!enabled} disabled={!enabled}>
+          <OptionEditor
+            matrix={matrix}
+            update={setMatrix}
+            pending={pending}
+            setPending={setPending}
+            stock={stock}
+            net={net}
+          />
+        </fieldset>
       </section>
       <div className={s.actions}>
         <button type="button" onClick={onCancel}>
