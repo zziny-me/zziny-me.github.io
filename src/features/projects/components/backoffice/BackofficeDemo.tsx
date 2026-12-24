@@ -30,9 +30,9 @@ import {
   Product,
   restore,
   persist,
-  maxPrice,
-  maxStock,
+  Variant,
 } from "./inventory";
+import { ProductEditor } from "./ProductEditor";
 import s from "./demo.module.css";
 
 const defaultPageSize = 8;
@@ -118,7 +118,7 @@ export default function BackofficeDemo() {
     });
     focus.current = "";
   });
-  const matched = list.filter((p) => {
+  const matches = (p: Product) => {
     if (lowStock && p.stock > 10) return false;
     if (display !== "all" && p.displayed !== (display === "shown"))
       return false;
@@ -132,7 +132,8 @@ export default function BackofficeDemo() {
     return terms.some((text) =>
       text.toLowerCase().includes(query.trim().toLowerCase())
     );
-  });
+  };
+  const matched = list.filter(matches);
   const available = (p: Product) => (p.stock > 0 ? "in" : "out");
   const items = matched.filter(
     (p) => status === "all" || status === available(p)
@@ -206,8 +207,7 @@ export default function BackofficeDemo() {
       setActive("products");
     } else if (
       (status !== "all" && status !== available(review)) ||
-      (display !== "all" && review.displayed !== (display === "shown")) ||
-      (lowStock && review.stock > 10)
+      !matches(review)
     ) {
       // Keep the saved product visible even when it leaves the current filter.
       clearFilters();
@@ -226,17 +226,46 @@ export default function BackofficeDemo() {
         ? t("상품 수정", "Edit product")
         : t("상품 관리", "Products");
   const labels = [
-    t("옵션 · 표지 색상", "Cover color"),
-    t("판매가 (원)", "Price (KRW)"),
-    t("재고 (개)", "Stock (units)"),
+    t("상품명 (한글)", "Korean name"),
+    t("상품명 (영문)", "English name"),
+    t("카테고리", "Category"),
+    t("브랜드", "Brand"),
     t("진열 상태", "Visibility"),
+    t("판매가", "Price"),
+    t("할인액", "Discount"),
+    t("최종 판매가", "Final price"),
+    t("주문당 구매 한도", "Order limit"),
+    t("기본 옵션", "Default variant"),
+    t("추가 옵션", "Additional variants"),
+    t("총 재고", "Total stock"),
   ];
+  const describe = (v: Variant) =>
+    colors[v.color][language] +
+    " · " +
+    number(v.stock) +
+    t("개", " units") +
+    " · +₩" +
+    number(v.extra);
   const fields = (p: Product) => [
-    colors[p.color][language],
-    "₩" + number(p.price),
-    number(p.stock),
+    p.ko,
+    p.en,
+    categories.find(([key]) => key === p.kind)?.[1],
+    p.brand,
     p.displayed ? t("진열", "Visible") : t("숨김", "Hidden"),
+    "₩" + number(p.price + p.discount),
+    "₩" + number(p.discount),
+    "₩" + number(p.price),
+    p.limit ? number(p.limit) : t("제한 없음", "Unlimited"),
+    describe({
+      color: p.color,
+      stock: p.stock - p.variants.reduce((n, v) => n + v.stock, 0),
+      extra: 0,
+    }),
+    p.variants.map(describe).join(" / ") || "—",
+    number(p.stock),
   ];
+  const before = editing ? fields(editing) : [];
+  const after = review ? fields(review) : [];
   return (
     <div
       className={s.demo}
@@ -308,10 +337,18 @@ export default function BackofficeDemo() {
               type="button"
               aria-controls="catalog-nav"
               aria-expanded={!collapsed}
-              title={collapsed ? t("사이드바 펼치기", "Expand sidebar") : t("사이드바 접기", "Collapse sidebar")}
+              title={
+                collapsed
+                  ? t("사이드바 펼치기", "Expand sidebar")
+                  : t("사이드바 접기", "Collapse sidebar")
+              }
               onClick={() => setCollapsed(!collapsed)}
             >
-              {collapsed ? <PanelLeftOpen size={17} /> : <PanelLeftClose size={17} />}
+              {collapsed ? (
+                <PanelLeftOpen size={17} />
+              ) : (
+                <PanelLeftClose size={17} />
+              )}
             </button>
           </div>
           <button
@@ -508,127 +545,34 @@ export default function BackofficeDemo() {
                   <h3>{draft[language]}</h3>
                 </div>
               </div>
-              <form
+              <ProductEditor
+                product={editing}
+                categories={categories}
                 hidden={!!review}
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  const values = new FormData(e.currentTarget);
-                  setReview({
-                    ...editing,
-                    color: cover,
-                    displayed: values.get("displayed") === "shown",
-                    price: Number(values.get("price")),
-                    stock: Number(values.get("stock")),
-                  });
+                onColor={setCover}
+                onCancel={close}
+                onReview={(next) => {
+                  setReview(next);
                   focus.current = "heading";
                 }}
-              >
-                <div className={s.jump}>
-                  {[
-                    [t("기본 정보", "Basic details"), "displayed"],
-                    [t("판매 정보", "Sales"), "price"],
-                    [t("옵션 · 재고", "Variant & stock"), "color"],
-                  ].map(([label, key]) => (
-                    <button
-                      type="button"
-                      key={key}
-                      onClick={(e) => {
-                        const target =
-                          e.currentTarget.form?.elements.namedItem(key);
-                        if (target instanceof HTMLElement) {
-                          target.focus({ preventScroll: true });
-                          target.scrollIntoView({ block: "center" });
-                        }
-                      }}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-                <div className={s.fields}>
-                  <h4>{t("기본 정보", "Basic details")}</h4>
-                  <div className={s.readonly}>
-                    <span>{t("상품명", "Product name")}</span>
-                    <strong>{draft[language]}</strong>
-                  </div>
-                  <div className={s.readonly}>
-                    <span>{t("브랜드", "Brand")}</span>
-                    <strong>{draft.brand}</strong>
-                  </div>
-                  <label>
-                    <span>{labels[3]}</span>
-                    <select
-                      name="displayed"
-                      defaultValue={editing.displayed ? "shown" : "hidden"}
-                    >
-                      <option value="shown">{t("진열", "Visible")}</option>
-                      <option value="hidden">{t("숨김", "Hidden")}</option>
-                    </select>
-                  </label>
-                  <h4>{t("판매 정보", "Sales")}</h4>
-                  <label>
-                    <span>{labels[1]}</span>
-                    <input
-                      type="number"
-                      inputMode="numeric"
-                      name="price"
-                      min={0}
-                      max={maxPrice}
-                      required
-                      defaultValue={editing.price}
-                    />
-                    <small>0 – {number(maxPrice)}</small>
-                  </label>
-                  <h4>{t("옵션 및 재고", "Variant and stock")}</h4>
-                  <label>
-                    <span>{labels[0]}</span>
-                    <select
-                      name="color"
-                      value={cover}
-                      onChange={(e) => setCover(Number(e.target.value))}
-                    >
-                      {colors.map((c, i) => (
-                        <option key={c.en} value={i}>
-                          {c[language]}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <label>
-                    <span>{labels[2]}</span>
-                    <input
-                      type="number"
-                      inputMode="numeric"
-                      name="stock"
-                      min={0}
-                      max={maxStock}
-                      required
-                      defaultValue={editing.stock}
-                    />
-                    <small>0 – {number(maxStock)}</small>
-                  </label>
-                </div>
-                <div className={s.actions}>
-                  <button type="button" onClick={close}>
-                    {t("취소", "Cancel")}
-                  </button>
-                  <button className={s.primary}>
-                    {t("변경 내용 확인", "Review changes")}
-                    <ChevronRight size={16} />
-                  </button>
-                </div>
-              </form>
+              />
               {review && (
                 <>
+                  {before.every((v, i) => v === after[i]) && (
+                    <p>{t("변경된 항목이 없습니다.", "No changes.")}</p>
+                  )}
                   <dl>
-                    {labels.map((label, i) => (
-                      <div key={label} className={s.change}>
-                        <dt>{label}</dt>
-                        <dd>
-                          {fields(editing)[i]} → <b>{fields(review)[i]}</b>
-                        </dd>
-                      </div>
-                    ))}
+                    {labels.map(
+                      (label, i) =>
+                        before[i] !== after[i] && (
+                          <div key={label} className={s.change}>
+                            <dt>{label}</dt>
+                            <dd>
+                              {before[i]} → <b>{after[i]}</b>
+                            </dd>
+                          </div>
+                        )
+                    )}
                   </dl>
                   <div className={s.actions}>
                     <button
@@ -837,7 +781,8 @@ export default function BackofficeDemo() {
                       {t("총 ", "")}
                       <b>{items.length}</b>
                       {t("개", " products")}
-                      {items.length > 0 && ` · ${offset + 1}–${offset + visible.length}`}
+                      {items.length > 0 &&
+                        ` · ${offset + 1}–${offset + visible.length}`}
                     </small>
                   </h3>
                   <select
@@ -850,7 +795,8 @@ export default function BackofficeDemo() {
                   >
                     {[defaultPageSize, 16, 32].map((size) => (
                       <option key={size} value={size}>
-                        {size}{t("개씩 보기", " per page")}
+                        {size}
+                        {t("개씩 보기", " per page")}
                       </option>
                     ))}
                   </select>
@@ -879,9 +825,7 @@ export default function BackofficeDemo() {
                   </div>
                   {visible.map((p, index) => (
                     <div key={p.sku} className={s.row}>
-                      <span className={s.sequence}>
-                        {offset + index + 1}
-                      </span>
+                      <span className={s.sequence}>{offset + index + 1}</span>
                       <span className={s.extra}>
                         {categories.find(([id]) => id === p.kind)?.[1]}
                       </span>
@@ -911,6 +855,7 @@ export default function BackofficeDemo() {
                               {!p.displayed ? t("숨김 · ", "Hidden · ") : ""}
                             </span>
                             {colors[p.color][language]}
+                            {p.variants.length > 0 && " +" + p.variants.length}
                           </small>
                         </span>
                       </span>
@@ -959,7 +904,10 @@ export default function BackofficeDemo() {
                   )}
                 </div>
                 {pages > 1 && (
-                  <nav className={s.pager} aria-label={t("페이지 이동", "Pagination")}>
+                  <nav
+                    className={s.pager}
+                    aria-label={t("페이지 이동", "Pagination")}
+                  >
                     <button
                       aria-label={t("첫 페이지", "First page")}
                       disabled={page === 1}

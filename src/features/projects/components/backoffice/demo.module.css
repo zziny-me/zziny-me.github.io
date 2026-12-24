@@ -1040,7 +1040,8 @@
   .workspace[data-collapsed="true"] .side {
     padding-inline: 7px;
   }
-  .workspace[data-collapsed="true"] :is(.sideHeader strong, .groupToggle, .links span) {
+  .workspace[data-collapsed="true"]
+    :is(.sideHeader strong, .groupToggle, .links span) {
     display: none;
   }
   .workspace[data-collapsed="true"] .links {
@@ -1055,5 +1056,109 @@
   .workspace[data-collapsed="true"] .links svg {
     width: 18px;
     height: 18px;
+  }
+}
+
+.block {
+  margin-top: 22px;
+  min-width: 0;
+}
+.block h4,
+.bulk,
+.bulk > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.block h4 {
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 650;
+  padding: 0 0 10px;
+  border-bottom: 2px solid #434b54;
+}
+.block h4 small,
+.variant span {
+  font-size: 12px;
+  color: var(--sub);
+  font-weight: 400;
+}
+.block h4 b {
+  color: var(--green);
+  font-size: 14px;
+}
+.block .fields {
+  border-top: 0;
+}
+.block .fields label {
+  padding-right: 10px;
+}
+.bulk {
+  justify-content: space-between;
+  margin: 12px 0;
+}
+.bulk > div input {
+  width: 106px;
+}
+.variant {
+  display: grid;
+  align-items: end;
+  grid-template-columns: minmax(124px, 1.2fr) minmax(86px, 1fr) minmax(
+      120px,
+      1fr
+    ) minmax(116px, 1fr) 38px;
+  gap: 12px;
+  padding: 12px 8px;
+  border-bottom: var(--line);
+}
+.variant:nth-child(odd) {
+  background: var(--pale);
+}
+.variant span {
+  display: block;
+  margin-bottom: 5px;
+}
+.variant strong {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.variant input:disabled {
+  background: #edf0f3;
+  color: var(--sub);
+}
+.panel .product h3,
+.change dd {
+  overflow-wrap: anywhere;
+}
+.panel .product > div {
+  min-width: 0;
+}
+@container (max-width:850px) {
+  .variant {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 12px 0;
+  }
+  .variant > button {
+    grid-column: 2;
+    justify-self: end;
+  }
+  .variant span {
+    font-size: 11px;
+  }
+  .block .fields label {
+    padding-right: 0;
+  }
+}
+@container (max-width:390px) {
+  .variant {
+    grid-template-columns: 1fr;
+  }
+  .variant > button {
+    grid-column: 1;
   }
 }

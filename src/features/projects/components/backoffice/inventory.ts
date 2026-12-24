@@ -50,6 +50,8 @@ const editions = [
   { ko: "소프트", en: "Soft", brand: "Paper Noon" },
   { ko: "클래식", en: "Classic", brand: "Grid Atelier" },
 ];
+export type Variant = { color: number; stock: number; extra: number };
+export const brands = editions.map((e) => e.brand);
 export const initial = editions.flatMap((edition, series) =>
   originals.map((p, index) => {
     const id = index + series * originals.length;
@@ -59,6 +61,9 @@ export const initial = editions.flatMap((edition, series) =>
       en: [edition.en, p.en].filter(Boolean).join(" "),
       sku: "NB-" + (1001 + id),
       brand: edition.brand,
+      variants: [] as Variant[],
+      discount: 0,
+      limit: 0,
       displayed: id % 7 !== 4,
       color: (p.color + series * 2) % colors.length,
       price: p.price + series * 1500,
@@ -81,17 +86,48 @@ export function restore() {
       if (
         !row ||
         !valid(row.color, colors.length - 1) ||
-        !valid(row.stock, maxStock) ||
+        !valid(row.stock, maxStock * colors.length) ||
         !valid(row.price, maxPrice)
       )
         return p;
+      const variants: Variant[] = Array.isArray(row.variants)
+        ? row.variants
+        : [];
+      const seen = new Set([row.color]);
+      let remaining = row.stock;
+      for (const v of variants) {
+        if (
+          !v ||
+          !valid(v.color, colors.length - 1) ||
+          seen.has(v.color) ||
+          !valid(v.stock, maxStock) ||
+          !valid(v.extra, maxPrice)
+        )
+          return p;
+        seen.add(v.color);
+        remaining -= v.stock;
+      }
+      if (!valid(remaining, maxStock)) return p;
+      const title = (v: unknown, fallback: string) =>
+        typeof v === "string" && v.trim() && v.length <= 60
+          ? v.trim()
+          : fallback;
       return {
         ...p,
+        ko: title(row.ko, p.ko),
+        en: title(row.en, p.en),
+        kind: initial.some((item) => item.kind === row.kind)
+          ? row.kind
+          : p.kind,
+        brand: brands.includes(row.brand) ? row.brand : p.brand,
         displayed:
           typeof row.displayed === "boolean" ? row.displayed : p.displayed,
         color: row.color,
         stock: row.stock,
         price: row.price,
+        variants,
+        discount: valid(row.discount, maxPrice - row.price) ? row.discount : 0,
+        limit: valid(row.limit, 999) ? row.limit : 0,
       };
     });
   } catch {
@@ -101,18 +137,7 @@ export function restore() {
 export function persist(list: Product[]) {
   try {
     if (list === initial) sessionStorage.removeItem(key);
-    else
-      sessionStorage.setItem(
-        key,
-        JSON.stringify(
-          list.map(({ color, stock, price, displayed }) => ({
-            color,
-            stock,
-            price,
-            displayed,
-          }))
-        )
-      );
+    else sessionStorage.setItem(key, JSON.stringify(list));
     return true;
   } catch {
     return false;
