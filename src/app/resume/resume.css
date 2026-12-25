@@ -203,9 +203,21 @@
   .cv-history > div { flex-direction: column; }
 }
 @media print {
+  .resume-sheet { font-size: 9.75pt; letter-spacing: -.015em; }
+  .resume-sheet:lang(en) { font-size: 9pt; letter-spacing: -.01em; }
+  .resume-sheet:lang(en) :is(.text-sm, li) { line-height: 1.33; }
+  .resume-sheet:lang(en) .resume-experience + .resume-experience {
+    margin-top: 9px;
+    padding-top: 9px;
+  }
+  .cv-content :is(p, li) { text-wrap: pretty; }
+  .cv-points strong { white-space: nowrap; }
+  .resume-sheet:lang(en) :is(.resume-experience, .cv-projects) .cv-points {
+    padding-left: 1.4em;
+  }
   .cv-profile, .cv-contact { display: grid; grid-template-columns: 1fr 1fr; }
   .cv-profile { align-items: center; padding-bottom: 14px; border-bottom: 2px solid; }
-  .cv-contact { gap: 6px; font-size: 10px; }
+  .cv-contact { gap: 6px; font-size: 8.5pt; }
   .cv-contact svg { width: 12px; }
   .cv-actions, .cv-about .cv-title { display: none; }
   .cv-content section { margin-top: 20px; }
@@ -213,14 +225,14 @@
   .cv-title { font-size: 19px; padding-bottom: 4px; margin-bottom: 12px; }
   .cv-points { margin-top: 6px; }
   .cv-points li + li { margin-top: 3px; }
-  .cv-content .text-sm, .resume-skill { font-size: 11px; }
-  .cv-content .text-xs { font-size: 10px; }
-  .cv-content h3 { font-size: 15px; }
+  .cv-content .text-sm { font-size: inherit; line-height: 1.42; }
+  .cv-content .text-xs { font-size: 8.5pt; line-height: 1.35; }
+  .cv-content h3 { font-size: 16px; line-height: 1.3; }
   .resume-experience + .resume-experience, .cv-projects > div + div {
     border-top: 1px solid #ddd;
     margin-top: 12px;
     padding-top: 12px;
   }
-  .resume-skill { grid-template-columns: 150px 1fr; }
+  .resume-skill { grid-template-columns: 165px 1fr; }
   .resume-skill + .resume-skill, .cv-history > div + div { margin-top: 8px; }
 }
