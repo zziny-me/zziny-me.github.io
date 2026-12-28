@@ -1,6 +1,7 @@
 (() => {
   const id = "G-J5BM62Q9G3";
-  if (location.origin !== "https://about.zziny.me") return;
+  const live = location.origin === "https://about.zziny.me";
+  if (!live && !["127.0.0.1", "localhost"].includes(location.hostname)) return;
 
   const key = "zziny.analytics.v1";
   const prefix = "zzfolio";
@@ -29,7 +30,7 @@
   }
 
   function enable() {
-    if (active) return;
+    if (!live || active) return;
     active = true;
     window["ga-disable-" + id] = false;
     window.dataLayer = window.dataLayer || [];
@@ -84,31 +85,25 @@
 
   const panel = document.createElement("dialog");
   panel.setAttribute("aria-labelledby", "analytics-notice");
-  panel.style.cssText =
-    "position:fixed;inset:auto 12px 12px;margin:0 auto;max-width:400px;width:calc(100% - 24px);box-sizing:border-box;padding:14px;border:1px solid #ddd;border-radius:14px;background:white;color:#202126;box-shadow:0 5px 30px #0002;z-index:1000;font:14px/1.5 system-ui;word-break:keep-all";
+  panel.className = "cookie-panel";
   const notice = document.createElement("p");
   notice.id = "analytics-notice";
-  notice.style.cssText = "margin:0 0 10px;color:inherit;font:inherit";
   const buttons = document.createElement("div");
-  buttons.style.display = "flex";
-  buttons.style.gap = "8px";
   const deny = document.createElement("button");
   const allow = document.createElement("button");
   for (const button of [deny, allow]) {
     button.type = "button";
-    button.style.cssText =
-      "flex:1;cursor:pointer;border:1px solid #ddd;border-radius:8px;padding:9px;background:#f6f7fa;color:inherit;font:inherit";
     button.onclick = () => choose(button === allow);
     buttons.append(button);
   }
   panel.append(notice, buttons);
-  document.body.append(panel);
+  document.getElementById("cookie-slot").append(panel);
   const settings = document.querySelector("[data-analytics-settings]");
   function translate() {
     const en = document.documentElement.lang === "en";
     notice.textContent = en
-      ? "Allow Google Analytics cookies to measure visits and usage? You can change this in the footer."
-      : "방문과 이용 현황 분석을 위해 Google 애널리틱스 쿠키를 허용할까요? 하단에서 언제든 변경할 수 있어요.";
+      ? "Allow Google Analytics cookies to measure site usage?"
+      : "방문 분석을 위한 Google 애널리틱스 쿠키를 허용할까요?";
     deny.textContent = en ? "Decline" : "거절";
     allow.textContent = en ? "Allow" : "허용";
     if (settings)
@@ -121,7 +116,8 @@
   if (settings) {
     settings.hidden = false;
     settings.onclick = () => {
-      if (!panel.open) panel.show();
+      if (panel.open) panel.close();
+      panel.showModal();
       deny.focus();
     };
   }
@@ -135,7 +131,7 @@
   });
   const choice = readChoice();
   if (choice === "yes") enable();
-  else if (!choice) panel.show();
+  else if (!choice) panel.open = true;
   window.addEventListener("portfolio-navigation", pageView);
   window.addEventListener("project-view", (e) => {
     if (active)

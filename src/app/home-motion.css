@@ -21,9 +21,7 @@
   color: var(--blue);
   pointer-events: none;
 }
-.showcase[data-step="-1"] {
-  --slide-from: -1;
-}
+
 #contact h2 svg {
   display: inline-block;
   vertical-align: top;
@@ -40,14 +38,13 @@
   .work-row:is(:hover,:focus-visible) {
     background-size: 100% 100%;
   }
-  .work-row strong, .pager button svg, #contact a svg {
+  .work-row strong, #contact a svg {
     transition: transform .32s var(--glide);
   }
   .work-row:is(:hover,:focus-visible) strong {
     transform: translateX(6px);
   }
-  .pager button:first-of-type:hover svg { transform: translateX(-3px); }
-  .pager button:last-of-type:hover svg { transform: translateX(3px); }
+
   #contact a:hover svg { transform: translate(3px,-3px); }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -71,13 +68,7 @@
     stroke-dasharray: 1;
     animation: draw-ink .75s .14s var(--glide) backwards;
   }
-  .showcase[data-step] .screen {
-    animation: screen-in .5s var(--glide) backwards;
-  }
-  .showcase[data-step="-1"] .screen { animation-name: screen-back; }
-  .showcase[data-step] > div {
-    animation: copy-in .46s .06s var(--glide) backwards;
-  }
+
   .filters ~ .work-row { animation: rise .32s var(--glide) backwards; }
   #experience article.arrived > span:first-child {
     transform-origin: top;
@@ -137,11 +128,7 @@
   from { opacity: 0; transform: translateY(16px); }
 }
 @keyframes draw-ink { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes screen-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-@keyframes screen-back { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
-@keyframes copy-in {
-  from { opacity: 0; transform: translateX(calc(var(--slide-from, 1) * 20px)); }
-}
+
 @keyframes trace { from { transform: scaleY(0); } }
 @keyframes marker {
   0% { transform: scale(.25); }

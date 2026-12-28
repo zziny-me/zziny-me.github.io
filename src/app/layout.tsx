@@ -59,11 +59,14 @@ export default function RootLayout({
         >
           <LanguageProvider>
             <Header />
-            <main className="flex-1">{children}</main>
+            <main className="flex-1">
+              <div id="cookie-slot" className="print:hidden" />
+              {children}
+            </main>
             <Footer />
           </LanguageProvider>
         </ThemeProvider>
-        <Script src="/analytics.js" strategy="afterInteractive" />
+        <Script src="/analytics.js?v=2" strategy="afterInteractive" />
       </body>
     </html>
   );

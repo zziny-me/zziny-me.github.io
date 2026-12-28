@@ -4,8 +4,7 @@ import Link from "next/link";
 import { Project } from "../types";
 import { useLanguage } from "@/components/language-provider";
 
-export function ProjectItem({ project: p }: { project: Project }) {
-  const ko = useLanguage().language === "ko";
+export function projectHighlight(p: Project, ko: boolean) {
   const highlights: Record<string, string> = {
     "admin-initial-setup": ko
       ? "화면 약 140개 · API 모듈 72개"
@@ -23,6 +22,11 @@ export function ProjectItem({ project: p }: { project: Project }) {
       ? "유료 결제 200건 이상 · 2026.09.18 – 12.21"
       : "200+ paid transactions · Sep 18 – Dec 21, 2026",
   };
+  return highlights[p.id] ?? p.tags.slice(0, 3).join(" / ");
+}
+
+export function ProjectItem({ project: p }: { project: Project }) {
+  const ko = useLanguage().language === "ko";
   return (
     <Link
       className="work-row"
@@ -31,7 +35,7 @@ export function ProjectItem({ project: p }: { project: Project }) {
     >
       <small>{p.company || p.type}</small>
       <strong>{p.title}</strong>
-      <span>{highlights[p.id] ?? p.tags.slice(0, 3).join(" / ")}</span>
+      <span>{projectHighlight(p, ko)}</span>
       <ArrowUpRight />
     </Link>
   );
