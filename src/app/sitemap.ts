@@ -6,5 +6,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/",
     "/resume/",
     ...FEATURED.ko.map(({ id }) => `/projects/${id}/`),
-  ].map((path) => ({ url: `https://zziny.me${path}` }));
+  ].map((path) => ({ url: `https://about.zziny.me${path}` }));
 }

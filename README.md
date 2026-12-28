@@ -3,7 +3,7 @@
 Next.js 14와 Tailwind CSS로 제작된 프론트엔드 개발자 포트폴리오 웹사이트입니다.
 깔끔한 디자인, 다크 모드 지원, 그리고 한국어/영어 다국어 지원을 특징으로 합니다.
 
-🔗 **Live Demo:** [https://zziny.me](https://zziny.me)
+🔗 **Live Demo:** [https://about.zziny.me](https://about.zziny.me)
 
 ## ✨ Features
 

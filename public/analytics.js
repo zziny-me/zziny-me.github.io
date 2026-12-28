@@ -1,6 +1,6 @@
 (() => {
   const id = "G-J5BM62Q9G3";
-  if (location.origin !== "https://zziny.me") return;
+  if (location.origin !== "https://about.zziny.me") return;
 
   const key = "zziny.analytics.v1";
   const prefix = "zzfolio";

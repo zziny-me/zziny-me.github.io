@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   description:
     "0에서 1을 만들어가는 프론트엔드 개발자, 장혜진입니다.",
   verification: { google: "3L6HvhWJ0FJPTmGPmKBc27S9riKmKmVESYhMZX8FPNY" },
-  metadataBase: new URL("https://zziny.me"),
+  metadataBase: new URL("https://about.zziny.me"),
   alternates: { canonical: "./" },
   openGraph: {
     images: [shareImage],
