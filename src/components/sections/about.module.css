@@ -1,0 +1,109 @@
+.layout {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 4%;
+  align-items: center;
+  margin-top: 24px;
+  word-break: keep-all;
+}
+.copy h2 {
+  font-size: clamp(28px, 3.5vw, 50px);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.065em;
+  margin-bottom: 32px;
+  text-wrap: balance;
+}
+.copy h2 span {
+  color: var(--blue);
+}
+.copy p {
+  white-space: pre-line;
+  margin-top: 16px;
+  max-width: 48ch;
+  line-height: 1.75;
+  font-size: clamp(15px, 1.24vw, 18px);
+  text-wrap: pretty;
+}
+.room {
+  width: min(100%, 550px);
+  margin: auto;
+}
+.scene {
+  position: relative;
+}
+.scene canvas {
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+.scene button {
+  position: absolute;
+  translate: -50% -50%;
+  width: 15%;
+  min-width: 44px;
+  aspect-ratio: 1;
+  border-radius: 12%;
+  outline-offset: 1px;
+  touch-action: manipulation;
+}
+.scene button span {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: clamp(18px, 2vw, 23px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font:
+    bold 16px/1 Arial,
+    sans-serif;
+  color: white;
+  background: #183bee;
+  box-shadow:
+    0 0 0 2px white,
+    0 3px 7px #14286e55;
+  transition: transform 0.2s;
+}
+.scene button[aria-pressed="true"] span {
+  transform: rotate(45deg) scale(1.12);
+  background: #172454;
+}
+.scene button[data-active="true"] span {
+  box-shadow:
+    0 0 0 2px white,
+    0 0 0 6px #254af339;
+}
+.scene button:focus-visible {
+  outline: 2px dashed var(--blue);
+}
+.note {
+  min-height: 3.2em;
+  text-align: center;
+  color: var(--gray);
+  font-size: 14px;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.room:has([data-active="true"]) .note {
+  color: var(--ink);
+}
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-top: 36px;
+  }
+  .copy h2 {
+    font-size: clamp(24px, 7.3vw, 42px);
+    margin-bottom: 24px;
+  }
+  .copy p {
+    white-space: pre-line;
+    max-width: 62ch;
+  }
+  .room {
+    max-width: 440px;
+  }
+}

@@ -1,3 +1,4 @@
+import { About } from "@/components/sections/About";
 import { HomeMotion } from "@/components/sections/HomeMotion";
 import "./home-motion.css";
 import { TechStack } from "@/components/sections/TechStack";
@@ -15,6 +16,7 @@ export default function Home() {
       <Experience />
       <TechStack />
       <Activities />
+      <About />
       <Contact />
     </HomeMotion>
   );

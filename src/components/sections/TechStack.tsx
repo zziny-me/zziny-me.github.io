@@ -3,7 +3,6 @@ import { SKILLS } from "@/features/about/constants/about-data";
 export function TechStack() {
   return (
     <section id="tech-stack" className="container relative py-16 sm:py-24">
-      <span id="about" aria-hidden="true" className="absolute top-0 scroll-mt-20" />
       <div className="border-t border-foreground/15 pt-5">
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
           03 — Skills

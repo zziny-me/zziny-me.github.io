@@ -13,7 +13,7 @@ export function Contact() {
     <section id="contact" className="relative w-full bg-[var(--contact-bg)] py-14 text-foreground sm:py-20">
       <div className="container">
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
-          05 — {content.label}
+          06 — {content.label}
         </p>
         <div className="mt-9 grid gap-8 laptop:grid-cols-[1.2fr_0.8fr] laptop:items-end">
           <div>
