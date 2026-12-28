@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   title: "장혜진 | Frontend Web Developer",
   description:
     "0에서 1을 만들어가는 프론트엔드 개발자, 장혜진입니다.",
+  verification: { google: "3L6HvhWJ0FJPTmGPmKBc27S9riKmKmVESYhMZX8FPNY" },
   metadataBase: new URL("https://zziny-me.github.io"),
   openGraph: {
     images: [shareImage],
