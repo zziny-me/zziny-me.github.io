@@ -1,14 +1,15 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, Maximize2 } from "lucide-react";
+import {
+  FEATURED,
+  readingOrder,
+  projectPreview,
+} from "../constants/project-data";
+import { ArrowRight, ArrowLeft, Maximize2 } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 import type { Project, Study } from "../types";
 import BackofficeDemo from "./backoffice/BackofficeDemo";
-import {
-  ModuleEditor,
-  PerformanceChart,
-  StateMap,
-} from "./CaseVisuals";
+import { ModuleEditor, PerformanceChart, StateMap } from "./CaseVisuals";
 import "./case-study.css";
 
 function Highlights({ id, ko }: { id: string; ko: boolean }) {
@@ -117,30 +118,40 @@ function topics(id: string, cases: Study[], ko: boolean) {
   return cases;
 }
 
-export function CaseStudy({
-  project,
-  standalone,
-}: {
-  project: Project;
-  standalone: boolean;
-}) {
+export function CaseStudy({ project }: { project: Project }) {
   const { language } = useLanguage();
   const ko = language === "ko";
   const id =
     project.id === "storybook-design-system" ? "seo-growth" : project.id;
   const admin = id === "admin-initial-setup";
   const image = project.gallery?.[0];
+  const position = readingOrder.indexOf(id);
+  const neighbor = (step: number) =>
+    FEATURED[language].find(
+      (p) =>
+        p.id ===
+        readingOrder[
+          (position + step + readingOrder.length) % readingOrder.length
+        ]
+    )!;
+  const previous = neighbor(-1);
+  const next = neighbor(1);
+
   return (
     <article
       className={"case-study" + (admin ? " cs-wide" : "")}
       data-case={id}
     >
-      {standalone && (
+      <div className="cs-route">
         <Link className="cs-back" href="/#projects">
           <ArrowLeft size={16} />
           {ko ? "프로젝트 목록" : "Back to projects"}
         </Link>
-      )}
+        <span>
+          {String(position + 1).padStart(2, "0")} /{" "}
+          {String(readingOrder.length).padStart(2, "0")}
+        </span>
+      </div>
       <header className="cs-intro">
         <div className="cs-cap">
           {project.company} <span>／</span> {project.period}
@@ -152,7 +163,7 @@ export function CaseStudy({
           <span>{project.tags.join(" · ")}</span>
         </div>
       </header>
-      <Highlights id={id} ko={ko} />
+      {id !== "zziny-tools" && <Highlights id={id} ko={ko} />}
       {admin && <BackofficeDemo />}
       {id === "product-lcp" && <PerformanceChart ko={ko} />}
       {id === "no-code-builder" && <ModuleEditor ko={ko} />}
@@ -221,6 +232,26 @@ export function CaseStudy({
           </section>
         ))}
       </div>
+      <nav
+        className="cs-nav"
+        aria-label={ko ? "프로젝트 탐색" : "Project navigation"}
+      >
+        <Link href={"/projects/" + previous.id + "/"}>
+          <span>
+            <ArrowLeft size={16} />
+            {ko ? "이전 프로젝트" : "Previous project"}
+          </span>
+          <strong>{previous.title}</strong>
+        </Link>
+        <Link href={"/projects/" + next.id + "/"}>
+          <span>
+            {ko ? "다음 프로젝트" : "Next project"}
+            <ArrowRight size={16} />
+          </span>
+          <strong>{next.title}</strong>
+          <Image src={projectPreview(next)} width={132} height={80} alt="" />
+        </Link>
+      </nav>
     </article>
   );
 }

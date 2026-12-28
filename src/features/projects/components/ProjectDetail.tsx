@@ -4,7 +4,7 @@ import {
   PROJECTS,
   PROJECT_CONTENT,
 } from "@/features/projects/constants/project-data";
-import { notFound, useParams } from "next/navigation";
+import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, Github, ArrowLeft } from "lucide-react";
@@ -36,19 +36,8 @@ function renderTextWithLinks(text: string) {
   });
 }
 
-interface ProjectDetailProps {
-  showBackButton?: boolean;
-  projectId?: string;
-}
-
-export function ProjectDetail({
-  showBackButton = true,
-  projectId,
-}: ProjectDetailProps) {
-  const params = useParams();
+export function ProjectDetail({ projectId: id }: { projectId: string }) {
   const { language } = useLanguage();
-
-  const id = projectId ?? (params?.id as string);
   const project = PROJECTS[language].find((p) => p.id === id);
   const content = PROJECT_CONTENT[language];
 
@@ -57,13 +46,7 @@ export function ProjectDetail({
   }
 
   if (project.cases) {
-    return (
-      <CaseStudy
-        key={project.id}
-        project={project}
-        standalone={showBackButton}
-      />
-    );
+    return <CaseStudy key={project.id} project={project} />;
   }
 
   const sectionLabels =
@@ -111,19 +94,17 @@ export function ProjectDetail({
 
   return (
     <div className="container max-w-4xl py-12 md:py-20">
-      {showBackButton && (
-        <div className="mb-8">
-          <Button asChild variant="ghost" className="pl-0 hover:pl-0">
-            <Link
-              href="/#projects"
-              className="flex items-center gap-2 text-muted-foreground hover:text-foreground"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              {language === "ko" ? "프로젝트 목록" : "Back to Projects"}
-            </Link>
-          </Button>
-        </div>
-      )}
+      <div className="mb-8">
+        <Button asChild variant="ghost" className="pl-0 hover:pl-0">
+          <Link
+            href="/#projects"
+            className="flex items-center gap-2 text-muted-foreground hover:text-foreground"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            {language === "ko" ? "프로젝트 목록" : "Back to Projects"}
+          </Link>
+        </Button>
+      </div>
 
       <div className="grid gap-8">
         {/* 프로젝트 정보 */}

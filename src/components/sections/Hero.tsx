@@ -60,7 +60,7 @@ export function Hero() {
       </div>
       <div className="results">
         {results.map(({ id, title, value, source }) => (
-          <Link key={id} href={"/?project=" + id + "#projects"} scroll={false}>
+          <Link key={id} href={"/projects/" + id + "/"}>
             <div>
               {title[language]}
               <ArrowUpRight size={18} />

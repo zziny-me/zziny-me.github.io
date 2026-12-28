@@ -1,20 +1,45 @@
 "use client";
-import { Suspense, useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, MousePointerClick } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
-import { FEATURED } from "@/features/projects/constants/project-data";
+import {
+  FEATURED,
+  projectCovers,
+} from "@/features/projects/constants/project-data";
 import {
   ProjectItem,
   projectHighlight,
 } from "@/features/projects/components/ProjectItem";
-import { ProjectQueryModal } from "@/features/projects/components/ProjectQueryModal";
 
 export function Projects() {
   const { language } = useLanguage();
   const ko = language === "ko";
   const [filter, setFilter] = useState(0);
+  useEffect(() => {
+    // Preserve old shared modal links on static hosting.
+    const url = new URL(location.href);
+    const id = url.searchParams.get("project");
+    if (id && FEATURED.ko.some((p) => p.id === id)) {
+      url.searchParams.delete("project");
+      location.replace("/projects/" + id + "/" + url.search);
+      return;
+    }
+
+    const previous = history.state?.portfolio;
+    if (previous) {
+      setFilter(previous.filter);
+      // Wait until the filtered layout and native hash navigation have settled.
+      let frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(() => {
+          window.scrollTo({ top: previous.y, behavior: "instant" });
+        });
+      });
+      return () => cancelAnimationFrame(frame);
+    }
+  }, []);
+
   const demo = (
     <span className="demo-label">
       <MousePointerClick size={16} aria-hidden />
@@ -25,28 +50,24 @@ export function Projects() {
   const covers = [
     {
       id: "admin-initial-setup",
-      file: "admin",
       alt: ko
         ? "가상 상점 백오피스 상품 조회 데모"
         : "Mock store product management demo",
     },
     {
       id: "ai-saju-report",
-      file: "fortune",
       alt: ko
         ? "AI 사주 서비스 홈과 종합사주·연애사주 소개 화면"
         : "AI Saju homepage and two report introductions",
     },
     {
       id: "no-code-builder",
-      file: "builder",
       alt: ko
         ? "전시 모듈 편집과 모바일 미리보기 데모"
         : "Module editor and mobile preview demo",
     },
     {
       id: "zziny-tools",
-      file: "tools",
       alt: ko
         ? "zziny tools 동영상 GIF 변환기와 이미지 변환기"
         : "Video to GIF and image conversion with zziny tools",
@@ -78,10 +99,17 @@ export function Projects() {
     </div>
   );
   return (
-    <section id="projects" className="container">
-      <Suspense fallback={null}>
-        <ProjectQueryModal />
-      </Suspense>
+    <section
+      id="projects"
+      className="container"
+      onClickCapture={(event) => {
+        if (!(event.target as Element).closest('a[href^="/projects/"]')) return;
+        history.replaceState(
+          { ...history.state, portfolio: { filter, y: window.scrollY } },
+          ""
+        );
+      }}
+    >
       <div className="section-title">
         <h2>
           Selected{" "}
@@ -112,19 +140,19 @@ export function Projects() {
           const project = list.find((p) => p.id === cover.id);
           if (!project) return null;
           return (
-            <Link
-              key={cover.id}
-              href={"/?project=" + cover.id + "#projects"}
-              scroll={false}
-            >
+            <Link key={cover.id} href={"/projects/" + cover.id + "/"}>
               <div className="screen">
                 <Image
-                  src={"/assets/projects/selected/" + cover.file + ".jpg"}
+                  src={
+                    "/assets/projects/selected/" +
+                    projectCovers[cover.id] +
+                    ".jpg"
+                  }
                   width={1485}
                   height={900}
                   alt={cover.alt}
                 />
-                {cover.file === "admin" && demo}
+                {cover.id === "admin-initial-setup" && demo}
               </div>
               <small>{project.company || project.type}</small>
               <h3>

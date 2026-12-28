@@ -608,6 +608,13 @@ function listedProjects(language: "ko" | "en"): Project[] {
     ...featuredProjects(language),
     {
       ...tools,
+      contribution: tools.details?.role.join(" · "),
+      cases: [{
+        title: ko ? "브라우저에서 영상 변환하기" : "Video conversion in the browser",
+        problem: tools.details?.problem?.join(" ") ?? "",
+        solution: [...(tools.details?.solution ?? []), ...(tools.details?.features ?? [])],
+        achievements: tools.details?.achievements ?? [],
+      }],
       description: ko
         ? "동영상·이미지 변환과 영문 주소 변환 등 일상에 필요한 무료 웹 도구를 개발·운영하고 있습니다."
         : tools.description,
@@ -626,6 +633,26 @@ export const FEATURED = {
   ko: listedProjects("ko"),
   en: listedProjects("en"),
 };
+
+export const projectCovers: Record<string, string> = {
+  "admin-initial-setup": "admin",
+  "ai-saju-report": "fortune",
+  "no-code-builder": "builder",
+  "zziny-tools": "tools",
+};
+
+export function projectPreview(project: Project) {
+  const cover = projectCovers[project.id];
+  if (cover) return "/assets/projects/selected/" + cover + ".jpg";
+  if (["product-lcp", "react-context-optimization"].includes(project.id))
+    return "/assets/projects/selected/" + project.id + ".png";
+  return project.gallery?.[0]?.src ?? "/og.png?v=3";
+}
+
+export const readingOrder = [
+  ...Object.keys(projectCovers),
+  ...FEATURED.ko.map(p => p.id).filter(id => !projectCovers[id]),
+];
 
 function publishedProjects(language: "ko" | "en"): Project[] {
   const cases = FEATURED[language];

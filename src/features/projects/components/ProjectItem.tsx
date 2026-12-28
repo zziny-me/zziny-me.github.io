@@ -28,11 +28,7 @@ export function projectHighlight(p: Project, ko: boolean) {
 export function ProjectItem({ project: p }: { project: Project }) {
   const ko = useLanguage().language === "ko";
   return (
-    <Link
-      className="work-row"
-      href={"/?project=" + p.id + "#projects"}
-      scroll={false}
-    >
+    <Link className="work-row" href={"/projects/" + p.id + "/"}>
       <small>{p.company || p.type}</small>
       <strong>{p.title}</strong>
       <span>{projectHighlight(p, ko)}</span>

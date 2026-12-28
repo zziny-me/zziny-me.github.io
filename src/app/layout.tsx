@@ -66,7 +66,7 @@ export default function RootLayout({
             <Footer />
           </LanguageProvider>
         </ThemeProvider>
-        <Script src="/analytics.js?v=2" strategy="afterInteractive" />
+        <Script src="/analytics.js?v=3" strategy="afterInteractive" />
       </body>
     </html>
   );

@@ -27,6 +27,14 @@
       page_location: location.origin + lastPath,
       page_referrer: /^https?:/.test(referrer) ? new URL(referrer).origin : "",
     });
+    const project = lastPath.match(/^\/projects\/([a-z0-9-]+)\/?$/);
+    if (project) {
+      gtag("event", "project_view", {
+        send_to: id,
+        project_id: project[1],
+        page_location: location.origin + lastPath,
+      });
+    }
   }
 
   function enable() {
@@ -133,10 +141,7 @@
   if (choice === "yes") enable();
   else if (!choice) panel.open = true;
   window.addEventListener("portfolio-navigation", pageView);
-  window.addEventListener("project-view", (e) => {
-    if (active)
-      gtag("event", "project_view", { send_to: id, project_id: e.detail });
-  });
+
   document.addEventListener(
     "click",
     (e) => {
