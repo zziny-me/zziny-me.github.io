@@ -9,6 +9,7 @@ export function projectHighlight(p: Project, ko: boolean) {
     "admin-initial-setup": ko
       ? "화면 약 140개 · API 모듈 72개"
       : "~140 screens · 72 API modules",
+    sangjwo: ko ? "나만의 상장 만들기 · PNG 저장과 공유" : "Custom certificates · PNG export and sharing",
     "ai-saju-report": ko
       ? "유료 결제 200건 이상 · 2026.09.18 – 12.21"
       : "200+ paid transactions · Sep 18 – Dec 21, 2026",

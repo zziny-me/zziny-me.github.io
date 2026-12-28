@@ -762,7 +762,15 @@ html[lang="ko"] li {
   gap: 44px 3%;
   margin: 12px 0 36px;
 }
+@media (min-width: 761px) {
+  .work-grid:has(> a:nth-child(odd):last-child) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .work-grid:has(> a:nth-child(odd):last-child) > a { grid-column: span 3; }
+  .work-grid:has(> a:nth-child(odd):last-child) > a:nth-last-child(-n+3) { grid-column: span 2; }
+}
 .work-grid .screen { margin-bottom: 16px; }
+.work-grid [data-cover="sangjwo"] { background: #fff2bc; }
 .work-grid small, .work-grid p { color: var(--gray); }
 .work-grid h3 {
   display:flex;

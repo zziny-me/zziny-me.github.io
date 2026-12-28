@@ -7,6 +7,7 @@ export interface Study {
 
 export interface Project {
   cases?: Study[];
+  story?: { opening: string; question: string; closing: string; linkLabel: string };
   id: string;
   title: string;
   description: string;

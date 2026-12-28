@@ -56,6 +56,14 @@ main .case-study.cs-wide {
   color: var(--text);
   line-height: 1.65;
 }
+.cs-story {
+  display: grid;
+  gap: 1em;
+  word-break: keep-all;
+  text-wrap: pretty;
+}
+.cs-story p { max-width: 54ch; }
+.cs-story strong { color: var(--ink); }
 .cs-role {
   display: flex;
   align-items: baseline;
@@ -543,6 +551,7 @@ main .case-study.cs-wide {
 .cs-nav strong { font-size: clamp(17px, 2vw, 25px); line-height: 1.25; letter-spacing: -.04em; text-wrap: balance; }
 .cs-nav a:is(:hover,:focus-visible) strong { color: var(--blue); }
 .cs-nav img { grid-area: 1 / 2 / 3; align-self: center; width: 110px; aspect-ratio: 1.65; object-fit: cover; border: 1px solid var(--edge); }
+[data-case="sangjwo"] .cs-shot,
 [data-case="zziny-tools"] .cs-shot { margin-top: 32px; }
 @media (max-width: 760px) {
   .cs-nav { grid-template-columns: 1fr; margin-top: 32px; padding: 0; }

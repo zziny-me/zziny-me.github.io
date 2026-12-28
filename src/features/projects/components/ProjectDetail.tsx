@@ -45,7 +45,7 @@ export function ProjectDetail({ projectId: id }: { projectId: string }) {
     notFound();
   }
 
-  if (project.cases) {
+  if (project.cases || project.story) {
     return <CaseStudy key={project.id} project={project} />;
   }
 

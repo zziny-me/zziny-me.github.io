@@ -72,6 +72,10 @@ export function Projects() {
         ? "zziny tools 동영상 GIF 변환기와 이미지 변환기"
         : "Video to GIF and image conversion with zziny tools",
     },
+    {
+      id: "sangjwo",
+      alt: ko ? "상줘! 문방구·공주님·낙서 상장" : "Sangjwo! Three illustrated award templates",
+    },
   ];
   const company = ko ? "회사 프로젝트" : "Company Project";
   const groups = [
@@ -146,15 +150,15 @@ export function Projects() {
           if (!project) return null;
           return (
             <Link key={cover.id} href={"/projects/" + cover.id + "/"}>
-              <div className="screen">
+              <div className="screen" data-cover={cover.id}>
                 <Image
                   src={
                     "/assets/projects/selected/" +
                     projectCovers[cover.id] +
                     ".jpg"
                   }
-                  width={1485}
-                  height={900}
+                  width={cover.id === "sangjwo" ? 1200 : 1485}
+                  height={cover.id === "sangjwo" ? 630 : 900}
                   alt={cover.alt}
                 />
                 {cover.id === "admin-initial-setup" && demo}

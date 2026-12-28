@@ -626,6 +626,36 @@ function listedProjects(language: "ko" | "en"): Project[] {
         caption: "zziny tools",
       }],
     },
+    {
+      id: "sangjwo",
+      title: ko ? "상줘!" : "Sangjwo!",
+      type: ko ? "개인 프로젝트" : "Personal Project",
+      description: ko
+        ? "“오늘도 해냈상”처럼 작은 성취를 축하하는 상장을 만들어 친구에게 보내는 웹 서비스입니다."
+        : "A playful certificate maker for celebrating everyday wins with friends.",
+      link: "https://sangjwo.zziny.me/",
+      github: "",
+      story: ko
+        ? {
+            opening: "2026년을 마무리하며 친구들과 한 해를 돌아봤습니다.\n다들 올해는 아무것도 한 게 없다고 하더라고요.",
+            question: "그래도 각자의 자리에서 열심히 살아왔는데, 우리라도 서로를 축하해 주면 어떨까?",
+            closing: "그렇게 사소한 일에도 마음껏 상을 주고받을 수 있는 ‘상줘!’를 만들었습니다.",
+            linkLabel: "상장 만들러 가기",
+          }
+        : {
+            opening: "As 2026 drew to a close, my friends and I looked back on the year. We all felt like we hadn’t accomplished much.",
+            question: "We’d all worked hard in our own ways. Why not celebrate each other?",
+            closing: "That’s how I came to build Sangjwo!, a place to give each other awards for even the smallest wins.",
+            linkLabel: "Make a certificate",
+          },
+      tags: ["JavaScript", "Canvas API", "Web Share API"],
+      gallery: [{
+        src: "/assets/projects/selected/sangjwo-editor.jpg",
+        width: 1440,
+        height: 1160,
+        alt: ko ? "세 가지 테마를 고르고 문구를 편집하는 상장 미리보기 화면" : "Three themes and a live preview in the certificate editor",
+      }],
+    },
   ];
 }
 
@@ -639,6 +669,7 @@ export const projectCovers: Record<string, string> = {
   "ai-saju-report": "fortune",
   "no-code-builder": "builder",
   "zziny-tools": "tools",
+  sangjwo: "sangjwo",
 };
 
 export function projectPreview(project: Project) {

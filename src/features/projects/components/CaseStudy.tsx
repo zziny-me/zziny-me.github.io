@@ -60,6 +60,7 @@ function Highlights({ id, ko }: { id: string; ko: boolean }) {
       ],
     ],
   };
+  if (!metrics[id]) return null;
   return (
     <div className="cs-highlights">
       {metrics[id]?.map(([value, label]) => (
@@ -125,6 +126,7 @@ export function CaseStudy({ project }: { project: Project }) {
     project.id === "storybook-design-system" ? "seo-growth" : project.id;
   const admin = id === "admin-initial-setup";
   const image = project.gallery?.[0];
+  const { story } = project;
   const position = readingOrder.indexOf(id);
   const neighbor = (step: number) =>
     FEATURED[language].find(
@@ -154,16 +156,27 @@ export function CaseStudy({ project }: { project: Project }) {
       </div>
       <header className="cs-intro">
         <div className="cs-cap">
-          {project.company} <span>／</span> {project.period}
+          {project.company || project.type}
+          {project.period && <> <span>／</span> {project.period}</>}
         </div>
         <h1>{project.title}</h1>
-        <p>{project.description}</p>
-        <div className="cs-role">
-          <strong>{project.contribution}</strong>
-          <span>{project.tags.join(" · ")}</span>
-        </div>
+        {story ? (
+          <div className="cs-story">
+            <p className="whitespace-pre-line">{story.opening}</p>
+            <p><strong>{story.question}</strong></p>
+            <p>{story.closing}</p>
+          </div>
+        ) : (
+          <>
+            <p>{project.description}</p>
+            <div className="cs-role">
+              <strong>{project.contribution}</strong>
+              <span>{project.tags.join(" · ")}</span>
+            </div>
+          </>
+        )}
       </header>
-      {id !== "zziny-tools" && <Highlights id={id} ko={ko} />}
+      <Highlights id={id} ko={ko} />
       {admin && <BackofficeDemo />}
       {id === "product-lcp" && <PerformanceChart ko={ko} />}
       {id === "no-code-builder" && <ModuleEditor ko={ko} />}
@@ -187,15 +200,16 @@ export function CaseStudy({ project }: { project: Project }) {
             />
             <Maximize2 size={18} />
           </a>
-          <figcaption>
+          {!story && <figcaption>
             {id === "seo-growth"
               ? ko
                 ? "마케팅팀이 직접 콘텐츠를 발행하는 Tiptap 에디터"
                 : "Tiptap publishing editor for the marketing team"
               : image.alt}
-          </figcaption>
+          </figcaption>}
         </figure>
       )}
+      {story && <p className="cs-role">{project.tags.join(" · ")}</p>}
       {project.link && project.link !== "#" && (
         <a
           href={project.link}
@@ -203,10 +217,10 @@ export function CaseStudy({ project }: { project: Project }) {
           rel="noopener noreferrer"
           className="mt-4 inline-flex items-center gap-1 font-semibold text-primary underline underline-offset-4"
         >
-          {ko ? "서비스 바로가기" : "Live site"} ↗
+          {story?.linkLabel ?? (ko ? "서비스 바로가기" : "Live site")} ↗
         </a>
       )}
-      <div className="cs-notes">
+      {project.cases && <div className="cs-notes">
         {topics(id, project.cases ?? [], ko).map((study, index) => (
           <section key={study.title}>
             <h2>
@@ -231,7 +245,7 @@ export function CaseStudy({ project }: { project: Project }) {
             </div>
           </section>
         ))}
-      </div>
+      </div>}
       <nav
         className="cs-nav"
         aria-label={ko ? "프로젝트 탐색" : "Project navigation"}
