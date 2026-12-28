@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
+import { FEATURED } from "@/features/projects/constants/project-data";
 import { portfolioExperience } from "@/features/projects/constants/case-studies";
 import { ExperienceItem } from "@/features/experience/components/ExperienceItem";
 
@@ -25,6 +26,14 @@ export function Experience() {
   const { language } = useLanguage();
   const ko = language === "ko";
 
+  const labels: Record<string, string> = {
+    "admin-initial-setup": ko ? "백오피스 2.0" : "Backoffice 2.0",
+    "no-code-builder": ko ? "노코드 전시 편집기" : "No-code editor",
+    "product-lcp": ko ? "LCP 개선" : "LCP optimization",
+    "react-context-optimization": ko ? "GS리테일 EP와 모달 성능 개선" : "GS Retail EP and modal performance",
+    "seo-growth": ko ? "검색 유입 개선과 웹 리뉴얼" : "Search growth and storefront rebuild",
+  };
+
   return (
     <section id="experience" className="w-full bg-secondary/30 py-14 sm:py-20">
       <div className="container">
@@ -41,6 +50,9 @@ export function Experience() {
               experience={job}
               highlight={highlights[language][index]}
               current={index === 0}
+              projects={FEATURED[language]
+                .filter((project) => project.company === job.company)
+                .map(({ id, title }) => ({ id, label: labels[id] ?? title }))}
             />
           ))}
         </div>

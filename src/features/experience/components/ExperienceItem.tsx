@@ -1,12 +1,15 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import type { Experience } from "../types";
 
 interface ExperienceItemProps {
   experience: Experience;
   highlight: string;
   current: boolean;
+  projects: { id: string; label: string }[];
 }
 
-export function ExperienceItem({ experience, highlight, current }: ExperienceItemProps) {
+export function ExperienceItem({ experience, highlight, current, projects }: ExperienceItemProps) {
   const { company, position, period, skills } = experience;
   return (
     <article className="group relative grid gap-2 pb-9 pl-7 last:pb-0 md:grid-cols-[1fr_1.5fr] md:gap-8 md:pb-10 md:pl-10">
@@ -27,9 +30,31 @@ export function ExperienceItem({ experience, highlight, current }: ExperienceIte
       <div>
         <p className="text-sm font-semibold leading-7 text-primary">{position}</p>
         <p className="mt-1 leading-7">{highlight}</p>
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          {skills.slice(0, 4).join("  ·  ")}
-        </p>
+        <ul className="mt-3 flex flex-wrap gap-1.5">
+          {skills.slice(0, 4).map((skill) => (
+            <li
+              key={skill}
+              className="whitespace-nowrap rounded-[5px] bg-foreground/[0.06] px-2 py-1 text-xs font-medium tracking-normal text-foreground/80"
+            >
+              {skill}
+            </li>
+          ))}
+        </ul>
+        {projects.length > 0 && (
+          <ul className="mt-2 flex flex-wrap gap-x-5">
+            {projects.map(({ id, label }) => (
+              <li key={id}>
+                <Link
+                  href={`/projects/${id}/`}
+                  className="group/link inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-foreground underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-current"
+                >
+                  {label}
+                  <ArrowUpRight size={15} aria-hidden="true" className="shrink-0 transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </article>
   );
