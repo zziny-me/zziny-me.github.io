@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { LATEST_PROJECTS } from "@/features/projects/constants/latest-projects";
 import { ProjectDetail } from "@/features/projects/components/ProjectDetail";
 
 interface ProjectQueryModalProps {
@@ -25,6 +26,12 @@ export function ProjectQueryModal({ enabled = true }: ProjectQueryModalProps) {
   }, [searchParams]);
 
   const open = enabled && mounted && pathname === "/" && !!projectId;
+
+  useEffect(() => {
+    if (open && LATEST_PROJECTS.ko.some((project) => project.id === projectId)) {
+      window.dispatchEvent(new CustomEvent("project-view", { detail: projectId }));
+    }
+  }, [open, projectId]);
 
   if (!open) return null;
 
