@@ -74,27 +74,6 @@ function Highlights({ id, ko }: { id: string; ko: boolean }) {
 }
 
 function topics(id: string, cases: Study[], ko: boolean) {
-  if (id === "ai-saju-report") {
-    const { problem, solution } = cases[0];
-    return (
-      ko
-        ? [
-            "구매 흐름 분석과 설문 복원",
-            "모바일 입력과 비회원 결제",
-            "대화형 설문과 모듈형 리포트",
-          ]
-        : [
-            "Purchase funnel and survey recovery",
-            "Mobile input and guest checkout",
-            "Conversation and modular reports",
-          ]
-    ).map((title, i) => ({
-      title,
-      problem: i === 0 ? problem : "",
-      solution: solution.slice(i * 2, i * 2 + 2),
-      achievements: [] as string[],
-    }));
-  }
   if (id === "product-lcp") {
     const { solution, achievements, problem } = cases[0];
     return [
@@ -243,11 +222,15 @@ export function CaseStudy({ project }: { project: Project }) {
             </h2>
             <div>
               {study.problem && <p>{study.problem}</p>}
-              <ul>
-                {study.solution.map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
-              </ul>
+              {id === "ai-saju-report" && study.solution.length === 1 ? (
+                <div>{study.solution[0]}</div>
+              ) : (
+                <ul>
+                  {study.solution.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+              )}
               {study.achievements.length > 0 && (
                 <div className="cs-outcome">
                   <strong>{ko ? "결과" : "Outcome"}</strong>

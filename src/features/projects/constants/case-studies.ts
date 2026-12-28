@@ -147,21 +147,46 @@ const studies = {
     },
     saju: {
       title: "AI 사주 리포트 서비스",
-      description:
-        "백엔드 개발자와 대화형 설문 기반의 모바일 웹 서비스를 공동 기획했습니다. 전체 UI/UX 디자인과 프론트엔드 개발을 전담하고 출시 후 마케팅과 운영에도 참여하고 있습니다.",
-      contribution: "UI/UX 디자인·프론트엔드 전담",
-      problem:
-        "상품 안내, 사주 정보 입력, 이전 단계 이동, 결제 버튼의 클릭 이벤트를 설계하고 Google Tag Manager로 설정했습니다. GA4에서 상품 상세와 정보 입력 단계에 이탈이 집중되는 것을 확인했습니다.",
-      solution: [
-        "상품 상세에 실제 이용자 리뷰를 모아 보여주고, 설문 도중 로그인하면 진행 단계와 제출한 답변, 작성 중인 내용을 sessionStorage에 임시 저장했습니다.",
-        "로그인 후 복귀 식별자와 질문지 버전이 일치할 때만 답변과 작성 위치를 복원했습니다. 새 설문을 시작하면 임시 응답을 지웠습니다.",
-        "Android의 Instagram·Facebook 인앱 브라우저에서 키보드가 입력란을 가려 화면 상단에 별도 입력창을 만들었습니다. 여는 터치가 배경 클릭으로 이어져 창이 바로 닫히는 문제도 해결했습니다.",
-        "해외 결제 제한에 대응해 다른 PG사를 추가 연동하고 여러 상품이 공유하는 결제 화면을 만들었습니다. 회원가입 없이 휴대폰 인증으로 결제할 수 있게 했습니다.",
-        "답변 시점에 맞춰 캐릭터 영상과 다음 질문을 이어 보여주고, 상품별 JSON 설정에 따라 이미지와 텍스트 블록을 조합해 리포트를 구성했습니다.",
-        "긴 리포트는 목차로 이동하거나 마지막으로 읽던 위치에서 이어 볼 수 있도록 하고 결과 공유를 지원했습니다.",
-      ],
-      achievements: [
-        "유료 결제 200건 이상 · 2026.09.18 – 2026.12.21 서비스 실적",
+      description: "대화형 설문에 답하면 개인 맞춤형 AI 사주 리포트를 받아보는 모바일 웹 서비스입니다.",
+      contribution: "UI/UX 디자인·프론트엔드 전담 · 광고 소재 제작",
+      cases: [
+        {
+          title: "아이디어에서 유료 서비스까지",
+          problem: "주변에서 ChatGPT로 사주를 보는 사람이 늘면서 한 가지가 궁금해졌습니다. 나만을 위한 사주 리포트라면 돈을 내고 읽을 사람도 있을까?",
+          solution: [
+            "백엔드 개발자와 둘이서 서비스를 기획했습니다. 사용자가 질문에 하나씩 답하고 결제를 마치면 자신의 리포트를 읽을 수 있도록 전체 흐름을 설계했습니다.",
+          ],
+          achievements: [],
+        },
+        {
+          title: "디자이너 없이 서비스 만들기",
+          problem: "팀에 디자이너가 없어 화면 디자인과 프론트엔드 개발을 모두 맡았습니다.",
+          solution: [
+            "처음에는 화면을 어떻게 구성할지 결정하는 일부터 쉽지 않았습니다. AI의 도움을 받아 UI를 디자인하고, 사용자가 서비스를 처음 접하는 광고 소재도 직접 만들었습니다.",
+          ],
+          achievements: [],
+        },
+        {
+          title: "왜 구매로 이어지지 않을까?",
+          problem: "하루 동안 결제가 한 건도 없는 날이면 광고가 관심을 끌지 못한 건지, 들어온 사람들이 어디선가 막힌 건지 궁금했습니다.",
+          solution: [
+            "먼저 사이트 안에서 어디까지 진행하는지 살펴봤습니다. Google Tag Manager로 상품 안내, 정보 입력, 이전 단계 이동, 결제 버튼 클릭을 추적했습니다. GA4에서 상품 상세와 정보 입력 단계에 이탈이 집중되는 것을 확인했습니다.",
+            "상품 상세에서 구매를 고민하는 사람이 참고할 수 있도록 실제 이용자 리뷰를 모아 보여줬습니다.",
+            "설문 도중 로그인해도 이어서 답할 수 있게 진행 단계와 답변, 작성 중인 내용을 sessionStorage에 저장했습니다. 복귀 식별자와 설문 버전이 모두 맞을 때만 복원하고, 새 설문을 시작하면 임시 응답을 지웠습니다.",
+            "회원가입 없이 휴대폰 인증만으로 결제할 수 있는 비회원 결제를 구현했습니다.",
+          ],
+          achievements: [],
+        },
+        {
+          title: "실제 운영 환경에서 마주한 문제",
+          problem: "운영하면서 인앱 브라우저의 입력 문제와 해외 결제 제한에 대응했습니다.",
+          solution: [
+            "Android의 Instagram·Facebook 인앱 브라우저에서는 키보드가 입력란을 가렸습니다. 화면 상단에 별도 입력창을 만들고, 창을 여는 터치가 배경 클릭으로 이어져 곧바로 닫히는 문제도 해결했습니다.",
+            "해외 결제 제한에 대응해 결제 대행사를 추가로 연동하고, 여러 상품에서 같은 결제 화면을 쓰도록 만들었습니다.",
+            "설문에서는 답변 시점에 맞춰 캐릭터 영상과 다음 질문을 보여줬습니다. 리포트는 상품별 JSON 설정으로 이미지와 텍스트 블록을 조합하고, 긴 글을 나눠 읽을 수 있게 목차 이동과 마지막 위치에서 이어 읽기, 결과 공유를 지원했습니다.",
+          ],
+          achievements: [],
+        },
       ],
     },
   },
@@ -306,21 +331,46 @@ const studies = {
     },
     saju: {
       title: "AI Saju Report Service",
-      description:
-        "I co-planned a mobile web service for personalized reports with a backend developer. I handled all UI/UX design and frontend development and have contributed to marketing and operations since launch.",
-      contribution: "UI/UX design and frontend development",
-      problem:
-        "I defined click events for product information, questionnaire input, back navigation and checkout in Google Tag Manager. GA4 showed that users often left on the product page and during data entry.",
-      solution: [
-        "I added reviews from real users and saved the current step, submitted answers and draft text in sessionStorage when users signed in mid-survey.",
-        "I restored answers and position only when the return identifier and questionnaire version matched. Starting a new survey cleared the draft.",
-        "In Instagram and Facebook browsers on Android, the keyboard covered the input. I moved editing to a field at the top and prevented the opening tap from immediately dismissing it.",
-        "I added a second payment gateway for international payment restrictions, built a shared checkout for multiple products and enabled guest payment with phone verification.",
-        "I timed character videos and follow-up questions to each answer. Product-specific JSON determines the sequence of image and text blocks in each report.",
-        "Readers can jump to sections, resume at their last reading position and share the result.",
-      ],
-      achievements: [
-        "200+ paid transactions · Service results, Sep 18 – Dec 21, 2026",
+      description: "A mobile web service that turns answers from a conversational questionnaire into a personalized AI Saju reading.",
+      contribution: "UI/UX design, frontend development and ad creative",
+      cases: [
+        {
+          title: "From an idea to a paid service",
+          problem: "I noticed more people asking ChatGPT for Saju readings and wondered whether they would pay for a personalized report.",
+          solution: [
+            "A backend developer and I planned the service together. I designed the journey from answering one question at a time through checkout to reading the finished report.",
+          ],
+          achievements: [],
+        },
+        {
+          title: "Building without a designer",
+          problem: "With no designer on our two-person team, I took on both UI/UX design and frontend development.",
+          solution: [
+            "Even deciding how to lay out the first screens was a challenge. I used AI to help design the interface. I also created the ads that introduced people to the service.",
+          ],
+          achievements: [],
+        },
+        {
+          title: "Why weren’t visitors buying?",
+          problem: "On days without a single sale, I wondered whether the ads were failing to attract interest or people were getting stuck after they arrived.",
+          solution: [
+            "I started by tracking product information clicks, data entry, back navigation and checkout clicks in Google Tag Manager. GA4 showed that visitors most often left on the product page and during data entry.",
+            "I added reviews from real customers to the product page to help visitors decide whether to buy.",
+            "To let people pick up where they left off after signing in, I saved their step, answers and draft text in sessionStorage. I restored them only when both the return identifier and survey version matched, and cleared them when a new survey started.",
+            "I added guest checkout with phone verification so customers could pay without creating an account.",
+          ],
+          achievements: [],
+        },
+        {
+          title: "What surfaced after launch",
+          problem: "I worked through input issues in in-app browsers and restrictions on international payments.",
+          solution: [
+            "In Instagram and Facebook’s in-app browsers on Android, the keyboard covered the input field. I added a separate field at the top and prevented the opening tap from also dismissing it.",
+            "I integrated a second payment gateway to handle international payment restrictions and built a shared checkout for multiple products.",
+            "I timed character videos and follow-up questions to each answer. Each report combines image and text blocks based on product-specific JSON. Readers can jump between sections, resume where they left off and share their results.",
+          ],
+          achievements: [],
+        },
       ],
     },
   },
@@ -511,7 +561,7 @@ export function featuredProjects(language: Language): Project[] {
         },
       ],
       github: "",
-      cases: [s.saju],
+      cases: s.saju.cases,
     },
   ];
 }
