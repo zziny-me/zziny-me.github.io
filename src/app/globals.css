@@ -358,8 +358,7 @@ html[lang="ko"] li {
   transform: translate(3px, -3px);
 }
 .results small,
-.work-row small,
-.filters span {
+.work-row small {
   color: var(--gray);
   font:
     13px/1.5 ui-monospace,
@@ -405,7 +404,9 @@ html[lang="ko"] li {
   box-shadow: 0 2px currentColor;
 }
 .filters span {
-  margin-left: auto;
+  margin-left: 3px;
+  font-size: .85em;
+  font-variant-numeric: tabular-nums;
 }
 .work-row {
   display: grid;
@@ -424,6 +425,16 @@ html[lang="ko"] li {
 .work-row span {
   font-size: 14px;
   color: var(--gray);
+  text-align: right;
+}
+.work-row b {
+  display: inline-block;
+  min-width: 7em;
+  margin-left: 6px;
+  font-size: 18px;
+  color: var(--ink);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 .work-row:last-child {
   border-bottom: var(--line);
@@ -653,7 +664,6 @@ html[lang="ko"] li {
   .screen {
     margin-bottom: 20px;
   }
-  .filters span,
   .work-row small {
     font-size: 11px;
   }
@@ -676,8 +686,10 @@ html[lang="ko"] li {
     font-size: 18px;
   }
   .work-row span {
-    font-size: 12px;
+    font-size: 13px;
+    text-align: left;
   }
+  .work-row b { font-size: 16px; min-width: 0; }
 }
 @media (max-width: 360px) {
   .results a {
@@ -748,7 +760,7 @@ html[lang="ko"] li {
   display: grid;
   grid-template-columns: repeat(2, minmax(0,1fr));
   gap: 44px 3%;
-  margin: 12px 0 52px;
+  margin: 12px 0 36px;
 }
 .work-grid .screen { margin-bottom: 16px; }
 .work-grid small, .work-grid p { color: var(--gray); }
@@ -765,7 +777,6 @@ html[lang="ko"] li {
 }
 .work-grid h3 svg { flex-shrink: 0; }
 .work-grid a:is(:hover,:focus-visible) h3 { color: var(--blue); }
-.other-work { margin-bottom: 20px; font-size: 20px; font-weight: 700; }
 @media (max-width:760px) {
   .work-grid { grid-template-columns: 1fr; gap: 32px; }
   .work-grid p { font-size: 14px; }

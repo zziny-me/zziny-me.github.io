@@ -74,28 +74,34 @@ export function Projects() {
     },
   ];
   const company = ko ? "회사 프로젝트" : "Company Project";
-  const list = projects.filter(
-    (p) => !filter || (filter === 1 ? p.type === company : p.type !== company)
-  );
+  const groups = [
+    { label: ko ? "전체" : "All", items: projects },
+    {
+      label: ko ? "회사" : "Company",
+      items: projects.filter((p) => p.type === company),
+    },
+    {
+      label: ko ? "개인" : "Personal",
+      items: projects.filter((p) => p.type !== company),
+    },
+  ];
+  const list = groups[filter].items;
   const remaining = list.filter((p) => !covers.some((c) => c.id === p.id));
   const filters = (
-    <div className="filters">
-      {(ko
-        ? ["전체", "회사", "사이드"]
-        : ["All", "Company", "Side projects"]
-      ).map((f, i) => (
+    <div
+      className="filters"
+      role="group"
+      aria-label={ko ? "프로젝트 유형" : "Project type"}
+    >
+      {groups.map(({ label, items }, i) => (
         <button
-          key={f}
+          key={label}
           aria-pressed={i === filter}
           onClick={() => setFilter(i)}
         >
-          {f}
+          {label} <span>{items.length}</span>
         </button>
       ))}
-      <span>
-        {list.length}
-        {ko ? "개" : list.length === 1 ? " project" : " projects"}
-      </span>
     </div>
   );
   return (
@@ -112,9 +118,8 @@ export function Projects() {
     >
       <div className="section-title">
         <h2>
-          Selected{" "}
           <span>
-            work
+            Projects
             <svg
               aria-hidden="true"
               className="work-stroke"
@@ -164,11 +169,6 @@ export function Projects() {
           );
         })}
       </div>
-      {remaining.length > 0 && (
-        <h3 className="other-work">
-          {ko ? "그 외 프로젝트" : "More projects"}
-        </h3>
-      )}
       {remaining.map((p) => (
         <ProjectItem key={`${filter}-${p.id}`} project={p} />
       ))}

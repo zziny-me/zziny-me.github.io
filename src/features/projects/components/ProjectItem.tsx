@@ -9,15 +9,6 @@ export function projectHighlight(p: Project, ko: boolean) {
     "admin-initial-setup": ko
       ? "화면 약 140개 · API 모듈 72개"
       : "~140 screens · 72 API modules",
-    "product-lcp": ko
-      ? "메인 13.5초 → 8.4초 · 상세 15.2초 → 4.3초"
-      : "Home 13.5s → 8.4s · Product 15.2s → 4.3s",
-    "react-context-optimization": ko
-      ? "EP 프론트엔드 단독 개발 · 모달 8초 → 0.1초"
-      : "Sole EP frontend developer · Modal 8s → 0.1s",
-    "seo-growth": ko
-      ? "월 클릭수 0회 → 1만 회 · Google Search Console"
-      : "0 → 10,000 monthly clicks · Google Search Console",
     "ai-saju-report": ko
       ? "유료 결제 200건 이상 · 2026.09.18 – 12.21"
       : "200+ paid transactions · Sep 18 – Dec 21, 2026",
@@ -27,11 +18,22 @@ export function projectHighlight(p: Project, ko: boolean) {
 
 export function ProjectItem({ project: p }: { project: Project }) {
   const ko = useLanguage().language === "ko";
+  const metrics: Record<string, [string, string]> = {
+    "product-lcp": [ko ? "상품 상세 LCP" : "Product LCP", "15.2s → 4.3s"],
+    "react-context-optimization": [
+      ko ? "모달 표시" : "Modal display",
+      "8s → 0.1s",
+    ],
+    "seo-growth": [ko ? "월 클릭수" : "Monthly clicks", "0 → 10,000"],
+  };
+  const [label, value] = metrics[p.id] ?? ["", projectHighlight(p, ko)];
   return (
     <Link className="work-row" href={"/projects/" + p.id + "/"}>
       <small>{p.company || p.type}</small>
       <strong>{p.title}</strong>
-      <span>{projectHighlight(p, ko)}</span>
+      <span>
+        {label} <b>{value}</b>
+      </span>
       <ArrowUpRight />
     </Link>
   );
