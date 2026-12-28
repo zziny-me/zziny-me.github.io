@@ -139,6 +139,35 @@ export function CaseStudy({ project }: { project: Project }) {
   const previous = neighbor(-1);
   const next = neighbor(1);
 
+  const renderShot = (image: NonNullable<Project["gallery"]>[number]) => (
+    <figure className="cs-shot">
+      <a
+        href={image.src}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={
+          ko ? "새 탭에서 화면 확대" : "Open full image in a new tab"
+        }
+      >
+        <Image
+          src={image.src}
+          width={image.width}
+          height={image.height}
+          alt={image.alt}
+          priority={id === "seo-growth"}
+        />
+        <Maximize2 size={18} />
+      </a>
+      {!story && <figcaption>
+        {id === "seo-growth"
+          ? ko
+            ? "마케팅팀이 직접 콘텐츠를 발행하는 Tiptap 에디터"
+            : "Tiptap publishing editor for the marketing team"
+          : image.alt}
+      </figcaption>}
+    </figure>
+  );
+
   return (
     <article
       className={"case-study" + (admin ? " cs-wide" : "")}
@@ -181,35 +210,20 @@ export function CaseStudy({ project }: { project: Project }) {
       {id === "product-lcp" && <PerformanceChart ko={ko} />}
       {id === "no-code-builder" && <ModuleEditor ko={ko} />}
       {id === "react-context-optimization" && <StateMap ko={ko} />}
-      {image && (
-        <figure className="cs-shot">
-          <a
-            href={image.src}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={
-              ko ? "새 탭에서 화면 확대" : "Open full image in a new tab"
-            }
-          >
-            <Image
-              src={image.src}
-              width={image.width}
-              height={image.height}
-              alt={image.alt}
-              priority={id === "seo-growth"}
-            />
-            <Maximize2 size={18} />
-          </a>
-          {!story && <figcaption>
-            {id === "seo-growth"
-              ? ko
-                ? "마케팅팀이 직접 콘텐츠를 발행하는 Tiptap 에디터"
-                : "Tiptap publishing editor for the marketing team"
-              : image.alt}
-          </figcaption>}
-        </figure>
+      {image && renderShot(image)}
+      {story?.sections?.map((section) => (
+        <section className="cs-story-section" key={section.title}>
+          <h2>{section.title}</h2>
+          <p>{section.body}</p>
+          {section.image && renderShot(section.image)}
+        </section>
+      ))}
+      {story && (
+        <div className="cs-role">
+          {project.contribution && <strong>{project.contribution}</strong>}
+          <span>{project.tags.join(" · ")}</span>
+        </div>
       )}
-      {story && <p className="cs-role">{project.tags.join(" · ")}</p>}
       {project.link && project.link !== "#" && (
         <a
           href={project.link}

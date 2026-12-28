@@ -64,6 +64,23 @@ main .case-study.cs-wide {
 }
 .cs-story p { max-width: 54ch; }
 .cs-story strong { color: var(--ink); }
+.cs-story-section {
+  margin-top: clamp(36px, 5vw, 68px);
+  word-break: keep-all;
+  text-wrap: pretty;
+}
+.cs-story-section h2 {
+  font-size: clamp(20px, 2.4vw, 28px);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.35;
+}
+.cs-story-section p {
+  margin-top: 12px;
+  max-width: 76ch;
+  line-height: 1.75;
+  color: var(--text);
+}
 .cs-role {
   display: flex;
   align-items: baseline;
@@ -448,6 +465,7 @@ main .case-study.cs-wide {
   .case-study {
     padding: 28px 18px;
   }
+  .cs-story-section p,
   .cs-intro p,
   .cs-notes section > div {
     font-size: 14px;

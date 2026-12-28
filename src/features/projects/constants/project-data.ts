@@ -609,21 +609,44 @@ function listedProjects(language: "ko" | "en"): Project[] {
     {
       ...tools,
       contribution: tools.details?.role.join(" · "),
-      cases: [{
-        title: ko ? "브라우저에서 영상 변환하기" : "Video conversion in the browser",
-        problem: tools.details?.problem?.join(" ") ?? "",
-        solution: [...(tools.details?.solution ?? []), ...(tools.details?.features ?? [])],
-        achievements: tools.details?.achievements ?? [],
-      }],
+      story: {
+        opening: ko
+          ? "리뷰 블로그를 쓰다 보면 짧은 영상을 GIF로 바꿀 일이 자주 생깁니다.\n그때마다 ChatGPT에 변환을 부탁했는데, 개인적인 영상까지 올리려니 망설여졌습니다."
+          : "I often turn short videos into GIFs for my review blog. I used to ask ChatGPT to convert them, but I hesitated when the footage was personal.",
+        question: ko ? "내 컴퓨터에서 바로 변환할 수는 없을까?" : "Could I convert them right on my computer?",
+        closing: ko
+          ? "그래서 FFmpeg.wasm으로 브라우저에서 바로 GIF를 만드는 변환기를 만들었습니다. 원본 영상을 서버에 올리지 않고도 원하는 구간을 골라 GIF로 저장할 수 있습니다."
+          : "I built a GIF converter with FFmpeg.wasm that runs in the browser. I can select a clip and save it as a GIF without uploading the original video to a server.",
+        sections: [
+          {
+            title: ko ? "하나의 변환기에서 여러 가지 도구로" : "From one converter to a toolkit",
+            body: ko
+              ? "블로그를 쓰고 개발을 하다 보니 필요한 기능이 하나둘 늘어났습니다. 매번 새 사이트를 찾는 대신 자주 쓰는 도구를 한곳에 모으기 시작했습니다. 이제는 이미지 형식을 바꾸거나 사진에 모자이크를 넣고, 한글 주소를 영문으로 바꿀 수도 있습니다."
+              : "As I wrote posts and worked on development projects, I kept looking for new tools. I started bringing them together in one place. Now I can convert images, pixelate parts of a photo and turn Korean addresses into English.",
+            image: {
+              src: "/assets/projects/selected/tools-home.jpg",
+              width: 1240,
+              height: 1020,
+              alt: ko ? "영상·이미지 도구와 영문 주소 변환기를 모은 지니툴 홈" : "The zziny tools directory with video, image and address tools",
+            },
+          },
+          {
+            title: ko ? "블로거들과 함께 만들어가는 지니툴" : "Building with fellow bloggers",
+            body: ko
+              ? "다른 블로거들과 대화하다 보면 글을 쓸 때 어떤 작업이 번거로운지 알게 됩니다. ‘이런 기능이 있으면 좋겠다’는 이야기가 나오면 AI의 도움을 받아 바로 만들어 봅니다. 누구나 자주 반복하는 일을 간편하게 끝낼 수 있는 도구 모음이 목표입니다."
+              : "I talk with other bloggers about the tedious parts of writing a post. When someone says “I wish there were a tool for that,” I use AI to quickly try out the idea. My goal is to make everyday tasks easy for anyone to finish.",
+          },
+        ],
+        linkLabel: ko ? "지니툴 사용해 보기" : "Try zziny tools",
+      },
       description: ko
         ? "동영상·이미지 변환과 영문 주소 변환 등 일상에 필요한 무료 웹 도구를 개발·운영하고 있습니다."
         : tools.description,
       gallery: [{
-        src: "/assets/projects/selected/tools.jpg",
-        width: 1485,
-        height: 900,
-        alt: ko ? "zziny tools 동영상 GIF 변환기와 이미지 변환기" : "Video to GIF and image conversion with zziny tools",
-        caption: "zziny tools",
+        src: "/assets/projects/selected/tools-gif.jpg",
+        width: 1240,
+        height: 730,
+        alt: ko ? "지니툴 동영상 GIF 변환기의 파일 선택 및 상세 설정 화면" : "File selection and settings in the video to GIF converter",
       }],
     },
     {
