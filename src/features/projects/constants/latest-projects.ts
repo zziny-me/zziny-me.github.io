@@ -102,7 +102,7 @@ export const LATEST_PROJECTS: Record<"ko" | "en", Project[]> = {
         "FFmpeg.wasm",
         "fflate"
       ],
-      "link": "https://zziny.me/",
+      "link": "https://tools.zziny.me/",
       "github": "",
       "type": "개인 프로젝트",
       "company": "개인 프로젝트",
@@ -237,7 +237,7 @@ export const LATEST_PROJECTS: Record<"ko" | "en", Project[]> = {
         "FFmpeg.wasm",
         "fflate"
       ],
-      "link": "https://zziny.me/",
+      "link": "https://tools.zziny.me/",
       "github": "",
       "type": "Personal Project",
       "company": "Personal project",

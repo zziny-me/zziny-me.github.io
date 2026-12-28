@@ -16,8 +16,8 @@ const contact = [
     icon: Mail,
   },
   {
-    label: "zziny-me.github.io",
-    href: "https://zziny-me.github.io/",
+    label: "zziny.me",
+    href: "https://zziny.me/",
     icon: Globe,
   },
   {
@@ -84,7 +84,7 @@ export default function ResumePage() {
   const downloadLabel = ko ? "PDF 다운로드" : "Download PDF";
 
   async function shareResume() {
-    const url = "https://zziny-me.github.io/resume/";
+    const url = "https://zziny.me/resume/";
     if (navigator.share) {
       try {
         await navigator.share({ title: document.title, url });
