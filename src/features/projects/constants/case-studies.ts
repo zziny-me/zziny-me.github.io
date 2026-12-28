@@ -1,3 +1,4 @@
+import { SAJU_SERVICE_URL } from "./latest-projects";
 import { EXPERIENCES } from "../../experience/constants/experience-data";
 import type { Experience } from "../../experience/types";
 import type { Project, Study } from "../types";
@@ -498,7 +499,17 @@ export function featuredProjects(language: Language): Project[] {
       company: ko ? "2인 사이드 프로젝트" : "Two-person side project",
       period: ko ? "2026.04 – 현재" : "2026.04 – Present",
       tags: ["GA4", "Google Tag Manager", "sessionStorage", "JSON"],
-      link: "",
+      link: SAJU_SERVICE_URL,
+      gallery: [
+        {
+          src: "/assets/projects/selected/fortune.jpg",
+          alt: ko
+            ? "AI 사주 서비스 홈과 종합사주·연애사주 소개 화면"
+            : "AI Saju homepage and two report introductions",
+          width: 1485,
+          height: 900,
+        },
+      ],
       github: "",
       cases: [s.saju],
     },

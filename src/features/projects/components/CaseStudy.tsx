@@ -7,7 +7,6 @@ import BackofficeDemo from "./backoffice/BackofficeDemo";
 import {
   ModuleEditor,
   PerformanceChart,
-  ReportFlow,
   StateMap,
 } from "./CaseVisuals";
 import "./case-study.css";
@@ -158,7 +157,6 @@ export function CaseStudy({
       {id === "product-lcp" && <PerformanceChart ko={ko} />}
       {id === "no-code-builder" && <ModuleEditor ko={ko} />}
       {id === "react-context-optimization" && <StateMap ko={ko} />}
-      {id === "ai-saju-report" && <ReportFlow ko={ko} />}
       {image && (
         <figure className="cs-shot">
           <a
@@ -186,6 +184,16 @@ export function CaseStudy({
               : image.alt}
           </figcaption>
         </figure>
+      )}
+      {project.link && project.link !== "#" && (
+        <a
+          href={project.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-4 inline-flex items-center gap-1 font-semibold text-primary underline underline-offset-4"
+        >
+          {ko ? "서비스 바로가기" : "Live site"} ↗
+        </a>
       )}
       <div className="cs-notes">
         {topics(id, project.cases ?? [], ko).map((study, index) => (

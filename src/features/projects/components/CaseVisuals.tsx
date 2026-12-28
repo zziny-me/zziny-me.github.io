@@ -9,11 +9,6 @@ import {
   Headphones,
   Watch,
   Camera,
-  Moon,
-  Sparkles,
-  BookOpen,
-  CreditCard,
-  Check,
 } from "lucide-react";
 
 type Locale = { ko: boolean };
@@ -216,107 +211,5 @@ export function StateMap({ ko }: Locale) {
         </div>
       </div>
     </figure>
-  );
-}
-
-export function ReportFlow({ ko }: Locale) {
-  const [step, setStep] = useState(0);
-  const icons = [Sparkles, Moon, CreditCard, BookOpen];
-  const steps = ko
-    ? [
-        [
-          "상품 안내",
-          "이용자 리뷰와 리포트 구성을 확인합니다.",
-          "리포트 살펴보기",
-          "나를 위한 리포트",
-          "이용자 리뷰",
-        ],
-        [
-          "대화형 설문",
-          "로그인 후 작성 중이던 질문과 답변을 복원합니다.",
-          "설문 이어가기",
-          "궁금한 주제는?",
-          "일과 커리어",
-        ],
-        [
-          "결제",
-          "휴대폰 인증으로 회원가입 없이 결제할 수 있습니다.",
-          "비회원 결제",
-          "결제 방법",
-          "휴대폰 인증",
-        ],
-        [
-          "리포트",
-          "목차를 탐색하고 마지막으로 읽은 위치로 돌아갑니다.",
-          "다시 보기",
-          "나의 리포트",
-          "이어서 읽기",
-        ],
-      ]
-    : [
-        [
-          "Overview",
-          "Review the contents and reader feedback.",
-          "Explore report",
-          "Personal report",
-          "Reader reviews",
-        ],
-        [
-          "Survey",
-          "Restore the current question and answers after sign-in.",
-          "Continue survey",
-          "Choose a topic",
-          "Work and career",
-        ],
-        [
-          "Checkout",
-          "Verify a phone number to check out as a guest.",
-          "Guest checkout",
-          "Payment options",
-          "Phone verification",
-        ],
-        [
-          "Report",
-          "Jump to a chapter or resume reading.",
-          "Replay",
-          "Your report",
-          "Resume reading",
-        ],
-      ];
-  const Icon = icons[step];
-  return (
-    <div className="cs-panel cs-flow">
-      <div>
-        <div className="cs-cap">
-          {ko
-            ? "사용 흐름 · 익명화한 예시"
-            : "User journey · Anonymous example"}
-        </div>
-        <h2>{ko ? "설문부터 리포트까지" : "From survey to report"}</h2>
-        {steps.map(([label, note], i) => (
-          <button key={i} aria-pressed={i === step} onClick={() => setStep(i)}>
-            <span>0{i + 1}</span>
-            <strong>{label}</strong>
-            {step === i && <Check size={16} />}
-          </button>
-        ))}
-        <p aria-live="polite">{steps[step][1]}</p>
-      </div>
-      <div className="cs-phone">
-        <div className="cs-notch" />
-        <div className="cs-phone-view" key={step}>
-          <span>0{step + 1} / 04</span>
-          <Icon size={44} strokeWidth={1.4} />
-          <b>{steps[step][3]}</b>
-          <div>{steps[step][4]}</div>
-        </div>
-        <button onClick={() => setStep((step + 1) % steps.length)}>
-          {steps[step][2]} →
-        </button>
-        <small>
-          {ko ? "예시 화면 · 실제 결제 없음" : "Demo · No real payments"}
-        </small>
-      </div>
-    </div>
   );
 }
