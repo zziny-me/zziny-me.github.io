@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
-import { FEATURED, PROJECTS } from "@/features/projects/constants/project-data";
+import { FEATURED } from "@/features/projects/constants/project-data";
 import { ProjectItem } from "@/features/projects/components/ProjectItem";
 import { ProjectQueryModal } from "@/features/projects/components/ProjectQueryModal";
 
@@ -15,10 +15,14 @@ export function Projects() {
   const [direction, setDirection] = useState<number>();
   const [filter, setFilter] = useState(0);
   const projects = FEATURED[language];
-  const tools = PROJECTS[language].find((p) => p.id === "zziny-tools");
-  const screens = projects.filter((p) => p.gallery?.[0]);
-  const selected = screens[index] ?? screens[0];
-  const screen = selected?.gallery?.[0];
+  const covers = [
+    { id: "admin-initial-setup", file: "admin", alt: ko ? "가상 상점 백오피스 상품 조회 데모" : "Mock store product management demo" },
+    { id: "no-code-builder", file: "builder", alt: ko ? "전시 모듈 편집과 모바일 미리보기 데모" : "Module editor and mobile preview demo" },
+    { id: "ai-saju-report", file: "fortune", alt: ko ? "AI 사주 서비스 홈과 종합사주·연애사주 소개 화면" : "AI Saju homepage and two report introductions" },
+    { id: "zziny-tools", file: "tools", alt: ko ? "zziny tools 동영상 GIF 변환기와 이미지 변환기" : "Video to GIF and image conversion with zziny tools" },
+  ];
+  const screen = covers[index];
+  const selected = projects.find((p) => p.id === screen.id);
   const href = "/?project=" + selected?.id + "#projects";
   const company = ko ? "회사 프로젝트" : "Company Project";
   const list = projects.filter(
@@ -39,10 +43,10 @@ export function Projects() {
             </svg>
           </span>
         </h2>
-        {screens.length > 1 && (
+        {covers.length > 1 && (
           <div className="pager">
             <span>
-              0{index + 1} / 0{screens.length}
+              0{index + 1} / 0{covers.length}
             </span>
             {[-1, 1].map((step) => (
               <button
@@ -58,7 +62,7 @@ export function Projects() {
                 }
                 onClick={() => {
                   setDirection(step);
-                  setIndex((i) => (i + step + screens.length) % screens.length);
+                  setIndex((i) => (i + step + covers.length) % covers.length);
                 }}
               >
                 {step === 1 ? <ArrowRight /> : <ArrowLeft />}
@@ -71,9 +75,9 @@ export function Projects() {
         <article data-step={direction} className="showcase" key={selected.id} aria-live="polite">
           <Link className="screen" href={href} scroll={false}>
             <Image
-              src={screen.src}
-              width={screen.width}
-              height={screen.height}
+              src={`/assets/projects/selected/${screen.file}.jpg`}
+              width={1485}
+              height={900}
               alt={screen.alt}
             />
           </Link>
@@ -84,7 +88,7 @@ export function Projects() {
             <h3>{selected.title}</h3>
             <p>{selected.description}</p>
             <small>{selected.tags.slice(0, 4).join(" · ")}</small>
-            <div className="mt-8 flex gap-6">
+            <div className="mt-6 flex flex-wrap gap-4">
               <Link href={href} scroll={false}>
                 {ko ? "프로젝트 상세" : "Case study"}
                 <ArrowUpRight size={18} />
@@ -124,18 +128,6 @@ export function Projects() {
       {list.map((p) => (
         <ProjectItem key={`${filter}-${p.id}`} project={p} />
       ))}
-      {filter !== 1 && tools && (
-        <p className="mt-6 text-sm leading-6 text-muted-foreground">
-          <a
-            href={tools.link}
-            className="font-semibold text-primary hover:underline"
-          >
-            {tools.title} ↗
-          </a>
-          {" · "}
-          {tools.description}
-        </p>
-      )}
     </section>
   );
 }

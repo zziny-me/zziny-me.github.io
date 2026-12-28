@@ -601,32 +601,38 @@ const archived: Record<"ko" | "en", Project[]> = {
   ],
 };
 
+function listedProjects(language: "ko" | "en"): Project[] {
+  const tools = LATEST_PROJECTS[language].find((p) => p.id === "zziny-tools")!;
+  const ko = language === "ko";
+  return [
+    ...featuredProjects(language),
+    {
+      ...tools,
+      description: ko
+        ? "동영상·이미지 변환과 영문 주소 변환 등 일상에 필요한 무료 웹 도구를 개발·운영하고 있습니다."
+        : tools.description,
+      gallery: [{
+        src: "/assets/projects/selected/tools.jpg",
+        width: 1485,
+        height: 900,
+        alt: ko ? "zziny tools 동영상 GIF 변환기와 이미지 변환기" : "Video to GIF and image conversion with zziny tools",
+        caption: "zziny tools",
+      }],
+    },
+  ];
+}
+
 export const FEATURED = {
-  ko: featuredProjects("ko"),
-  en: featuredProjects("en"),
+  ko: listedProjects("ko"),
+  en: listedProjects("en"),
 };
 
 function publishedProjects(language: "ko" | "en"): Project[] {
   const cases = FEATURED[language];
   const balance = cases.find((p) => p.id === "seo-growth")!;
-  const tools = LATEST_PROJECTS[language].find((p) => p.id === "zziny-tools")!;
   return [
     ...cases,
     { ...balance, id: "storybook-design-system" },
-    {
-      id: tools.id,
-      title: tools.title,
-      period: tools.period,
-      company: tools.company,
-      type: tools.type,
-      link: tools.link,
-      github: "",
-      tags: [],
-      description:
-        language === "ko"
-          ? "동영상·이미지 변환, 영문 주소 변환 등 일상에 필요한 무료 웹 도구를 개발·운영하고 있습니다."
-          : tools.description,
-    },
     ...archived[language],
   ];
 }
