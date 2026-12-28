@@ -64,11 +64,12 @@ export function PixelZ() {
     };
     let timer = 0;
     function move(e?: PointerEvent) {
+      if (e && !e.isPrimary) return;
       clearTimeout(timer);
       const box = node.getBoundingClientRect();
       px = e ? ((e.clientX - box.left) * 720) / box.width : -500;
       py = e ? ((e.clientY - box.top) * 640) / box.height : -500;
-      if (e && e.pointerType === "mouse" && !motion.matches) {
+      if (e && !motion.matches) {
         node.parentElement!.style.setProperty(
           "--x",
           e.clientX - box.left + "px"
@@ -77,19 +78,24 @@ export function PixelZ() {
           "--y",
           e.clientY - box.top + "px"
         );
-        node.dataset.tracking = "true";
+        node.dataset.tracking = e.pointerType;
       } else {
         delete node.dataset.tracking;
       }
       if (!frame) frame = requestAnimationFrame(draw);
     }
     const reset = (e: PointerEvent) => {
+      if (!e.isPrimary || (e.type === "pointerup" && e.pointerType === "mouse"))
+        return;
       clearTimeout(timer);
-      if (e.pointerType === "touch")
+      if (e.pointerType === "touch" && e.type !== "pointercancel")
         timer = window.setTimeout(() => move(), 340);
       else move();
     };
+    const stop = () => move();
+    window.addEventListener("blur", stop);
     draw();
+    node.addEventListener("pointerup", reset);
     node.addEventListener("pointermove", move);
     node.addEventListener("pointerdown", move);
     node.addEventListener("pointerleave", reset);
@@ -97,6 +103,8 @@ export function PixelZ() {
     return () => {
       clearTimeout(timer);
       cancelAnimationFrame(frame);
+      window.removeEventListener("blur", stop);
+      node.removeEventListener("pointerup", reset);
       node.removeEventListener("pointermove", move);
       node.removeEventListener("pointerdown", move);
       node.removeEventListener("pointerleave", reset);

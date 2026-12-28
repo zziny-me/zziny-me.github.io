@@ -278,7 +278,7 @@ html[lang="ko"] li {
 }
 .pixel-z canvas {
   width: 100%;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
 }
 .pixel-z span {
   pointer-events: none;
@@ -309,6 +309,16 @@ html[lang="ko"] li {
   left: var(--x);
   top: var(--y);
   transform: translate(16px, 18px);
+}
+.pixel-z:has(canvas[data-tracking="touch"]) span {
+  left: clamp(36px, var(--x), 100% - 36px);
+  top: clamp(44px, var(--y), 100%);
+  transform: translate(-50%, calc(-100% - 28px));
+}
+.pixel-z:has(canvas[data-tracking="touch"]) span svg {
+  left: 50%;
+  top: 85%;
+  transform: translateX(-50%) rotate(-135deg);
 }
 .results {
   display: grid;
