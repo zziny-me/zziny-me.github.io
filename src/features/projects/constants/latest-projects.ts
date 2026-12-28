@@ -1,4 +1,5 @@
 import { Project } from "../types";
+export const SAJU_SERVICE_URL = "https://angel-fortune.com/";
 export const LATEST_PROJECTS: Record<"ko" | "en", Project[]> = {
   "ko": [
     {
@@ -53,7 +54,7 @@ export const LATEST_PROJECTS: Record<"ko" | "en", Project[]> = {
         "GTM",
         "JSON"
       ],
-      "link": "",
+      "link": SAJU_SERVICE_URL,
       "github": "",
       "type": "2인 사이드 프로젝트",
       "company": "2인 사이드 프로젝트",
@@ -188,7 +189,7 @@ export const LATEST_PROJECTS: Record<"ko" | "en", Project[]> = {
         "GTM",
         "JSON"
       ],
-      "link": "",
+      "link": SAJU_SERVICE_URL,
       "github": "",
       "type": "Two-person side project",
       "company": "Two-person side project",

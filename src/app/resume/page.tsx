@@ -199,6 +199,8 @@ export default function ResumePage() {
                   <a
                     className="mt-2 inline-block text-sm text-primary underline"
                     href={x.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     {ko ? "서비스 바로가기 ↗" : "Visit service ↗"}
                   </a>
