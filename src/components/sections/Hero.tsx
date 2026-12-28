@@ -1,6 +1,6 @@
 "use client";
 import { ABOUT_TEXTS } from "@/features/about/constants/about-data";
-import { Knot } from "./Knot";
+import { PixelZ } from "./PixelZ";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
@@ -43,7 +43,7 @@ export function Hero() {
             <strong>{ABOUT_TEXTS[language].headline}</strong>
           </p>
         </div>
-        <Knot />
+        <PixelZ />
       </div>
       <div className="results">
         {results.map(({ id, title, value, source }) => (

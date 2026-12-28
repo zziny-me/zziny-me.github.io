@@ -59,8 +59,8 @@
     animation: dot-drop .7s .38s var(--glide) backwards;
   }
   .cover p { animation: rise .6s .32s var(--glide) backwards; }
-  .sculpture {
-    animation: knot-in .95s var(--glide) backwards;
+  .pixel-z {
+    animation: pixel-in .95s var(--glide) backwards;
   }
   .results.arrived b {
     animation: line-in .65s .12s var(--glide) backwards;
@@ -130,8 +130,8 @@
   45% { opacity: 1; transform: translateY(0); }
   70% { transform: translateY(-.12em); }
 }
-@keyframes knot-in {
-  from { opacity: .15; transform: scale(.86) rotate(14deg); }
+@keyframes pixel-in {
+  from { opacity: .15; transform: scale(.94); }
 }
 @keyframes rise {
   from { opacity: 0; transform: translateY(16px); }
