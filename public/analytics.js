@@ -40,8 +40,8 @@
       ad_user_data: "denied",
       ad_personalization: "denied",
     });
-    gtag("js", new Date());
-    gtag("config", id, {
+    // Apply before Google tag initialization to prevent an automatic first hit.
+    const settings = {
       send_page_view: false,
       cookie_domain: "none",
       cookie_prefix: prefix,
@@ -49,7 +49,10 @@
       allow_ad_personalization_signals: false,
       page_location: location.origin + location.pathname,
       page_referrer: "",
-    });
+    };
+    gtag("set", settings);
+    gtag("js", new Date());
+    gtag("config", id, settings);
     pageView();
     if (document.getElementById("ga-loader")) return;
     const tag = document.createElement("script");
