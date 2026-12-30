@@ -607,6 +607,38 @@ function listedProjects(language: "ko" | "en"): Project[] {
   return [
     ...featuredProjects(language),
     {
+      id: "zziny-studio",
+      title: "zziny studio",
+      type: ko ? "개인 프로젝트" : "Personal Project",
+      description: ko
+        ? "템플릿을 고르고 내용을 편집해 포트폴리오를 HTML 파일 하나로 내려받는 노코드 에디터입니다."
+        : "A no-code editor for customizing a portfolio and downloading it as a standalone HTML file.",
+      link: ko ? "https://studio.zziny.me/" : "https://studio.zziny.me/en/",
+      github: "",
+      tags: ["JavaScript", "MessageChannel", "IndexedDB", "Canvas API"],
+      contribution: ko ? "기획 · 디자인 · 개발" : "Product design & development",
+      story: {
+        opening: ko
+          ? "제 포트폴리오를 본 디자이너 한 분이 자신도 비슷한 사이트를 만들고 싶었다고 하셨습니다.\nChatGPT로 직접 만들어 보니 생각보다 쉽지 않았다고요."
+          : "A designer told me that seeing my portfolio made them want to build a similar site of their own. They tried using ChatGPT and found it harder than they expected.",
+        question: ko
+          ? "마음에 드는 디자인을 고르고 내 작업만 채워 넣으면 어떨까?"
+          : "What if you could just pick a design you liked and add your work?",
+        closing: ko
+          ? "그 이야기를 계기로 zziny studio를 만들기 시작했습니다.\n처음에는 템플릿을 내려받을 수 있는 갤러리를 만들었는데, 이름 하나를 바꾸려 해도 코드를 열어야 했습니다.\n그래서 브라우저에서 바로 글을 쓰고 사진을 넣을 수 있는 에디터를 추가했습니다."
+          : "That conversation led me to build zziny studio. I started with a gallery of downloadable templates, but even changing a name meant opening the code. So I added an editor for writing text and adding photos directly in the browser.",
+        sections: [
+          {
+            title: ko ? "사진까지 담은 HTML 한 파일" : "A single file, photos included",
+            body: ko
+              ? "템플릿과 언어별 초안은 브라우저의 IndexedDB에 저장합니다. 프로젝트 사진도 기기 안에서 크기를 조절해 HTML에 넣습니다. 내려받은 파일은 별도 설치 없이 브라우저에서 열 수 있고, 스튜디오에 다시 접속할 필요도 없습니다."
+              : "IndexedDB keeps a separate draft for each template and language. Photos are resized locally and embedded in the HTML. The downloaded portfolio opens in a browser without installation or a connection to Studio.",
+          },
+        ],
+        linkLabel: ko ? "zziny studio 갤러리 보기" : "Explore the zziny studio gallery",
+      },
+    },
+    {
       ...tools,
       contribution: tools.details?.role.join(" · "),
       story: {
@@ -688,16 +720,17 @@ export const FEATURED = {
 };
 
 export const projectCovers: Record<string, string> = {
-  "admin-initial-setup": "admin",
-  "ai-saju-report": "fortune",
-  "no-code-builder": "builder",
-  "zziny-tools": "tools",
-  sangjwo: "sangjwo",
+  "admin-initial-setup": "admin.jpg",
+  "zziny-studio": "studio.png",
+  "ai-saju-report": "fortune.jpg",
+  "no-code-builder": "builder.jpg",
+  "zziny-tools": "tools.jpg",
+  sangjwo: "sangjwo.jpg",
 };
 
 export function projectPreview(project: Project) {
   const cover = projectCovers[project.id];
-  if (cover) return "/assets/projects/selected/" + cover + ".jpg";
+  if (cover) return "/assets/projects/selected/" + cover;
   if (["product-lcp", "react-context-optimization"].includes(project.id))
     return "/assets/projects/selected/" + project.id + ".png";
   return project.gallery?.[0]?.src ?? "/og.png?v=3";

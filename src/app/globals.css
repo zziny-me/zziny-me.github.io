@@ -770,6 +770,7 @@ html[lang="ko"] li {
   .work-grid:has(> a:nth-child(odd):last-child) > a:nth-last-child(-n+3) { grid-column: span 2; }
 }
 .work-grid .screen { margin-bottom: 16px; }
+.work-grid [data-cover="zziny-studio"] { background: #faf9f6; }
 .work-grid [data-cover="sangjwo"] { background: #fff2bc; }
 .work-grid small, .work-grid p { color: var(--gray); }
 .work-grid h3 {

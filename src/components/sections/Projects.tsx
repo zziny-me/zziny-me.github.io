@@ -6,7 +6,7 @@ import { ArrowUpRight, MousePointerClick } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 import {
   FEATURED,
-  projectCovers,
+  projectPreview,
 } from "@/features/projects/constants/project-data";
 import {
   ProjectItem,
@@ -53,6 +53,12 @@ export function Projects() {
       alt: ko
         ? "가상 상점 백오피스 상품 조회 데모"
         : "Mock store product management demo",
+    },
+    {
+      id: "zziny-studio",
+      alt: ko
+        ? "zziny studio의 Daybreak, Orbit, Cloud OS 포트폴리오 템플릿"
+        : "Daybreak, Orbit and Cloud OS portfolio templates in zziny studio",
     },
     {
       id: "ai-saju-report",
@@ -148,17 +154,14 @@ export function Projects() {
         {covers.map((cover) => {
           const project = list.find((p) => p.id === cover.id);
           if (!project) return null;
+          const wide = cover.id === "sangjwo" || cover.id === "zziny-studio";
           return (
             <Link key={cover.id} href={"/projects/" + cover.id + "/"}>
               <div className="screen" data-cover={cover.id}>
                 <Image
-                  src={
-                    "/assets/projects/selected/" +
-                    projectCovers[cover.id] +
-                    ".jpg"
-                  }
-                  width={cover.id === "sangjwo" ? 1200 : 1485}
-                  height={cover.id === "sangjwo" ? 630 : 900}
+                  src={projectPreview(project)}
+                  width={wide ? 1200 : 1485}
+                  height={wide ? 630 : 900}
                   alt={cover.alt}
                 />
                 {cover.id === "admin-initial-setup" && demo}

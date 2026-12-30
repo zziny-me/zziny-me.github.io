@@ -63,6 +63,10 @@ main .case-study.cs-wide {
   text-wrap: pretty;
 }
 .cs-story p { max-width: 54ch; }
+[data-case="zziny-studio"] .cs-story p:lang(ko) {
+  max-width: 100%;
+  text-wrap: balance;
+}
 .cs-story strong { color: var(--ink); }
 .cs-story-section {
   margin-top: clamp(36px, 5vw, 68px);

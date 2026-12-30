@@ -10,7 +10,19 @@ import { useLanguage } from "@/components/language-provider";
 import type { Project, Study } from "../types";
 import BackofficeDemo from "./backoffice/BackofficeDemo";
 import { ModuleEditor, PerformanceChart, StateMap } from "./CaseVisuals";
+import { StudioDemo } from "./StudioDemo";
 import "./case-study.css";
+
+function StoryParagraph({ text }: { text: string }) {
+  if (!text.includes("\n")) return <p>{text}</p>;
+  return (
+    <p>
+      {text.split("\n").map((line, index) => (
+        <span className="block" key={index}>{line}</span>
+      ))}
+    </p>
+  );
+}
 
 function Highlights({ id, ko }: { id: string; ko: boolean }) {
   const metrics: Record<string, string[][]> = {
@@ -170,9 +182,9 @@ export function CaseStudy({ project }: { project: Project }) {
         <h1>{project.title}</h1>
         {story ? (
           <div className="cs-story">
-            <p className="whitespace-pre-line">{story.opening}</p>
+            <StoryParagraph text={story.opening} />
             <p><strong>{story.question}</strong></p>
-            <p>{story.closing}</p>
+            <StoryParagraph text={story.closing} />
           </div>
         ) : (
           <>
@@ -186,6 +198,7 @@ export function CaseStudy({ project }: { project: Project }) {
       </header>
       <Highlights id={id} ko={ko} />
       {admin && <BackofficeDemo />}
+      {id === "zziny-studio" && <StudioDemo ko={ko} />}
       {id === "product-lcp" && <PerformanceChart ko={ko} />}
       {id === "no-code-builder" && <ModuleEditor ko={ko} />}
       {id === "react-context-optimization" && <StateMap ko={ko} />}
