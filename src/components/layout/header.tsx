@@ -10,6 +10,7 @@ export function Header() {
   const pathname = usePathname();
   const isResume = pathname === "/resume" || pathname === "/resume/";
   const [open, setOpen] = useState(false);
+  const [animateMenu, setAnimateMenu] = useState(false);
   const { language, setLanguage } = useLanguage();
   const ko = language === "ko";
   const toggle = useRef<HTMLButtonElement>(null);
@@ -21,25 +22,33 @@ export function Header() {
   }
 
   useEffect(() => {
-    if (!open) return;
     const mobile = window.matchMedia("(max-width: 760px)");
+    const resetMenu = () => {
+      setAnimateMenu(false);
+      setOpen(false);
+    };
+    mobile.addEventListener("change", resetMenu);
+    return () => mobile.removeEventListener("change", resetMenu);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
     const close = () => setOpen(false);
     const background = document.querySelectorAll<HTMLElement>(
       "body > main:not([inert]), body > footer:not([inert])"
     );
     background.forEach((el) => (el.inert = true));
     navigation.current?.querySelector("a")?.focus({ preventScroll: true });
-    mobile.addEventListener("change", close);
     window.addEventListener("popstate", close);
     return () => {
       background.forEach((el) => (el.inert = false));
-      mobile.removeEventListener("change", close);
       window.removeEventListener("popstate", close);
     };
   }, [open]);
 
   return (
     <header
+      data-menu-motion={animateMenu}
       className="mast sticky top-0 z-50 bg-background/95 backdrop-blur print:hidden"
       onKeyDown={(e) => {
         if (open && e.key === "Escape") dismiss();
@@ -91,7 +100,10 @@ export function Header() {
             aria-expanded={open}
             aria-controls="navigation"
             aria-label={open ? "Close navigation" : "Open navigation"}
-            onClick={() => setOpen(!open)}
+            onClick={() => {
+              setAnimateMenu(true);
+              setOpen((current) => !current);
+            }}
           >
             {open ? <X /> : <Menu />}
           </button>

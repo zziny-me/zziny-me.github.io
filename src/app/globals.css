@@ -529,6 +529,10 @@ html[lang="ko"] li {
   html:has(.mast nav.expanded) {
     overflow: hidden;
   }
+  /* Switching from desktop navigation to the mobile layout is not a menu dismissal. */
+  .mast[data-menu-motion="false"] :is(nav, nav a, .nav-dim) {
+    transition: none;
+  }
   .mast nav, .nav-dim {
     position: absolute;
     inset: 100% 0 auto;
